@@ -1,0 +1,7 @@
+file,supplier_sku,what_i_changed,should_go_to_review
+S02_brightwell_ss27.csv,BW10-DUS,"BW10-DUS,""Tea dress - midi, floral"",Dusk Print,8/10/12/14/16,100% viscose,£27.50 => BW10-DUS,""Tea dress floral dusk print midi,8/10/12/14/16,100% viscose,£0.2750",no
+S02_brightwell_ss27.csv,BW11-COB,"BW11-COB,Puff slv blouse,Cobalt,6/8/10/12/14/16,100% cotton,£18.00 => BW11-COB,Puff slv blouse,Cobalt,6/8/10/12/14/16,10% cotton,£18.00",yes
+S02_brightwell_ss27.csv,BW12-MID,"BW12-MID,HW straight jean,Mid Wash,8/10/12/14/16/18,99% cotton 1% elastane,£23.00 => BW12-MID,Mid Wash HW straight jean,8/10/12/14/16/18,99% cotton 1% elastane,£2.300",no
+S02_brightwell_ss27.csv,BW14-NAV,"BW14-NAV,Tailored short,Navy,8/10/12/14/16,55% linen 45% cotton,£16.50 => BW14-NAV,Tailored short,Navy,8/10/12/14/16,55% linen 4.5% cotton,£16.50",yes
+S02_brightwell_ss27.csv,BW15-BLA,"BW15-BLA,Longline trench,Black,8/10/12/14/16,65% polyester 35% cotton,£52.00 => BW15-BLA,Longline trench,Black,8/1012/14/16,65% polyester 35% cotton,£52.00",yes
+S02_brightwell_ss27.csv,BW15-MOS,"BW15-MOS,Longline trench,Moss,8/10/12/14/16,65% polyester 35% cotton,£52.00 => BW15-MOS,Longline trench,Moss,8/10/121416,65% polyester 35% cotton,£52.00",yes

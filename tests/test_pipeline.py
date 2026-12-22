@@ -94,3 +94,14 @@ def test_category_outside_the_suppliers_departments_goes_to_review():
         return products
     result = run("S01_aldine_ss27.xlsx", swap)[0]
     assert result["problems"][0]["code"] == "department_conflict"
+
+
+def test_unreadable_row_goes_to_review_and_the_rest_continue():
+    name = "S02_brightwell_ss27.csv"
+    parsed = parse_file(DATA / "suppliers" / name)
+    parsed.rows[0] = {"_broken": "BW10-GAR,oops", "_first": "BW10-GAR"}
+    results = process(parsed, "S02", SUPPLIERS["S02"], mapping_for(name).model_dump(), Model(PerfectReader(name)))
+    assert len(results) == 18
+    assert results[0]["raw"]["supplier_sku"] == "BW10-GAR"
+    assert [p["code"] for p in results[0]["problems"]] == ["unreadable_row"]
+    assert results[1]["problems"] == []

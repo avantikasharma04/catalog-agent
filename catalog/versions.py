@@ -143,7 +143,7 @@ def rules_only(parsed, supplier_id, supplier, mapping, model=None, earlier=()):
     if parsed.kind != "table":
         return []
     records = read_table(parsed, mapping)
-    judgments = {i: rule_judgment(r, supplier["size_system"]) for i, r in enumerate(records)}
+    judgments = {i: rule_judgment(r, supplier["size_system"]) for i, r in enumerate(records) if not r.get("broken")}
     return assemble(records, judgments, "", "", supplier_id, supplier)
 
 
@@ -154,8 +154,9 @@ def sheet_text(parsed):
     columns = [*parsed.columns, "_section"]
     writer = csv.DictWriter(out, columns, restval="", lineterminator="\n")
     writer.writeheader()
-    writer.writerows(parsed.rows)
-    return "\n".join([*parsed.notes, "", out.getvalue()])
+    writer.writerows(row for row in parsed.rows if "_broken" not in row)
+    broken = [row["_broken"] for row in parsed.rows if "_broken" in row]
+    return "\n".join([*parsed.notes, "", out.getvalue(), *broken])
 
 
 def model_for_everything(parsed, supplier_id, supplier, mapping, model, earlier=()):

@@ -66,3 +66,26 @@ def test_resent_file_has_the_same_fingerprint():
     first = parse_file(folder / "S02_brightwell_ss27.csv").sha256
     assert first == parse_file(folder / "S02_brightwell_ss27_resent.csv").sha256
     assert first != parse_file(folder / "S01_aldine_ss27.xlsx").sha256
+
+
+def write(tmp_path, *lines):
+    path = tmp_path / "x.csv"
+    path.write_text("\n".join(["Ref,Item,Color,Price", *lines]), encoding="utf-8")
+    return parse_file(path)
+
+
+def test_an_unclosed_quote_does_not_swallow_the_rows_after_it(tmp_path):
+    parsed = write(tmp_path, "A,Dress,Red,1", 'B,"Dress,Red,2', "C,Dress,Red,3", "D,Dress,Red,4")
+    assert len(parsed.rows) == 4
+    assert parsed.rows[1]["_broken"] == 'B,"Dress,Red,2'
+    assert parsed.rows[3]["Ref"] == "D"
+
+
+def test_a_row_with_a_missing_cell_is_not_shifted_into_the_wrong_columns(tmp_path):
+    parsed = write(tmp_path, "A,Dress,Red,1", "B,Red Dress,2", "C,Dress,Red,3")
+    assert parsed.rows[1] == {"_broken": "B,Red Dress,2", "_first": "B"}
+
+
+def test_a_proper_line_break_inside_quotes_still_works(tmp_path):
+    parsed = write(tmp_path, 'A,"Long\nDress",Red,1', "B,Dress,Red,2")
+    assert [row["Item"] for row in parsed.rows] == ["Long Dress", "Dress"]

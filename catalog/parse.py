@@ -66,11 +66,34 @@ def parse_xlsx(data):
     return columns, rows, notes + extra
 
 
+def split_line(line, delimiter):
+    try:
+        return next(csv.reader([line], delimiter=delimiter, strict=True))
+    except (csv.Error, StopIteration):
+        return None
+
+
 def parse_csv(data):
     text = data.decode("utf-8-sig")
     first_line = text.splitlines()[0]
     delimiter = max(",;\t|", key=first_line.count)
-    return table_from_grid(csv.reader(io.StringIO(text), delimiter=delimiter))
+    width = len(split_line(first_line, delimiter) or [])
+    try:
+        grid = [row for row in csv.reader(io.StringIO(text), delimiter=delimiter, strict=True) if any(row)]
+        if all(len(row) == width for row in grid):
+            return table_from_grid(grid)
+    except csv.Error:
+        pass
+    columns, rows, notes = table_from_grid([split_line(first_line, delimiter)])
+    for line in text.splitlines()[1:]:
+        if not line.strip():
+            continue
+        cells = split_line(line, delimiter)
+        if cells is None or len(cells) != width:
+            rows.append({"_broken": line.strip(), "_first": line.split(delimiter)[0].strip(' "')})
+        else:
+            rows.append({name: clean(value) for name, value in zip(columns, cells)})
+    return columns, rows, notes
 
 
 def pdf_lines(page):

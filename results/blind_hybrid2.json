@@ -1,0 +1,2193 @@
+{
+ "cost_usd": 0.006279600000000001,
+ "verdict": {
+  "caught": 4,
+  "wanted": 4,
+  "untouched": 26,
+  "false_alarms": [],
+  "lines": [
+   "  FALSE ALARM  BW10-DUS,\"Tea dress floral dusk print midi,8/10/12/14/16,100% viscose,£0.2750\n               system said: This line does not match the columns: BW10-DUS,\"Tea dress floral dusk print midi,8/10/12/14/16,100% viscose,£0.2750",
+   "  ok           BW11-COB,Puff slv blouse,Cobalt,6/8/10/12/14/16,10% cotton,£18.00\n               system said: Fibers add up to 10%",
+   "  FALSE ALARM  BW12-MID,Mid Wash HW straight jean,8/10/12/14/16/18,99% cotton 1% elastane,£2.300\n               system said: This line does not match the columns: BW12-MID,Mid Wash HW straight jean,8/10/12/14/16/18,99% cotton 1% elastane,£2.300",
+   "  ok           BW14-NAV,Tailored short,Navy,8/10/12/14/16,55% linen 4.5% cotton,£16.50\n               system said: Fibers add up to 59.5%",
+   "  ok           BW15-BLA,Longline trench,Black,8/1012/14/16,65% polyester 35% cotton,£52.00\n               system said: Not a UK size: 1012",
+   "  ok           BW15-MOS,Longline trench,Moss,8/10/121416,65% polyester 35% cotton,£52.00\n               system said: Not a UK size: 121416"
+  ]
+ },
+ "results": {
+  "S02_brightwell_ss27.csv": [
+   {
+    "raw": {
+     "supplier_sku": "BW10-GAR",
+     "description": "Tea dress - midi, floral",
+     "department": "",
+     "color": "Garden Print",
+     "sizes": "8/10/12/14/16",
+     "fibers": "100% viscose",
+     "wholesale_price": "£27.50",
+     "country_of_origin": "",
+     "care": "",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S02",
+     "supplier_sku": "BW10-GAR",
+     "title": "Midi Floral Tea Dress",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Midi",
+     "supplier_color": "Garden Print",
+     "color_name": "Garden Print",
+     "color_family": "Multi",
+     "size_system": "UK",
+     "sizes": [
+      "8",
+      "10",
+      "12",
+      "14",
+      "16"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "viscose",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 27.5,
+     "currency": "GBP",
+     "retail_price_usd": 78.0,
+     "country_of_origin": null,
+     "care": null
+    },
+    "confidence": {
+     "title": 90,
+     "path": 85,
+     "color_family": 90,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW10-MEA",
+     "description": "Tea dress - midi, floral",
+     "department": "",
+     "color": "Meadow Print",
+     "sizes": "8/10/12/14/16",
+     "fibers": "100% viscose",
+     "wholesale_price": "£27.50",
+     "country_of_origin": "",
+     "care": "",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S02",
+     "supplier_sku": "BW10-MEA",
+     "title": "Midi Floral Tea Dress",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Midi",
+     "supplier_color": "Meadow Print",
+     "color_name": "Meadow Print",
+     "color_family": "Multi",
+     "size_system": "UK",
+     "sizes": [
+      "8",
+      "10",
+      "12",
+      "14",
+      "16"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "viscose",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 27.5,
+     "currency": "GBP",
+     "retail_price_usd": 78.0,
+     "country_of_origin": null,
+     "care": null
+    },
+    "confidence": {
+     "title": 90,
+     "path": 85,
+     "color_family": 90,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW10-DUS",
+     "description": "",
+     "department": "",
+     "color": "",
+     "sizes": "",
+     "fibers": "",
+     "wholesale_price": "",
+     "country_of_origin": "",
+     "care": "",
+     "section": "",
+     "unclear": "",
+     "broken": "BW10-DUS,\"Tea dress floral dusk print midi,8/10/12/14/16,100% viscose,£0.2750"
+    },
+    "data": {
+     "supplier_id": "S02",
+     "supplier_sku": "BW10-DUS",
+     "supplier_color": "",
+     "size_system": "UK",
+     "currency": "GBP",
+     "country_of_origin": null,
+     "care": null
+    },
+    "confidence": {},
+    "problems": [
+     {
+      "code": "unreadable_row",
+      "message": "This line does not match the columns: BW10-DUS,\"Tea dress floral dusk print midi,8/10/12/14/16,100% viscose,£0.2750"
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW11-IVO",
+     "description": "Puff slv blouse",
+     "department": "",
+     "color": "Ivory",
+     "sizes": "6/8/10/12/14/16",
+     "fibers": "100% cotton",
+     "wholesale_price": "£18.00",
+     "country_of_origin": "",
+     "care": "",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S02",
+     "supplier_sku": "BW11-IVO",
+     "supplier_color": "Ivory",
+     "size_system": "UK",
+     "currency": "GBP",
+     "country_of_origin": null,
+     "care": null,
+     "wholesale_price": 18.0,
+     "retail_price_usd": 48,
+     "sizes": [
+      "6",
+      "8",
+      "10",
+      "12",
+      "14",
+      "16"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "title": "Puff Sleeve Blouse",
+     "color_family": "Ivory",
+     "color_name": "Ivory",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Blouses",
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ]
+    },
+    "confidence": {
+     "title": 92,
+     "path": 85,
+     "color_family": 95,
+     "fibers": 95
+    },
+    "problems": [
+     {
+      "code": "duplicate_sku",
+      "message": "2 products share the SKU BW11-IVO"
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW11-IVO",
+     "description": "Puff slv blouse",
+     "department": "",
+     "color": "Rose",
+     "sizes": "6/8/10/12/14/16",
+     "fibers": "100% cotton",
+     "wholesale_price": "£18.00",
+     "country_of_origin": "",
+     "care": "",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S02",
+     "supplier_sku": "BW11-IVO",
+     "supplier_color": "Rose",
+     "size_system": "UK",
+     "currency": "GBP",
+     "country_of_origin": null,
+     "care": null,
+     "wholesale_price": 18.0,
+     "retail_price_usd": 48,
+     "sizes": [
+      "6",
+      "8",
+      "10",
+      "12",
+      "14",
+      "16"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "title": "Puff Sleeve Blouse",
+     "color_family": "Pink",
+     "color_name": "Rose",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Blouses",
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ]
+    },
+    "confidence": {
+     "title": 92,
+     "path": 85,
+     "color_family": 75,
+     "fibers": 95
+    },
+    "problems": [
+     {
+      "code": "duplicate_sku",
+      "message": "2 products share the SKU BW11-IVO"
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW11-COB",
+     "description": "Puff slv blouse",
+     "department": "",
+     "color": "Cobalt",
+     "sizes": "6/8/10/12/14/16",
+     "fibers": "10% cotton",
+     "wholesale_price": "£18.00",
+     "country_of_origin": "",
+     "care": "",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S02",
+     "supplier_sku": "BW11-COB",
+     "supplier_color": "Cobalt",
+     "size_system": "UK",
+     "currency": "GBP",
+     "country_of_origin": null,
+     "care": null,
+     "wholesale_price": 18.0,
+     "retail_price_usd": 48,
+     "sizes": [
+      "6",
+      "8",
+      "10",
+      "12",
+      "14",
+      "16"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "title": "Puff Sleeve Blouse",
+     "color_family": "Blue",
+     "color_name": "Cobalt",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Blouses",
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 10.0
+      }
+     ]
+    },
+    "confidence": {
+     "title": 92,
+     "path": 85,
+     "color_family": 85,
+     "fibers": 60
+    },
+    "problems": [
+     {
+      "code": "fiber_sum",
+      "message": "Fibers add up to 10%"
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW12-MID",
+     "description": "",
+     "department": "",
+     "color": "",
+     "sizes": "",
+     "fibers": "",
+     "wholesale_price": "",
+     "country_of_origin": "",
+     "care": "",
+     "section": "",
+     "unclear": "",
+     "broken": "BW12-MID,Mid Wash HW straight jean,8/10/12/14/16/18,99% cotton 1% elastane,£2.300"
+    },
+    "data": {
+     "supplier_id": "S02",
+     "supplier_sku": "BW12-MID",
+     "supplier_color": "",
+     "size_system": "UK",
+     "currency": "GBP",
+     "country_of_origin": null,
+     "care": null
+    },
+    "confidence": {},
+    "problems": [
+     {
+      "code": "unreadable_row",
+      "message": "This line does not match the columns: BW12-MID,Mid Wash HW straight jean,8/10/12/14/16/18,99% cotton 1% elastane,£2.300"
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW12-WAS",
+     "description": "HW straight jean",
+     "department": "",
+     "color": "Washed Black",
+     "sizes": "8/10/12/14/16/18",
+     "fibers": "99% cotton 1% elastane",
+     "wholesale_price": "£23.00",
+     "country_of_origin": "",
+     "care": "",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S02",
+     "supplier_sku": "BW12-WAS",
+     "title": "High Waist Straight Jeans",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Jeans",
+     "supplier_color": "Washed Black",
+     "color_name": "Washed Black",
+     "color_family": "Black",
+     "size_system": "UK",
+     "sizes": [
+      "8",
+      "10",
+      "12",
+      "14",
+      "16",
+      "18"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12",
+      "14"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 99.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 1.0
+      }
+     ],
+     "wholesale_price": 23.0,
+     "currency": "GBP",
+     "retail_price_usd": 68.0,
+     "country_of_origin": null,
+     "care": null
+    },
+    "confidence": {
+     "title": 92,
+     "path": 95,
+     "color_family": 80,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW12-RIN",
+     "description": "HW straight jean",
+     "department": "",
+     "color": "Rinse",
+     "sizes": "8/10/12/14/16/18",
+     "fibers": "99% cotton 1% elastane",
+     "wholesale_price": "£23.00",
+     "country_of_origin": "",
+     "care": "",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S02",
+     "supplier_sku": "BW12-RIN",
+     "title": "High Waist Straight Jeans",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Jeans",
+     "supplier_color": "Rinse",
+     "color_name": "Rinse",
+     "color_family": "Blue",
+     "size_system": "UK",
+     "sizes": [
+      "8",
+      "10",
+      "12",
+      "14",
+      "16",
+      "18"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12",
+      "14"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 99.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 1.0
+      }
+     ],
+     "wholesale_price": 23.0,
+     "currency": "GBP",
+     "retail_price_usd": 68.0,
+     "country_of_origin": null,
+     "care": null
+    },
+    "confidence": {
+     "title": 92,
+     "path": 95,
+     "color_family": 80,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW13-RAV",
+     "description": "Mini shift dress",
+     "department": "",
+     "color": "Raven",
+     "sizes": "6/8/10/12/14",
+     "fibers": "63% polyester 33% viscose 4% elastane",
+     "wholesale_price": "£25.00",
+     "country_of_origin": "",
+     "care": "",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S02",
+     "supplier_sku": "BW13-RAV",
+     "title": "Mini Shift Dress",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Mini",
+     "supplier_color": "Raven",
+     "color_name": "Raven",
+     "color_family": "Grey",
+     "size_system": "UK",
+     "sizes": [
+      "6",
+      "8",
+      "10",
+      "12",
+      "14"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyester",
+       "percent": 63.0
+      },
+      {
+       "fiber": "viscose",
+       "percent": 33.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 4.0
+      }
+     ],
+     "wholesale_price": 25.0,
+     "currency": "GBP",
+     "retail_price_usd": 68.0,
+     "country_of_origin": null,
+     "care": null
+    },
+    "confidence": {
+     "title": 90,
+     "path": 90,
+     "color_family": 60,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW13-FUC",
+     "description": "Mini shift dress",
+     "department": "",
+     "color": "Fuchsia",
+     "sizes": "6/8/10/12/14",
+     "fibers": "63% polyester 33% viscose 4% elastane",
+     "wholesale_price": "£25.00",
+     "country_of_origin": "",
+     "care": "",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S02",
+     "supplier_sku": "BW13-FUC",
+     "title": "Mini Shift Dress",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Mini",
+     "supplier_color": "Fuchsia",
+     "color_name": "Fuchsia",
+     "color_family": "Pink",
+     "size_system": "UK",
+     "sizes": [
+      "6",
+      "8",
+      "10",
+      "12",
+      "14"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyester",
+       "percent": 63.0
+      },
+      {
+       "fiber": "viscose",
+       "percent": 33.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 4.0
+      }
+     ],
+     "wholesale_price": 25.0,
+     "currency": "GBP",
+     "retail_price_usd": 68.0,
+     "country_of_origin": null,
+     "care": null
+    },
+    "confidence": {
+     "title": 90,
+     "path": 90,
+     "color_family": 65,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW13-EME",
+     "description": "Mini shift dress",
+     "department": "",
+     "color": "Emerald",
+     "sizes": "6/8/10/12/14",
+     "fibers": "63% polyester 33% viscose 14% elastane",
+     "wholesale_price": "£25.00",
+     "country_of_origin": "",
+     "care": "",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S02",
+     "supplier_sku": "BW13-EME",
+     "supplier_color": "Emerald",
+     "size_system": "UK",
+     "currency": "GBP",
+     "country_of_origin": null,
+     "care": null,
+     "wholesale_price": 25.0,
+     "retail_price_usd": 68,
+     "sizes": [
+      "6",
+      "8",
+      "10",
+      "12",
+      "14"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "title": "Mini Shift Dress",
+     "color_family": "Green",
+     "color_name": "Emerald",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Mini",
+     "fibers": [
+      {
+       "fiber": "polyester",
+       "percent": 63.0
+      },
+      {
+       "fiber": "viscose",
+       "percent": 33.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 14.0
+      }
+     ]
+    },
+    "confidence": {
+     "title": 90,
+     "path": 90,
+     "color_family": 85,
+     "fibers": 60
+    },
+    "problems": [
+     {
+      "code": "fiber_sum",
+      "message": "Fibers add up to 110%"
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW14-STO",
+     "description": "Tailored short",
+     "department": "",
+     "color": "Stone",
+     "sizes": "8/10/12/14/16",
+     "fibers": "55% linen 45% cotton",
+     "wholesale_price": "£16.50",
+     "country_of_origin": "",
+     "care": "",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S02",
+     "supplier_sku": "BW14-STO",
+     "title": "Tailored Shorts",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Shorts",
+     "supplier_color": "Stone",
+     "color_name": "Stone",
+     "color_family": "Beige",
+     "size_system": "UK",
+     "sizes": [
+      "8",
+      "10",
+      "12",
+      "14",
+      "16"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "linen",
+       "percent": 55.0
+      },
+      {
+       "fiber": "cotton",
+       "percent": 45.0
+      }
+     ],
+     "wholesale_price": 16.5,
+     "currency": "GBP",
+     "retail_price_usd": 48.0,
+     "country_of_origin": null,
+     "care": null
+    },
+    "confidence": {
+     "title": 90,
+     "path": 90,
+     "color_family": 80,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW14-NAV",
+     "description": "Tailored short",
+     "department": "",
+     "color": "Navy",
+     "sizes": "8/10/12/14/16",
+     "fibers": "55% linen 4.5% cotton",
+     "wholesale_price": "£16.50",
+     "country_of_origin": "",
+     "care": "",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S02",
+     "supplier_sku": "BW14-NAV",
+     "supplier_color": "Navy",
+     "size_system": "UK",
+     "currency": "GBP",
+     "country_of_origin": null,
+     "care": null,
+     "wholesale_price": 16.5,
+     "retail_price_usd": 48,
+     "sizes": [
+      "8",
+      "10",
+      "12",
+      "14",
+      "16"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "title": "Tailored Shorts",
+     "color_family": "Navy",
+     "color_name": "Navy",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Shorts",
+     "fibers": [
+      {
+       "fiber": "linen",
+       "percent": 55.0
+      },
+      {
+       "fiber": "cotton",
+       "percent": 4.5
+      }
+     ]
+    },
+    "confidence": {
+     "title": 90,
+     "path": 90,
+     "color_family": 95,
+     "fibers": 60
+    },
+    "problems": [
+     {
+      "code": "fiber_sum",
+      "message": "Fibers add up to 59.5%"
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW14-TAN",
+     "description": "Tailored short",
+     "department": "",
+     "color": "Tangerine",
+     "sizes": "8/10/12/14/16",
+     "fibers": "55% linen 45% cotton",
+     "wholesale_price": "",
+     "country_of_origin": "",
+     "care": "",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S02",
+     "supplier_sku": "BW14-TAN",
+     "supplier_color": "Tangerine",
+     "size_system": "UK",
+     "currency": "GBP",
+     "country_of_origin": null,
+     "care": null,
+     "sizes": [
+      "8",
+      "10",
+      "12",
+      "14",
+      "16"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "title": "Tailored Shorts",
+     "color_family": "Orange",
+     "color_name": "Tangerine",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Shorts",
+     "fibers": [
+      {
+       "fiber": "linen",
+       "percent": 55.0
+      },
+      {
+       "fiber": "cotton",
+       "percent": 45.0
+      }
+     ]
+    },
+    "confidence": {
+     "title": 85,
+     "path": 85,
+     "color_family": 90,
+     "fibers": 95
+    },
+    "problems": [
+     {
+      "code": "missing_price",
+      "message": "No wholesale price"
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW15-CAM",
+     "description": "Longline trench",
+     "department": "",
+     "color": "Camel",
+     "sizes": "8/10/12/14/16",
+     "fibers": "65% polyester 35% cotton",
+     "wholesale_price": "£52.00",
+     "country_of_origin": "",
+     "care": "",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S02",
+     "supplier_sku": "BW15-CAM",
+     "title": "Longline Trench Coat",
+     "department": "women",
+     "category": "Outerwear",
+     "subcategory": "Coats",
+     "supplier_color": "Camel",
+     "color_name": "Camel",
+     "color_family": "Beige",
+     "size_system": "UK",
+     "sizes": [
+      "8",
+      "10",
+      "12",
+      "14",
+      "16"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyester",
+       "percent": 65.0
+      },
+      {
+       "fiber": "cotton",
+       "percent": 35.0
+      }
+     ],
+     "wholesale_price": 52.0,
+     "currency": "GBP",
+     "retail_price_usd": 148.0,
+     "country_of_origin": null,
+     "care": null
+    },
+    "confidence": {
+     "title": 85,
+     "path": 85,
+     "color_family": 80,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW15-BLA",
+     "description": "Longline trench",
+     "department": "",
+     "color": "Black",
+     "sizes": "8/1012/14/16",
+     "fibers": "65% polyester 35% cotton",
+     "wholesale_price": "£52.00",
+     "country_of_origin": "",
+     "care": "",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S02",
+     "supplier_sku": "BW15-BLA",
+     "supplier_color": "Black",
+     "size_system": "UK",
+     "currency": "GBP",
+     "country_of_origin": null,
+     "care": null,
+     "wholesale_price": 52.0,
+     "retail_price_usd": 148,
+     "title": "Longline Trench Coat",
+     "color_family": "Black",
+     "color_name": "Black",
+     "department": "women",
+     "category": "Outerwear",
+     "subcategory": "Coats",
+     "fibers": [
+      {
+       "fiber": "polyester",
+       "percent": 65.0
+      },
+      {
+       "fiber": "cotton",
+       "percent": 35.0
+      }
+     ]
+    },
+    "confidence": {
+     "title": 85,
+     "path": 85,
+     "color_family": 95,
+     "fibers": 95
+    },
+    "problems": [
+     {
+      "code": "bad_size_run",
+      "message": "Not a UK size: 1012"
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW15-MOS",
+     "description": "Longline trench",
+     "department": "",
+     "color": "Moss",
+     "sizes": "8/10/121416",
+     "fibers": "65% polyester 35% cotton",
+     "wholesale_price": "£52.00",
+     "country_of_origin": "",
+     "care": "",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S02",
+     "supplier_sku": "BW15-MOS",
+     "supplier_color": "Moss",
+     "size_system": "UK",
+     "currency": "GBP",
+     "country_of_origin": null,
+     "care": null,
+     "wholesale_price": 52.0,
+     "retail_price_usd": 148,
+     "title": "Longline Trench Coat",
+     "color_family": "Green",
+     "color_name": "Moss",
+     "department": "women",
+     "category": "Outerwear",
+     "subcategory": "Coats",
+     "fibers": [
+      {
+       "fiber": "polyester",
+       "percent": 65.0
+      },
+      {
+       "fiber": "cotton",
+       "percent": 35.0
+      }
+     ]
+    },
+    "confidence": {
+     "title": 85,
+     "path": 85,
+     "color_family": 55,
+     "fibers": 95
+    },
+    "problems": [
+     {
+      "code": "bad_size_run",
+      "message": "Not a UK size: 121416"
+     }
+    ]
+   }
+  ],
+  "S10_juno_email.txt": [
+   {
+    "raw": {
+     "supplier_sku": "JB-M1-WHI",
+     "description": "heavy tee",
+     "department": "MEN",
+     "color": "white",
+     "sizes": "S,M,L,XL,XXL",
+     "fibers": "100 cotton",
+     "wholesale_price": "7.50",
+     "country_of_origin": "India",
+     "care": "machine wash cold",
+     "unclear": "",
+     "section": ""
+    },
+    "data": {
+     "supplier_id": "S10",
+     "supplier_sku": "JB-M1-WHI",
+     "title": "Heavy T-Shirt",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "T-Shirts",
+     "supplier_color": "white",
+     "color_name": "White",
+     "color_family": "White",
+     "size_system": "letter",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 7.5,
+     "currency": "USD",
+     "retail_price_usd": 18.0,
+     "country_of_origin": "India",
+     "care": "machine wash cold"
+    },
+    "confidence": {
+     "title": 85,
+     "path": 92,
+     "color_family": 97,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-M1-BLA",
+     "description": "heavy tee",
+     "department": "MEN",
+     "color": "black",
+     "sizes": "S,M,L,XL,XXL",
+     "fibers": "100 cotton",
+     "wholesale_price": "7.50",
+     "country_of_origin": "India",
+     "care": "machine wash cold",
+     "unclear": "",
+     "section": ""
+    },
+    "data": {
+     "supplier_id": "S10",
+     "supplier_sku": "JB-M1-BLA",
+     "title": "Heavy T-Shirt",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "T-Shirts",
+     "supplier_color": "black",
+     "color_name": "Black",
+     "color_family": "Black",
+     "size_system": "letter",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 7.5,
+     "currency": "USD",
+     "retail_price_usd": 18.0,
+     "country_of_origin": "India",
+     "care": "machine wash cold"
+    },
+    "confidence": {
+     "title": 85,
+     "path": 92,
+     "color_family": 97,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-M1-HEA",
+     "description": "heavy tee",
+     "department": "MEN",
+     "color": "heather grey",
+     "sizes": "S,M,L,XL,XXL",
+     "fibers": "100 cotton",
+     "wholesale_price": "7.50",
+     "country_of_origin": "India",
+     "care": "machine wash cold",
+     "unclear": "",
+     "section": ""
+    },
+    "data": {
+     "supplier_id": "S10",
+     "supplier_sku": "JB-M1-HEA",
+     "title": "Heavy T-Shirt",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "T-Shirts",
+     "supplier_color": "heather grey",
+     "color_name": "Heather Grey",
+     "color_family": "Grey",
+     "size_system": "letter",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 7.5,
+     "currency": "USD",
+     "retail_price_usd": 18.0,
+     "country_of_origin": "India",
+     "care": "machine wash cold"
+    },
+    "confidence": {
+     "title": 85,
+     "path": 92,
+     "color_family": 93,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-M2-OAT",
+     "description": "long sleeve waffle",
+     "department": "MEN",
+     "color": "oatmeal",
+     "sizes": "S,M,L,XL",
+     "fibers": "60 cotton 40 polyester",
+     "wholesale_price": "10.00",
+     "country_of_origin": "India",
+     "care": "machine wash cold",
+     "unclear": "",
+     "section": ""
+    },
+    "data": {
+     "supplier_id": "S10",
+     "supplier_sku": "JB-M2-OAT",
+     "title": "Long Sleeve Waffle T-Shirt",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "T-Shirts",
+     "supplier_color": "oatmeal",
+     "color_name": "Oatmeal",
+     "color_family": "Beige",
+     "size_system": "letter",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 60.0
+      },
+      {
+       "fiber": "polyester",
+       "percent": 40.0
+      }
+     ],
+     "wholesale_price": 10.0,
+     "currency": "USD",
+     "retail_price_usd": 18.0,
+     "country_of_origin": "India",
+     "care": "machine wash cold"
+    },
+    "confidence": {
+     "title": 80,
+     "path": 85,
+     "color_family": 80,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-M2-NAV",
+     "description": "long sleeve waffle",
+     "department": "MEN",
+     "color": "navy",
+     "sizes": "S,M,L,XL",
+     "fibers": "60 cotton 40 polyester",
+     "wholesale_price": "10.00",
+     "country_of_origin": "India",
+     "care": "machine wash cold",
+     "unclear": "",
+     "section": ""
+    },
+    "data": {
+     "supplier_id": "S10",
+     "supplier_sku": "JB-M2-NAV",
+     "title": "Long Sleeve Waffle T-Shirt",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "T-Shirts",
+     "supplier_color": "navy",
+     "color_name": "Navy",
+     "color_family": "Navy",
+     "size_system": "letter",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 60.0
+      },
+      {
+       "fiber": "polyester",
+       "percent": 40.0
+      }
+     ],
+     "wholesale_price": 10.0,
+     "currency": "USD",
+     "retail_price_usd": 18.0,
+     "country_of_origin": "India",
+     "care": "machine wash cold"
+    },
+    "confidence": {
+     "title": 80,
+     "path": 85,
+     "color_family": 97,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-M2-BRI",
+     "description": "long sleeve waffle",
+     "department": "MEN",
+     "color": "brick",
+     "sizes": "S,M,L,XL",
+     "fibers": "60 cotton 40 polyester",
+     "wholesale_price": "10.00",
+     "country_of_origin": "India",
+     "care": "machine wash cold",
+     "unclear": "",
+     "section": ""
+    },
+    "data": {
+     "supplier_id": "S10",
+     "supplier_sku": "JB-M2-BRI",
+     "title": "Long Sleeve Waffle T-Shirt",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "T-Shirts",
+     "supplier_color": "brick",
+     "color_name": "Brick",
+     "color_family": "Red",
+     "size_system": "letter",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 60.0
+      },
+      {
+       "fiber": "polyester",
+       "percent": 40.0
+      }
+     ],
+     "wholesale_price": 10.0,
+     "currency": "USD",
+     "retail_price_usd": 18.0,
+     "country_of_origin": "India",
+     "care": "machine wash cold"
+    },
+    "confidence": {
+     "title": 80,
+     "path": 85,
+     "color_family": 60,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-M3-BLA",
+     "description": "jogger short",
+     "department": "MEN",
+     "color": "black",
+     "sizes": "S,M,L,XL",
+     "fibers": "80 cotton 20 polyester",
+     "wholesale_price": "11.00",
+     "country_of_origin": "India",
+     "care": "machine wash cold",
+     "unclear": "",
+     "section": ""
+    },
+    "data": {
+     "supplier_id": "S10",
+     "supplier_sku": "JB-M3-BLA",
+     "title": "Jogger Shorts",
+     "department": "men",
+     "category": "Bottoms",
+     "subcategory": "Shorts",
+     "supplier_color": "black",
+     "color_name": "Black",
+     "color_family": "Black",
+     "size_system": "letter",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 80.0
+      },
+      {
+       "fiber": "polyester",
+       "percent": 20.0
+      }
+     ],
+     "wholesale_price": 11.0,
+     "currency": "USD",
+     "retail_price_usd": 28.0,
+     "country_of_origin": "India",
+     "care": "machine wash cold"
+    },
+    "confidence": {
+     "title": 85,
+     "path": 85,
+     "color_family": 97,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-M3-ARM",
+     "description": "jogger short",
+     "department": "MEN",
+     "color": "army",
+     "sizes": "S,M,L,XL",
+     "fibers": "80 cotton 20 polyester",
+     "wholesale_price": "11.00",
+     "country_of_origin": "India",
+     "care": "machine wash cold",
+     "unclear": "",
+     "section": ""
+    },
+    "data": {
+     "supplier_id": "S10",
+     "supplier_sku": "JB-M3-ARM",
+     "title": "Jogger Shorts",
+     "department": "men",
+     "category": "Bottoms",
+     "subcategory": "Shorts",
+     "supplier_color": "army",
+     "color_name": "Army",
+     "color_family": "Olive",
+     "size_system": "letter",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 80.0
+      },
+      {
+       "fiber": "polyester",
+       "percent": 20.0
+      }
+     ],
+     "wholesale_price": 11.0,
+     "currency": "USD",
+     "retail_price_usd": 28.0,
+     "country_of_origin": "India",
+     "care": "machine wash cold"
+    },
+    "confidence": {
+     "title": 85,
+     "path": 85,
+     "color_family": 85,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-M3-ASH",
+     "description": "jogger short",
+     "department": "MEN",
+     "color": "ash",
+     "sizes": "S,M,L,XL",
+     "fibers": "80 cotton 20 polyester",
+     "wholesale_price": "11.00",
+     "country_of_origin": "India",
+     "care": "machine wash cold",
+     "unclear": "",
+     "section": ""
+    },
+    "data": {
+     "supplier_id": "S10",
+     "supplier_sku": "JB-M3-ASH",
+     "title": "Jogger Shorts",
+     "department": "men",
+     "category": "Bottoms",
+     "subcategory": "Shorts",
+     "supplier_color": "ash",
+     "color_name": "Ash",
+     "color_family": "Grey",
+     "size_system": "letter",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 80.0
+      },
+      {
+       "fiber": "polyester",
+       "percent": 20.0
+      }
+     ],
+     "wholesale_price": 11.0,
+     "currency": "USD",
+     "retail_price_usd": 28.0,
+     "country_of_origin": "India",
+     "care": "machine wash cold"
+    },
+    "confidence": {
+     "title": 85,
+     "path": 85,
+     "color_family": 90,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-W1-WHI",
+     "description": "baby tee",
+     "department": "WOMEN",
+     "color": "white",
+     "sizes": "XS,S,M,L",
+     "fibers": "95 cotton 5 spandex",
+     "wholesale_price": "6.50",
+     "country_of_origin": "India",
+     "care": "machine wash cold",
+     "unclear": "",
+     "section": ""
+    },
+    "data": {
+     "supplier_id": "S10",
+     "supplier_sku": "JB-W1-WHI",
+     "title": "Baby T-Shirt",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "T-Shirts",
+     "supplier_color": "white",
+     "color_name": "White",
+     "color_family": "White",
+     "size_system": "letter",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 95.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 5.0
+      }
+     ],
+     "wholesale_price": 6.5,
+     "currency": "USD",
+     "retail_price_usd": 18.0,
+     "country_of_origin": "India",
+     "care": "machine wash cold"
+    },
+    "confidence": {
+     "title": 85,
+     "path": 90,
+     "color_family": 97,
+     "fibers": 93
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-W1-BUB",
+     "description": "baby tee",
+     "department": "WOMEN",
+     "color": "bubblegum",
+     "sizes": "XS,S,M,L",
+     "fibers": "95 cotton 5 spandex",
+     "wholesale_price": "6.50",
+     "country_of_origin": "India",
+     "care": "machine wash cold",
+     "unclear": "",
+     "section": ""
+    },
+    "data": {
+     "supplier_id": "S10",
+     "supplier_sku": "JB-W1-BUB",
+     "title": "Baby T-Shirt",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "T-Shirts",
+     "supplier_color": "bubblegum",
+     "color_name": "Bubblegum",
+     "color_family": "Pink",
+     "size_system": "letter",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 95.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 5.0
+      }
+     ],
+     "wholesale_price": 6.5,
+     "currency": "USD",
+     "retail_price_usd": 18.0,
+     "country_of_origin": "India",
+     "care": "machine wash cold"
+    },
+    "confidence": {
+     "title": 85,
+     "path": 90,
+     "color_family": 90,
+     "fibers": 93
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-W1-SKY",
+     "description": "baby tee",
+     "department": "WOMEN",
+     "color": "sky",
+     "sizes": "XS,S,M,L",
+     "fibers": "95 cotton 5 spandex",
+     "wholesale_price": "6.50",
+     "country_of_origin": "India",
+     "care": "machine wash cold",
+     "unclear": "",
+     "section": ""
+    },
+    "data": {
+     "supplier_id": "S10",
+     "supplier_sku": "JB-W1-SKY",
+     "title": "Baby T-Shirt",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "T-Shirts",
+     "supplier_color": "sky",
+     "color_name": "Sky",
+     "color_family": "Blue",
+     "size_system": "letter",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 95.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 5.0
+      }
+     ],
+     "wholesale_price": 6.5,
+     "currency": "USD",
+     "retail_price_usd": 18.0,
+     "country_of_origin": "India",
+     "care": "machine wash cold"
+    },
+    "confidence": {
+     "title": 85,
+     "path": 90,
+     "color_family": 90,
+     "fibers": 93
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-W2-BLA",
+     "description": "boxy tee",
+     "department": "WOMEN",
+     "color": "black",
+     "sizes": "XS,S,M,L,XL",
+     "fibers": "100 cotton",
+     "wholesale_price": "7.25",
+     "country_of_origin": "India",
+     "care": "machine wash cold",
+     "unclear": "",
+     "section": ""
+    },
+    "data": {
+     "supplier_id": "S10",
+     "supplier_sku": "JB-W2-BLA",
+     "title": "Boxy T-Shirt",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "T-Shirts",
+     "supplier_color": "black",
+     "color_name": "Black",
+     "color_family": "Black",
+     "size_system": "letter",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 7.25,
+     "currency": "USD",
+     "retail_price_usd": 18.0,
+     "country_of_origin": "India",
+     "care": "machine wash cold"
+    },
+    "confidence": {
+     "title": 95,
+     "path": 90,
+     "color_family": 98,
+     "fibers": 98
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-W2-BUT",
+     "description": "boxy tee",
+     "department": "WOMEN",
+     "color": "butter",
+     "sizes": "XS,S,M,L,XL",
+     "fibers": "100 cotton",
+     "wholesale_price": "7.25",
+     "country_of_origin": "India",
+     "care": "machine wash cold",
+     "unclear": "",
+     "section": ""
+    },
+    "data": {
+     "supplier_id": "S10",
+     "supplier_sku": "JB-W2-BUT",
+     "title": "Boxy T-Shirt",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "T-Shirts",
+     "supplier_color": "butter",
+     "color_name": "Butter",
+     "color_family": "Yellow",
+     "size_system": "letter",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 7.25,
+     "currency": "USD",
+     "retail_price_usd": 18.0,
+     "country_of_origin": "India",
+     "care": "machine wash cold"
+    },
+    "confidence": {
+     "title": 95,
+     "path": 90,
+     "color_family": 70,
+     "fibers": 98
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-W2-LAV",
+     "description": "boxy tee",
+     "department": "WOMEN",
+     "color": "lavender",
+     "sizes": "XS,S,M,L,XL",
+     "fibers": "100 cotton",
+     "wholesale_price": "7.25",
+     "country_of_origin": "India",
+     "care": "machine wash cold",
+     "unclear": "",
+     "section": ""
+    },
+    "data": {
+     "supplier_id": "S10",
+     "supplier_sku": "JB-W2-LAV",
+     "title": "Boxy T-Shirt",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "T-Shirts",
+     "supplier_color": "lavender",
+     "color_name": "Lavender",
+     "color_family": "Purple",
+     "size_system": "letter",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 7.25,
+     "currency": "USD",
+     "retail_price_usd": 18.0,
+     "country_of_origin": "India",
+     "care": "machine wash cold"
+    },
+    "confidence": {
+     "title": 95,
+     "path": 90,
+     "color_family": 75,
+     "fibers": 98
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-W3-BLA",
+     "description": "tank mini dress",
+     "department": "WOMEN",
+     "color": "black",
+     "sizes": "XS,S,M,L",
+     "fibers": "95 cotton 5 spandex",
+     "wholesale_price": "12.50",
+     "country_of_origin": "India",
+     "care": "machine wash cold",
+     "unclear": "",
+     "section": ""
+    },
+    "data": {
+     "supplier_id": "S10",
+     "supplier_sku": "JB-W3-BLA",
+     "title": "Tank Mini Dress",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Mini",
+     "supplier_color": "black",
+     "color_name": "Black",
+     "color_family": "Black",
+     "size_system": "letter",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 95.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 5.0
+      }
+     ],
+     "wholesale_price": 12.5,
+     "currency": "USD",
+     "retail_price_usd": 28.0,
+     "country_of_origin": "India",
+     "care": "machine wash cold"
+    },
+    "confidence": {
+     "title": 95,
+     "path": 95,
+     "color_family": 98,
+     "fibers": 97
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-W3-CHE",
+     "description": "tank mini dress",
+     "department": "WOMEN",
+     "color": "cherry",
+     "sizes": "XS,S,M,L",
+     "fibers": "95 cotton 5 spandex",
+     "wholesale_price": "12.50",
+     "country_of_origin": "India",
+     "care": "machine wash cold",
+     "unclear": "",
+     "section": ""
+    },
+    "data": {
+     "supplier_id": "S10",
+     "supplier_sku": "JB-W3-CHE",
+     "title": "Tank Mini Dress",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Mini",
+     "supplier_color": "cherry",
+     "color_name": "Cherry",
+     "color_family": "Red",
+     "size_system": "letter",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 95.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 5.0
+      }
+     ],
+     "wholesale_price": 12.5,
+     "currency": "USD",
+     "retail_price_usd": 28.0,
+     "country_of_origin": "India",
+     "care": "machine wash cold"
+    },
+    "confidence": {
+     "title": 95,
+     "path": 95,
+     "color_family": 90,
+     "fibers": 97
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-W3-SAG",
+     "description": "tank mini dress",
+     "department": "WOMEN",
+     "color": "sage",
+     "sizes": "XS,S,M,L",
+     "fibers": "95 cotton 5 spandex",
+     "wholesale_price": "12.50",
+     "country_of_origin": "India",
+     "care": "machine wash cold",
+     "unclear": "",
+     "section": ""
+    },
+    "data": {
+     "supplier_id": "S10",
+     "supplier_sku": "JB-W3-SAG",
+     "title": "Tank Mini Dress",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Mini",
+     "supplier_color": "sage",
+     "color_name": "Sage",
+     "color_family": "Green",
+     "size_system": "letter",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 95.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 5.0
+      }
+     ],
+     "wholesale_price": 12.5,
+     "currency": "USD",
+     "retail_price_usd": 28.0,
+     "country_of_origin": "India",
+     "care": "machine wash cold"
+    },
+    "confidence": {
+     "title": 95,
+     "path": 95,
+     "color_family": 80,
+     "fibers": 97
+    },
+    "problems": []
+   }
+  ]
+ }
+}

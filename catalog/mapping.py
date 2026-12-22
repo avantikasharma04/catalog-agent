@@ -60,7 +60,7 @@ def build_prompt(parsed):
         "filename": parsed.filename,
         "columns": parsed.columns,
         "notes": parsed.notes,
-        "sample_rows": parsed.rows[:SAMPLE_ROWS],
+        "sample_rows": [r for r in parsed.rows if "_broken" not in r][:SAMPLE_ROWS],
     }
     return "Line sheet:\n" + json.dumps(sheet, ensure_ascii=False, indent=1)
 

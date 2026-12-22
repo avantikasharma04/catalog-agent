@@ -87,3 +87,18 @@ Almost all remaining misses are category and color choices that no instruction c
 Scores on these products are optimistic, because the guide was written after reading their misses.
 
 **Idempotency on the real store.** Sending 3 products a second time gave "updated 3, created 0".
+
+## Blind test 1
+
+**Dec 22.** Avantika edited 6 lines of Brightwell's CSV without saying what she changed. 1 run each.
+
+| | Model for everything | Hybrid |
+|---|---|---|
+| Her mistakes caught | 4/4 | 0/4 |
+| Brightwell products in the output | 18/18 | 3/18 |
+
+**The hybrid lost 15 products without any warning.** One line had an opening quote and no closing quote. Python's CSV reader treated the rest of the file as part of that one cell. No check compared the number of lines in the file with the number of products that came out. The model-only version read the raw rows and explained the broken quote.
+
+She labelled two more edits as harmless that also changed the price (27.50 to 0.2750, and 23.00 to 2.300). The model flagged both. Counting them as mistakes gives 6/6 against 1/6.
+
+**Fixed after this run.** A line that cannot be read, or has the wrong number of cells, is now kept as an unreadable row and sent to a person, and the lines after it are read normally. Any rerun on this file is no longer blind.

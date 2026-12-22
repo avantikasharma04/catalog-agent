@@ -84,6 +84,10 @@ class Judgments(BaseModel):
 def read_table(parsed, mapping):
     records = []
     for row in parsed.rows:
+        if "_broken" in row:
+            records.append({**dict.fromkeys(FIELDS, ""), "supplier_sku": row["_first"], "section": "", "unclear": "",
+                            "broken": row["_broken"]})
+            continue
         record = {name: row.get(mapping[name]["column"], "") for name in FIELDS}
         if mapping["size_columns"]:
             record["sizes"] = "/".join(c for c in mapping["size_columns"] if row.get(c))
@@ -103,10 +107,11 @@ def read_text(parsed, model, earlier):
 
 def judge(records, notes, supplier, model):
     results, origin, care = {}, "", ""
-    for start in range(0, len(records), BATCH):
+    readable = [(i, r) for i, r in enumerate(records) if not r.get("broken")]
+    for start in range(0, len(readable), BATCH):
         rows = [{"row": i, "description": r["description"], "color": r["color"], "fibers": r["fibers"],
                  "sizes": r["sizes"], "department": r["department"], "section": r["section"]}
-                for i, r in enumerate(records[start:start + BATCH], start)]
+                for i, r in readable[start:start + BATCH]]
         prompt = json.dumps({"supplier_departments": supplier["departments"], "notes": notes, "rows": rows}, ensure_ascii=False, indent=1)
         answer, _ = model.ask(JUDGE_SYSTEM, prompt, Judgments, max_tokens=8000)
         wanted = {r["row"] for r in rows}

@@ -22,6 +22,8 @@ def build(record, judgment, supplier_id, supplier, source_numbers):
         "size_system": system, "currency": currency,
         "country_of_origin": rules.country(record["country_of_origin"]) or None, "care": record["care"] or None,
     }
+    if record.get("broken"):
+        return data, {}, [problem("unreadable_row", f"This line does not match the columns: {record['broken']}")]
     if record["unclear"]:
         problems.append(problem("ambiguous_text", record["unclear"]))
     for name, label in (("supplier_sku", "SKU"), ("description", "Description"), ("color", "Color")):

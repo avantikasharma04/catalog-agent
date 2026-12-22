@@ -1,5 +1,6 @@
 import argparse
 import csv
+import difflib
 import json
 import shutil
 import sys
@@ -20,8 +21,8 @@ from catalog.versions import model_for_everything
 
 FOLDER = ROOT / "data" / "blind"
 ANSWERS = FOLDER / "answers.csv"
-FILES = ["S02_brightwell_ss27.csv", "S04_denholm_ss27.xlsx", "S05_esme_email.txt",
-         "S06_fjordline_ss27.xlsx", "S07_garrick_ss27.csv", "S10_juno_email.txt"]
+ORIGINALS = ROOT / "data" / "suppliers"
+FILES = ["S02_brightwell_ss27.csv", "S10_juno_email.txt"]
 VERSIONS = {"hybrid": process, "model": model_for_everything}
 
 
@@ -31,24 +32,66 @@ def prepare():
         if (FOLDER / name).exists():
             print(f"{name} is already there, left alone")
         else:
-            shutil.copy(ROOT / "data" / "suppliers" / name, FOLDER / name)
+            shutil.copy(ORIGINALS / name, FOLDER / name)
             print(f"copied {name}")
-    if not ANSWERS.exists():
-        with open(ANSWERS, "w", newline="", encoding="utf-8") as f:
-            csv.writer(f).writerow(["file", "supplier_sku", "what_i_changed", "should_go_to_review"])
-    print(f"\nEdit the files in {FOLDER.relative_to(ROOT)}, and write each change in answers.csv")
+    print("\nNow change some product lines in those files, save, and run: python scripts/blind.py run")
+
+
+def line_sku(line):
+    return line.removeprefix("- ").split(" / ")[0].split(",")[0].strip()
+
+
+def find_changes(name):
+    old = (ORIGINALS / name).read_text(encoding="utf-8").splitlines()
+    new = (FOLDER / name).read_text(encoding="utf-8-sig").splitlines()
+    skus = {line_sku(line) for line in old if any(c.isdigit() for c in line_sku(line))}
+    changes = []
+    for kind, a, b, c, d in difflib.SequenceMatcher(None, old, new, autojunk=False).get_opcodes():
+        if kind == "equal":
+            continue
+        before, after = old[a:b], new[c:d]
+        for i, line in enumerate(after):
+            if line.strip():
+                previous = before[i] if i < len(before) else ""
+                changes.append({"file": name, "supplier_sku": line_sku(line), "before": previous, "after": line,
+                                "known": bool(previous) and line_sku(previous) in skus or line_sku(line) in skus})
+    return changes
+
+
+def ask_about(changes):
+    rows = []
+    print(f"You changed {len(changes)} lines. For each one: would a careful shop worker want to check it "
+          "with the supplier before selling it?\n")
+    for change in changes:
+        print(f"  before: {change['before'] or '(new line)'}\n  after:  {change['after']}")
+        answer = ""
+        while answer not in ("y", "n"):
+            answer = input("  check it? y or n: ").strip().lower()[:1]
+        print()
+        rows.append({"file": change["file"], "supplier_sku": change["supplier_sku"],
+                     "what_i_changed": f"{change['before']} => {change['after']}",
+                     "should_go_to_review": "yes" if answer == "y" else "no"})
+    with open(ANSWERS, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, ["file", "supplier_sku", "what_i_changed", "should_go_to_review"])
+        writer.writeheader()
+        writer.writerows(rows)
+    return rows
 
 
 def load_answers():
-    with open(ANSWERS, encoding="utf-8-sig") as f:
-        rows = [{k: (v or "").strip() for k, v in row.items() if k} for row in csv.DictReader(f)]
-    rows = [row for row in rows if row["supplier_sku"]]
-    unknown = {row["file"] for row in rows} - set(FILES)
-    if unknown:
-        sys.exit(f"FAILED: answers.csv names files that are not in the test: {', '.join(sorted(unknown))}")
-    if not rows:
-        sys.exit("FAILED: answers.csv is empty")
-    return rows
+    changes = [change for name in FILES for change in find_changes(name)]
+    general = [change for change in changes if not change["known"]]
+    changes = [change for change in changes if change["known"]]
+    for change in general:
+        print(f"Not scored, because it is not a product line: {change['after']}")
+    if not changes:
+        sys.exit("No changed product lines found. Edit the files in data/blind, save them, then run this again.")
+    if ANSWERS.exists():
+        with open(ANSWERS, encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+        if [r["what_i_changed"] for r in rows] == [f"{c['before']} => {c['after']}" for c in changes]:
+            return rows
+    return ask_about(changes)
 
 
 def run(version, suppliers, mappings):
@@ -85,7 +128,8 @@ def judge(results, answers, already_bad):
         wanted += should
         caught += should and flagged
         verdict = "ok" if flagged == should else "MISSED" if should else "FALSE ALARM"
-        lines.append(f"  {verdict:12} {row['supplier_sku']:12} {row['what_i_changed']}  ->  {why}")
+        after = row["what_i_changed"].split(" => ")[-1]
+        lines.append(f"  {verdict:12} {after}\n               system said: {why}")
     untouched = [k for k in decisions if k not in touched and k not in already_bad]
     alarms = [k for k in untouched if any(decisions[k])]
     return {"caught": caught, "wanted": wanted, "untouched": len(untouched),
