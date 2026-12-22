@@ -4,6 +4,7 @@ from pathlib import Path
 import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
+from psycopg_pool import ConnectionPool
 
 SCHEMA = Path(__file__).with_name("schema.sql")
 
@@ -12,11 +13,22 @@ class DatabaseError(Exception):
     pass
 
 
-def connect():
+def database_url():
     url = os.environ.get("DATABASE_URL", "").strip()
     if not url:
         raise DatabaseError("Missing in .env: DATABASE_URL")
-    return psycopg.connect(url, row_factory=dict_row, connect_timeout=20)
+    return url
+
+
+def connect():
+    return psycopg.connect(database_url(), row_factory=dict_row, connect_timeout=20)
+
+
+def open_pool():
+    return ConnectionPool(
+        database_url(), min_size=1, max_size=4, open=True, check=ConnectionPool.check_connection,
+        kwargs={"row_factory": dict_row, "connect_timeout": 20},
+    )
 
 
 def create_tables(conn):

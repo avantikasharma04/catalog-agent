@@ -17,6 +17,11 @@ def form_values(raw, data):
     }
 
 
+def price_needs_confirming(form, before, problems):
+    flagged = any(p.get("code") in ("missing_price", "price_outlier") for p in problems)
+    return flagged or form["wholesale_price"].strip() != before["wholesale_price"].strip()
+
+
 def resolve(form, supplier_id, supplier):
     form = {k: str(v).strip() for k, v in form.items()}
     problems = {}

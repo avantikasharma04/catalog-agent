@@ -117,3 +117,10 @@ She labelled two more edits as harmless that also changed the price (27.50 to 0.
 Still optimistic, because the guide was written from misses on these same products.
 
 Known gap: the sage slip dress (LX204-SAG) was a draft from run 1 and now needs review, but its old draft is still in the store. Nothing withdraws a draft when a later run changes its mind.
+
+## Review page, first real use
+
+**Dec 22.** Avantika used it on the real database and store: fixed one product, approved one.
+
+- The count looked stuck and the page was slow. Every click opened a new database connection and downloaded the whole catalog again. Now connections are reused, the page updates only what changed, and buttons say Saving or Publishing.
+- The model suggested a missing price from the other colors and told the person to confirm it, but one click accepted it. Missing, unusual or edited prices now need a "supplier has confirmed" tick, checked on the server and saved in the trace.

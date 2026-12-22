@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import pytest
 
 from catalog.llm import Model
-from catalog.review import form_values, resolve
+from catalog.review import form_values, price_needs_confirming, resolve
 from catalog.suggest import Suggestions, suggest
 
 SUPPLIERS = json.loads((Path(__file__).resolve().parent.parent / "data" / "suppliers.json").read_text(encoding="utf-8"))
@@ -45,3 +45,12 @@ def test_suggestions_only_attach_to_flagged_products():
     found = suggest(results, Model(client))
     assert list(found) == [1]
     assert found[1][0]["value"] == "55% linen, 45% cotton"
+
+
+def test_a_new_or_suspicious_price_needs_the_supplier_to_confirm_it():
+    before = {**FORM, "wholesale_price": ""}
+    outlier = [{"code": "price_outlier", "message": "x"}]
+    fibers = [{"code": "fiber_sum", "message": "x"}]
+    assert price_needs_confirming(FORM, before, fibers)
+    assert price_needs_confirming(FORM, FORM, outlier)
+    assert not price_needs_confirming(FORM, FORM, fibers)

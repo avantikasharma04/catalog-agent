@@ -2,7 +2,7 @@ anthropic
 pydantic>=2
 fastapi
 uvicorn
-psycopg[binary]
+psycopg[binary,pool]
 openpyxl
 pdfplumber
 httpx

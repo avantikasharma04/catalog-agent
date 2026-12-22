@@ -35,7 +35,10 @@ table { width:100%; border-collapse:collapse; background:var(--card); border:1px
 th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
 th { font-size:12px; color:var(--soft); font-weight:500; }
 .scroll { overflow-x:auto; }
-#message { min-height:22px; margin-bottom:12px; }
+#message { position:sticky; top:0; z-index:1; background:var(--paper); padding:8px 0; min-height:38px; margin-bottom:8px; }
+.confirm { display:flex; gap:8px; align-items:center; margin-top:14px; font-size:14px; color:var(--ink); }
+.confirm input { width:auto; margin:0; }
+[hidden] { display:none !important; }
 </style>
 </head>
 <body>
@@ -79,6 +82,21 @@ function field(name, value, item) {
   return el("label", {}, text, input, el("span"));
 }
 
+async function run(buttons, busy, work) {
+  const text = buttons[0].textContent;
+  buttons.forEach(b => { b.disabled = true; });
+  buttons[0].textContent = busy;
+  try { await work(); } catch (error) { say(error.message); }
+  buttons.forEach(b => { b.disabled = false; });
+  buttons[0].textContent = text;
+}
+
+function showCounts() {
+  const c = state.counts;
+  document.getElementById("tab-review").textContent = `Needs a fix (${c.review})`;
+  document.getElementById("tab-drafts").textContent = `Ready to approve (${c.drafted})`;
+}
+
 function reviewCard(item) {
   const form = el("form", { className:"grid" }, ...Object.entries(item.form).map(([k, v]) => field(k, v, item)));
   const approve = el("button", { className:"btn go", type:"button", textContent:"Save as draft" });
@@ -88,55 +106,70 @@ function reviewCard(item) {
     const has = s.field !== "none" && s.value;
     const words = el("div", {}, has ? el("strong", { textContent:`${LABELS[s.field]}: ${s.value}. ` }) : null, s.reason);
     const use = has ? el("button", { className:"btn", type:"button", textContent:"Use this" }) : null;
-    if (use) use.onclick = () => { form.elements[s.field].value = s.value; form.elements[s.field].focus(); };
+    if (use) use.onclick = () => { form.elements[s.field].value = s.value; form.elements[s.field].focus(); form.elements[s.field].dispatchEvent(new Event("input")); };
     return el("div", { className:"suggest" }, words, use);
   });
+  const tick = el("input", { type:"checkbox" });
+  const confirm = el("label", { className:"confirm" }, tick, "The supplier has confirmed this price");
+  const price = form.elements.wholesale_price;
+  const askForTick = () => { confirm.hidden = !item.confirm_price && price.value.trim() === item.form.wholesale_price.trim(); };
+  price.oninput = () => { tick.checked = false; askForTick(); };
+  askForTick();
   const card = el("article", { className:"card" },
     el("div", { className:"top" }, el("h2", { textContent:heading }), el("span", { className:"muted", textContent:`${item.supplier}, ${item.file}` })),
     ...item.problems.map(p => el("p", { className:"problem", textContent:p })),
-    ...hints, form, el("div", { className:"actions" }, approve, reject));
-  const run = async (button, work) => {
-    button.disabled = true;
-    try { await work(); } catch (error) { say(error.message); } finally { button.disabled = false; }
+    ...hints, form, confirm, el("div", { className:"actions" }, approve, reject));
+  const done = text => {
+    state.items = state.items.filter(i => i !== item);
+    state.counts.review -= 1;
+    card.remove();
+    showCounts();
+    say(text);
   };
-  approve.onclick = () => run(approve, async () => {
-    const answer = await call(`/api/review/${item.id}/approve`, Object.fromEntries(new FormData(form)));
+  approve.onclick = () => run([approve, reject], "Saving", async () => {
+    const answer = await call(`/api/review/${item.id}/approve`, { ...Object.fromEntries(new FormData(form)), price_confirmed:tick.checked });
     for (const input of form.elements) {
       const problem = (answer.problems || {})[input.name] || "";
       input.parentElement.classList.toggle("bad", Boolean(problem));
       input.nextElementSibling.textContent = problem;
     }
     if (!answer.ok) return say("Not saved yet. Fix the fields marked in red.");
-    await load(`${heading} saved as a draft at $${answer.price}.`);
+    state.drafts.push(answer.draft);
+    state.counts.drafted += 1;
+    document.getElementById("drafts").replaceChildren(draftTable());
+    done(`${heading} saved as a draft at $${answer.draft.price}.`);
   });
-  reject.onclick = () => run(reject, async () => { await call(`/api/review/${item.id}/reject`, {}); await load(`${heading} left out of the store.`); });
+  reject.onclick = () => run([reject, approve], "Saving", async () => { await call(`/api/review/${item.id}/reject`, {}); done(`${heading} left out of the store.`); });
   return card;
 }
 
 function draftTable() {
   const rows = state.drafts.map(d => {
     const button = el("button", { className:"btn go", textContent:"Approve" });
-    button.onclick = async () => {
-      button.disabled = true;
-      try { await call(`/api/drafts/${d.id}/publish`, {}); await load(`${d.title} in ${d.color} is live.`); }
-      catch (error) { say(error.message); button.disabled = false; }
-    };
-    return el("tr", {}, el("td", {}, el("strong", { textContent:d.title }), el("div", { className:"muted", textContent:`${d.supplier}, ${d.sku}` })),
+    button.onclick = () => run([button], "Publishing", async () => {
+      await call(`/api/drafts/${d.id}/publish`, {});
+      state.drafts = state.drafts.filter(x => x !== d);
+      state.counts.drafted -= 1;
+      state.counts.published += 1;
+      row.remove();
+      showCounts();
+      say(`${d.title} in ${d.color} is live.`);
+    });
+    const row = el("tr", {}, el("td", {}, el("strong", { textContent:d.title }), el("div", { className:"muted", textContent:`${d.supplier}, ${d.sku}` })),
       el("td", { textContent:`${d.color} (${d.family})` }), el("td", { textContent:d.path }), el("td", { textContent:d.sizes.join(" ") }),
       el("td", { textContent:`$${d.price}` }), el("td", {}, button));
+    return row;
   });
   const head = el("tr", {}, ...["Product", "Color", "Category", "US sizes", "Price", ""].map(t => el("th", { textContent:t })));
   return el("div", { className:"scroll" }, el("table", {}, el("thead", {}, head), el("tbody", {}, ...rows)));
 }
 
-async function load(text) {
+async function load() {
   state = await call("/api/state");
-  const c = state.counts;
-  document.getElementById("tab-review").textContent = `Needs a fix (${c.review})`;
-  document.getElementById("tab-drafts").textContent = `Ready to approve (${c.drafted})`;
+  showCounts();
   document.getElementById("review").replaceChildren(...(state.items.length ? state.items.map(reviewCard) : [el("p", { textContent:"Nothing needs a fix. Process a supplier file to add products." })]));
   document.getElementById("drafts").replaceChildren(state.drafts.length ? draftTable() : el("p", { textContent:"No drafts are waiting. Fix a product or send new drafts." }));
-  say(text || `${c.published} live in the store.`);
+  say(`${state.counts.published} live in the store.`);
 }
 function show(name) {
   for (const tab of ["review", "drafts"]) {

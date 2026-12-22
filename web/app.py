@@ -2,6 +2,7 @@ import json
 import os
 import secrets
 import sys
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 import httpx
@@ -22,6 +23,7 @@ SUPPLIERS = json.loads((ROOT / "data" / "suppliers.json").read_text(encoding="ut
 PAGE = Path(__file__).with_name("index.html")
 login = HTTPBasic()
 shops = []
+pools = []
 
 
 def person(credentials: HTTPBasicCredentials = Depends(login)):
@@ -39,7 +41,30 @@ def shop():
     return shops[0]
 
 
-app = FastAPI(title="Linea catalog review", docs_url=None, redoc_url=None, openapi_url=None)
+def database():
+    if not pools:
+        pools.append(db.open_pool())
+    return pools[0].connection()
+
+
+def draft_row(product, supplier_name):
+    data = product["data"]
+    return {
+        "id": product["id"], "supplier": supplier_name, "sku": product["supplier_sku"], "title": data["title"],
+        "color": data.get("color_name") or data["supplier_color"], "family": data["color_family"],
+        "path": f"{data['department']} > {data['category']} > {data['subcategory']}",
+        "sizes": data["us_sizes"], "price": data["retail_price_usd"],
+    }
+
+
+@asynccontextmanager
+async def lifespan(app):
+    yield
+    while pools:
+        pools.pop().close()
+
+
+app = FastAPI(title="Linea catalog review", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
 
 
 class Form(BaseModel):
@@ -54,6 +79,7 @@ class Form(BaseModel):
     wholesale_price: str
     country_of_origin: str
     care: str
+    price_confirmed: bool = False
 
 
 @app.get("/health")
@@ -68,32 +94,33 @@ def page(user: str = Depends(person)):
 
 @app.get("/api/state")
 def state(user: str = Depends(person)):
-    with db.connect() as conn:
+    with database() as conn:
         items = [{
             "id": r["id"], "supplier": r["supplier_name"], "file": r["filename"],
             "broken": r["raw"].get("broken", ""), "currency": SUPPLIERS[r["supplier_id"]]["currency"],
             "problems": [p["message"] for p in r["problems"]], "suggestions": r["suggestions"],
-            "form": review.form_values(r["raw"], r["data"]),
+            "form": (form := review.form_values(r["raw"], r["data"])),
+            "confirm_price": review.price_needs_confirming(form, form, r["problems"]),
         } for r in db.open_review_items(conn)]
-        drafts = [{
-            "id": r["id"], "supplier": r["supplier_name"], "sku": r["supplier_sku"], "title": r["data"]["title"],
-            "color": r["data"].get("color_name") or r["data"]["supplier_color"], "family": r["data"]["color_family"],
-            "path": f"{r['data']['department']} > {r['data']['category']} > {r['data']['subcategory']}",
-            "sizes": r["data"]["us_sizes"], "price": r["data"]["retail_price_usd"],
-        } for r in db.drafted_products(conn)]
+        drafts = [draft_row(r, r["supplier_name"]) for r in db.drafted_products(conn)]
         return {"counts": db.counts(conn), "items": items, "drafts": drafts,
                 "paths": rules.PATHS, "colors": rules.COLORS}
 
 
 @app.post("/api/review/{item_id}/approve")
 def approve(item_id: int, form: Form, user: str = Depends(person)):
-    with db.connect() as conn:
+    with database() as conn:
         item = db.lock_review_item(conn, item_id)
         if not item:
             raise HTTPException(404, "Already handled by someone else")
         supplier_id = item["supplier_id"]
         supplier = SUPPLIERS[supplier_id]
-        data, problems = review.resolve(form.model_dump(), supplier_id, supplier)
+        values = form.model_dump(exclude={"price_confirmed"})
+        before = review.form_values(item["raw"], item["data"])
+        data, problems = review.resolve(values, supplier_id, supplier)
+        needs_confirming = review.price_needs_confirming(values, before, item["problems"])
+        if needs_confirming and not form.price_confirmed:
+            problems.setdefault("wholesale_price", "Tick the box once the supplier has confirmed this price")
         if not problems and db.find_product(conn, supplier_id, data["supplier_sku"]):
             problems["supplier_sku"] = "Another product already uses this SKU"
         if problems:
@@ -106,16 +133,18 @@ def approve(item_id: int, form: Form, user: str = Depends(person)):
         saved = db.find_product(conn, supplier_id, data["supplier_sku"])
         db.mark_drafted(conn, saved["id"], draft["id"])
         db.close_review_item(conn, item_id, "resolved")
-        before = review.form_values(item["raw"], item["data"])
-        changed = {k: [before[k], v] for k, v in form.model_dump().items() if before[k] != v}
-        db.save_trace(conn, "review", {"by": user, "item": item_id, "changed": changed},
+        changed = {k: [before[k], v] for k, v in values.items() if before[k] != v}
+        detail = {"by": user, "item": item_id, "changed": changed}
+        if needs_confirming:
+            detail["price_confirmed"] = True
+        db.save_trace(conn, "review", detail,
                       file_id=item["file_id"], supplier_sku=data["supplier_sku"])
-        return {"ok": True, "price": data["retail_price_usd"]}
+        return {"ok": True, "draft": draft_row(saved, supplier["name"])}
 
 
 @app.post("/api/review/{item_id}/reject")
 def reject(item_id: int, user: str = Depends(person)):
-    with db.connect() as conn:
+    with database() as conn:
         item = db.lock_review_item(conn, item_id)
         if not item:
             raise HTTPException(404, "Already handled by someone else")
@@ -127,7 +156,7 @@ def reject(item_id: int, user: str = Depends(person)):
 
 @app.post("/api/drafts/{product_id}/publish")
 def publish(product_id: int, user: str = Depends(person)):
-    with db.connect() as conn:
+    with database() as conn:
         product = db.lock_product(conn, product_id)
         if not product or product["status"] != "drafted":
             raise HTTPException(404, "Not waiting for approval")
