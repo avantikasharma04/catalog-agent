@@ -29,3 +29,9 @@ The 16 misses are all judgment calls: checked shirts filed by main color and not
 Titles were not scored. Only 73/200 match the key word for word, mostly from hyphens and word order, so they need a judge.
 
 **Confidence, from the same run.** Among the 175 products that passed, sending every product with a category or color confidence below 70 to a person would add 77 reviews and catch 12 of the 16 wrong ones. Below 75 it would add 111 reviews and catch 15. The score carries some signal but is an expensive filter.
+
+## Shopify
+
+**Dec 22.** 175 clean products sent to the development store as drafts, 0 failures. The 25 problem products stayed in the review queue.
+
+Seen while reading the output: color names are not translated in the product title ("Oxford Button-Down Shirt in Weiss"), and some titles only expand the supplier's shorthand ("Chunky Cable Crew", "Half Zip Rib"). No metric caught either one. To fix before the final run.

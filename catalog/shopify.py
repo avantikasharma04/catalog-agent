@@ -1,9 +1,21 @@
+import html
 import os
+import re
 import time
+import unicodedata
 
 import httpx
 
 API_VERSION = "2026-10"
+MAX_ATTEMPTS = 6
+PRODUCT_SET = """
+mutation SaveDraft($identifier: ProductSetIdentifiers, $input: ProductSetInput!) {
+  productSet(identifier: $identifier, input: $input, synchronous: true) {
+    product { id title status handle variantsCount { count } }
+    userErrors { field message }
+  }
+}
+"""
 
 
 class ShopifyError(Exception):
@@ -11,11 +23,12 @@ class ShopifyError(Exception):
 
 
 class ShopifyClient:
-    def __init__(self, domain, client_id, client_secret, http=None):
+    def __init__(self, domain, client_id, client_secret, http=None, sleep=time.sleep):
         self.domain = domain
         self.client_id = client_id
         self.client_secret = client_secret
         self.http = http or httpx.Client(timeout=30)
+        self.sleep = sleep
         self._token = None
         self._expires_at = 0.0
 
@@ -46,14 +59,76 @@ class ShopifyClient:
         return self._token
 
     def graphql(self, query, variables=None):
-        response = self.http.post(
-            f"https://{self.domain}/admin/api/{API_VERSION}/graphql.json",
-            headers={"X-Shopify-Access-Token": self.token()},
-            json={"query": query, "variables": variables or {}},
-        )
-        if response.status_code != 200:
-            raise ShopifyError(f"GraphQL request failed ({response.status_code}): {response.text[:300]}")
-        body = response.json()
-        if body.get("errors"):
-            raise ShopifyError(f"GraphQL errors: {body['errors']}")
-        return body["data"]
+        for attempt in range(MAX_ATTEMPTS):
+            response = self.http.post(
+                f"https://{self.domain}/admin/api/{API_VERSION}/graphql.json",
+                headers={"X-Shopify-Access-Token": self.token()},
+                json={"query": query, "variables": variables or {}},
+            )
+            body = response.json() if response.status_code == 200 else {}
+            if response.status_code == 429 or throttled(body):
+                self.sleep(2 ** attempt)
+                continue
+            if response.status_code != 200:
+                raise ShopifyError(f"GraphQL request failed ({response.status_code}): {response.text[:300]}")
+            if body.get("errors"):
+                raise ShopifyError(f"GraphQL errors: {body['errors']}")
+            return body["data"]
+        raise ShopifyError("Shopify kept asking us to slow down")
+
+    def save_draft(self, data, supplier_name):
+        handle = product_handle(data)
+        result = self.graphql(PRODUCT_SET, {"identifier": {"handle": handle}, "input": product_input(data, supplier_name)})
+        errors = result["productSet"]["userErrors"]
+        if errors:
+            raise ShopifyError(f"{handle}: " + "; ".join(e["message"] for e in errors))
+        return result["productSet"]["product"]
+
+
+def throttled(body):
+    return any((e.get("extensions") or {}).get("code") == "THROTTLED" for e in body.get("errors") or [])
+
+
+def slug(text):
+    plain = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", plain.lower()).strip("-")
+
+
+def product_handle(data):
+    return slug(f"{data['supplier_id']} {data['supplier_sku']}")
+
+
+def product_input(data, supplier_name):
+    fibers = ", ".join(f"{f['percent']:g}% {f['fiber']}" for f in data["fibers"])
+    facts = {
+        "supplier_id": data["supplier_id"],
+        "supplier_sku": data["supplier_sku"],
+        "supplier_color": data["supplier_color"],
+        "color_family": data["color_family"],
+        "fibers": fibers,
+        "country_of_origin": data["country_of_origin"],
+        "care": data["care"],
+    }
+    lines = [fibers, data["care"], data["country_of_origin"] and f"Made in {data['country_of_origin']}"]
+    return {
+        "handle": product_handle(data),
+        "status": "DRAFT",
+        "title": f"{data['title']} in {data['supplier_color'].title()}",
+        "vendor": supplier_name,
+        "productType": data["subcategory"],
+        "tags": [data["department"], data["category"], data["subcategory"], data["color_family"]],
+        "descriptionHtml": "".join(f"<p>{html.escape(line)}</p>" for line in lines if line),
+        "metafields": [
+            {"namespace": "catalog", "key": key, "type": "single_line_text_field", "value": value}
+            for key, value in facts.items() if value
+        ],
+        "productOptions": [{"name": "Size", "values": [{"name": size} for size in data["us_sizes"]]}],
+        "variants": [
+            {
+                "optionValues": [{"optionName": "Size", "name": size}],
+                "price": f"{data['retail_price_usd']:.2f}",
+                "sku": f"{data['supplier_id']}-{data['supplier_sku']}-{size}",
+            }
+            for size in data["us_sizes"]
+        ],
+    }

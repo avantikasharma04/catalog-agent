@@ -48,12 +48,17 @@ def build(record, judgment, supplier_id, supplier, source_numbers):
         problems.append(problem("no_judgment", "The model returned nothing for this product"))
         return data, {}, problems
 
-    department, category, subcategory = judgment.path.split(" > ")
-    data.update(title=judgment.title, department=department, category=category, subcategory=subcategory,
-                color_family=judgment.color_family)
-    stated = rules.department(record["department"])
-    if stated and stated != department:
-        problems.append(problem("department_conflict", f"File says {stated}, category says {department}"))
+    data.update(title=judgment.title, color_family=judgment.color_family)
+    if not judgment.color_family:
+        problems.append(problem("unknown_color", f"No color family for \"{record['color']}\""))
+    if judgment.path:
+        department, category, subcategory = judgment.path.split(" > ")
+        data.update(department=department, category=category, subcategory=subcategory)
+        stated = rules.department(record["department"])
+        if stated and stated != department:
+            problems.append(problem("department_conflict", f"File says {stated}, category says {department}"))
+    else:
+        problems.append(problem("unknown_category", f"No category for \"{record['description']}\""))
 
     fibers = [f.model_dump() for f in judgment.fibers]
     data["fibers"] = fibers
@@ -101,6 +106,10 @@ def process(parsed, supplier_id, supplier, mapping, model, earlier=()):
         records = read_text(parsed, model, list(earlier))
         numbers = set(rules.numbers(parsed.text)) | {e["wholesale_price"] for e in earlier}
     judgments, origin, care = judge(records, parsed.notes, model)
+    return assemble(records, judgments, origin, care, supplier_id, supplier, numbers)
+
+
+def assemble(records, judgments, origin, care, supplier_id, supplier, numbers=None):
     results = []
     for i, record in enumerate(records):
         record = {**record, "country_of_origin": record["country_of_origin"] or origin, "care": record["care"] or care}

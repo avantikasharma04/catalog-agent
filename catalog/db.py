@@ -124,3 +124,23 @@ def clear_results(conn):
     conn.execute("DELETE FROM review_items")
     conn.execute("DELETE FROM products")
     conn.execute("DELETE FROM files")
+
+
+def products_to_push(conn, statuses, limit=None):
+    return conn.execute(
+        "SELECT p.*, s.name AS supplier_name FROM products p JOIN suppliers s ON s.id = p.supplier_id "
+        "WHERE p.status = ANY(%s) ORDER BY p.supplier_id, p.id LIMIT %s",
+        (list(statuses), limit),
+    ).fetchall()
+
+
+def mark_drafted(conn, product_id, shopify_id):
+    conn.execute(
+        "UPDATE products SET status = 'drafted', shopify_id = %s, updated_at = now() WHERE id = %s",
+        (shopify_id, product_id),
+    )
+
+
+def approved_mappings(conn):
+    rows = conn.execute("SELECT supplier_id, source_columns, mapping FROM mappings WHERE status = 'approved'")
+    return {(row["supplier_id"], tuple(row["source_columns"])): row["mapping"] for row in rows}
