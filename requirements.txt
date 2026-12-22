@@ -8,3 +8,4 @@ pdfplumber
 httpx
 python-dotenv
 pytest
+reportlab

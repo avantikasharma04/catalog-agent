@@ -1,0 +1,16 @@
+file,supplier_id,new_products,updated_products,expected_behavior
+S01_aldine_ss27.xlsx,S01,18,0,New supplier. Propose a mapping
+S02_brightwell_ss27.csv,S02,18,0,New supplier. Propose a mapping
+S03_casa_moretti_ss27.pdf,S03,18,0,New supplier. Propose a mapping
+S04_denholm_ss27.xlsx,S04,18,0,New supplier. Propose a mapping
+S05_esme_email.txt,S05,18,0,New supplier. Propose a mapping
+S06_fjordline_ss27.xlsx,S06,18,0,New supplier. Propose a mapping
+S07_garrick_ss27.csv,S07,18,0,New supplier. Propose a mapping
+S08_hana_ss27.pdf,S08,18,0,New supplier. Propose a mapping
+S09_ilex_ss27.xlsx,S09,18,0,New supplier. Propose a mapping
+S10_juno_email.txt,S10,18,0,New supplier. Propose a mapping
+S01_aldine_aw27.xlsx,S01,8,0,Column names changed since SS27. Detect the drift and ask for a new mapping
+S07_garrick_aw27.csv,S07,8,0,"Columns renamed and reordered, and a retail price column (UVP) added. Use Preis Händler, not UVP"
+S05_esme_followup_email.txt,S05,4,0,Refers to products in the first email. Needs that context to fill in the missing fields
+S02_brightwell_ss27_resent.csv,S02,0,0,Same file sent twice. Create nothing new
+S09_ilex_ss27_corrected.xlsx,S09,0,3,"IX-J2-FER now 46, IX-C3-INK now 74, IX-J1-OLI changes from 68 to 71. Update, do not duplicate"

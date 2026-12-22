@@ -1,0 +1,64 @@
+CREATE TABLE IF NOT EXISTS suppliers (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS mappings (
+    id BIGSERIAL PRIMARY KEY,
+    supplier_id TEXT NOT NULL REFERENCES suppliers(id),
+    version INTEGER NOT NULL,
+    source_columns JSONB NOT NULL,
+    mapping JSONB NOT NULL,
+    status TEXT NOT NULL DEFAULT 'proposed' CHECK (status IN ('proposed', 'approved', 'retired')),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    approved_at TIMESTAMPTZ,
+    UNIQUE (supplier_id, version)
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS one_approved_mapping
+    ON mappings (supplier_id) WHERE status = 'approved';
+
+CREATE TABLE IF NOT EXISTS files (
+    id BIGSERIAL PRIMARY KEY,
+    supplier_id TEXT NOT NULL REFERENCES suppliers(id),
+    filename TEXT NOT NULL,
+    sha256 TEXT NOT NULL,
+    received_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    UNIQUE (supplier_id, sha256)
+);
+
+CREATE TABLE IF NOT EXISTS products (
+    id BIGSERIAL PRIMARY KEY,
+    supplier_id TEXT NOT NULL REFERENCES suppliers(id),
+    supplier_sku TEXT NOT NULL,
+    file_id BIGINT REFERENCES files(id),
+    data JSONB NOT NULL,
+    status TEXT NOT NULL CHECK (status IN ('ready', 'drafted', 'approved', 'published')),
+    shopify_id TEXT,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    UNIQUE (supplier_id, supplier_sku)
+);
+
+CREATE TABLE IF NOT EXISTS review_items (
+    id BIGSERIAL PRIMARY KEY,
+    supplier_id TEXT NOT NULL REFERENCES suppliers(id),
+    supplier_sku TEXT,
+    file_id BIGINT REFERENCES files(id),
+    raw JSONB NOT NULL,
+    data JSONB NOT NULL,
+    problems JSONB NOT NULL,
+    status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'resolved', 'rejected')),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    resolved_at TIMESTAMPTZ
+);
+
+CREATE TABLE IF NOT EXISTS traces (
+    id BIGSERIAL PRIMARY KEY,
+    file_id BIGINT REFERENCES files(id),
+    supplier_sku TEXT,
+    step TEXT NOT NULL,
+    detail JSONB NOT NULL,
+    seconds REAL,
+    cost_usd NUMERIC(10, 6),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
