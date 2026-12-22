@@ -80,3 +80,47 @@ def save_trace(conn, step, detail, file_id=None, supplier_sku=None, seconds=None
 
 def drop_unapproved_mappings(conn):
     return conn.execute("DELETE FROM mappings WHERE status = 'proposed'").rowcount
+
+
+def find_file(conn, supplier_id, sha256):
+    return conn.execute(
+        "SELECT * FROM files WHERE supplier_id = %s AND sha256 = %s", (supplier_id, sha256)
+    ).fetchone()
+
+
+def save_file(conn, supplier_id, filename, sha256):
+    return conn.execute(
+        "INSERT INTO files (supplier_id, filename, sha256) VALUES (%s, %s, %s) RETURNING id",
+        (supplier_id, filename, sha256),
+    ).fetchone()["id"]
+
+
+def save_product(conn, supplier_id, sku, file_id, data):
+    conn.execute(
+        "INSERT INTO products (supplier_id, supplier_sku, file_id, data, status) VALUES (%s, %s, %s, %s, 'ready') "
+        "ON CONFLICT (supplier_id, supplier_sku) DO UPDATE "
+        "SET file_id = EXCLUDED.file_id, data = EXCLUDED.data, status = 'ready', updated_at = now()",
+        (supplier_id, sku, file_id, Jsonb(data)),
+    )
+
+
+def save_review_item(conn, supplier_id, sku, file_id, raw, data, problems):
+    conn.execute(
+        "INSERT INTO review_items (supplier_id, supplier_sku, file_id, raw, data, problems) "
+        "VALUES (%s, %s, %s, %s, %s, %s)",
+        (supplier_id, sku, file_id, Jsonb(raw), Jsonb(data), Jsonb(problems)),
+    )
+
+
+def known_products(conn, supplier_id):
+    rows = conn.execute(
+        "SELECT data FROM products WHERE supplier_id = %s ORDER BY supplier_sku", (supplier_id,)
+    )
+    return [row["data"] for row in rows]
+
+
+def clear_results(conn):
+    conn.execute("DELETE FROM traces WHERE step = 'product'")
+    conn.execute("DELETE FROM review_items")
+    conn.execute("DELETE FROM products")
+    conn.execute("DELETE FROM files")
