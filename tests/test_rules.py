@@ -37,3 +37,9 @@ def test_impossible_size_runs_are_refused(text, system):
 
 def test_eu_sizes_convert_to_us():
     assert rules.to_us(["36", "38"], "EU") == ["4", "6"]
+
+
+@pytest.mark.parametrize("text,expected", [("Made in Turkey", "Turkey"), ("made in Portugal", "Portugal"),
+                                           ("Italy", "Italy"), ("", "")])
+def test_country_is_only_the_country(text, expected):
+    assert rules.country(text) == expected

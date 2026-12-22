@@ -52,7 +52,7 @@ def test_rules_only_sends_what_it_does_not_know_to_review():
 
 def test_model_version_has_no_code_safety_net():
     product = versions.FullProduct(
-        supplier_sku="A", supplier_color="Ink", title="Dress", path="women > Dresses > Midi", color_family="Navy",
+        supplier_sku="A", supplier_color="Ink", color_name="Ink", title="Dress", path="women > Dresses > Midi", color_family="Navy",
         sizes=["36"], us_sizes=["99"], fibers=[{"fiber": "linen", "percent": 40}], wholesale_price=1,
         currency="EUR", retail_price_usd=7, country_of_origin="", care="", needs_review=False, review_reason="", confidence=99)
     answer = versions.FullSheet(products=[product])

@@ -2,8 +2,10 @@ import argparse
 import json
 import sys
 import time
-from collections import Counter
+from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from statistics import mean
 
 from dotenv import load_dotenv
 
@@ -20,12 +22,13 @@ from catalog.versions import model_for_everything, rules_only
 VERSIONS = {"rules": rules_only, "model": model_for_everything, "hybrid": process}
 EARLIER_FIELDS = ["supplier_sku", "title", "supplier_color", "sizes", "fibers", "wholesale_price"]
 RESULTS = ROOT / "results"
+WORKERS = 2
 
 
-def run_version(version, names, suppliers, mappings):
-    model = None if version == "rules" else Model()
-    results, started = {}, time.time()
+def run_supplier(version, names, suppliers, mappings, model):
+    results = {}
     for name in names:
+        started = time.time()
         parsed, supplier_id = parse_file(ROOT / "data" / "suppliers" / name), name[:3]
         mapping = mappings.get((supplier_id, tuple(parsed.columns)))
         if parsed.kind == "table" and mapping is None and version != "model":
@@ -33,50 +36,67 @@ def run_version(version, names, suppliers, mappings):
         earlier = []
         if parsed.kind != "table":
             earlier = [{k: r["data"][k] for k in EARLIER_FIELDS}
-                       for file, items in results.items() if file[:3] == supplier_id
-                       for r in items if not r["problems"]]
+                       for items in results.values() for r in items if not r["problems"]]
         results[name] = VERSIONS[version](parsed, supplier_id, suppliers[supplier_id], mapping, model, earlier)
-        spent = f"${model.total.cost_usd:.4f} so far" if model else "free"
-        print(f"  {version:7} {name:32} {len(results[name]):3} products, {spent}", flush=True)
+        print(f"  {version:7} {name:32} {len(results[name]):3} products, {time.time() - started:.0f}s", flush=True)
+    return results
+
+
+def run_version(version, names, suppliers, mappings):
+    model = None if version == "rules" else Model()
+    groups, started, merged = {}, time.time(), {}
+    for name in names:
+        groups.setdefault(name[:3], []).append(name)
+    with ThreadPoolExecutor(WORKERS) as pool:
+        for part in pool.map(lambda g: run_supplier(version, g, suppliers, mappings, model), groups.values()):
+            merged.update(part)
     cost, calls = (model.total.cost_usd, model.total.calls) if model else (0.0, 0)
-    return results, {"cost_usd": cost, "calls": calls, "seconds": round(time.time() - started, 1)}
+    stats = {"cost_usd": cost, "calls": calls, "seconds": round(time.time() - started, 1), "workers": WORKERS}
+    return {name: merged[name] for name in names}, stats
 
 
-def summary(saved):
+def numbers(saved):
     s, o = saved["score"], Counter(saved["score"]["outcome"])
     right = sum(c.get("right", 0) for c in s["fields"].values())
     total = right + sum(c.get("wrong", 0) for c in s["fields"].values())
     passed = o["clean_passed"] + o["planted_missed"]
     return {
-        "Products read": f"{s['products'] - o['missing']}/{s['products']}",
-        "Field accuracy": f"{right / total:.1%}" if total else "-",
-        "Fully right, no person needed": f"{o['fully_right']}/{s['products']}",
-        "Passed with something wrong": f"{passed - o['fully_right']}/{passed}",
-        "  of which price, size, fiber": str(o["false_approval"]),
-        "Planted problems caught": f"{o['planted_caught']}/{o['planted_caught'] + o['planted_missed']}",
-        "Clean products sent to review": str(o["false_alarm"]),
-        "Extra or duplicate rows": str(o["extra"]),
-        "Cost for the run": f"${saved['cost_usd']:.4f}",
+        "Products read": s["products"] - o["missing"],
+        "Field accuracy %": 100 * right / total if total else 0,
+        "Fully right, no person needed": o["fully_right"],
+        "Passed": passed,
+        "Passed with something wrong": passed - o["fully_right"],
+        "  of which price, size, fiber": o["false_approval"],
+        "Planted problems missed": o["planted_missed"],
+        "Clean products sent to review": o["false_alarm"],
+        "Cost, cents": 100 * saved["cost_usd"],
+        "Seconds": saved.get("seconds", 0) if saved.get("workers") == WORKERS else 0,
     }
 
 
-def show_table(labels):
-    columns = {}
-    for label in labels:
-        path = RESULTS / f"{label}.json"
-        if path.exists():
-            columns[label] = summary(json.loads(path.read_text(encoding="utf-8")))
-    if not columns:
+def show_table():
+    groups = defaultdict(list)
+    for version in VERSIONS:
+        for path in sorted(RESULTS.glob(f"{version}_*.json")):
+            label = path.stem.rstrip("0123456789")
+            groups[label].append(numbers(json.loads(path.read_text(encoding="utf-8"))))
+    if not groups:
         return
-    print("\n" + " " * 32 + "".join(f"{label:>15}" for label in columns))
-    for row in next(iter(columns.values())):
-        print(f"{row:32}" + "".join(f"{values[row]:>15}" for values in columns.values()))
+    print("\nAverages\n" + " " * 32 + "".join(f"{label:>15}" for label in groups))
+    print(f"{'Runs':32}" + "".join(f"{len(runs):>15}" for runs in groups.values()))
+    for row in next(iter(groups.values()))[0]:
+        cells = []
+        for runs in groups.values():
+            values = [run[row] for run in runs if row != "Seconds" or run[row]]
+            cells.append(f"{mean(values):>15.1f}" if values else f"{'-':>15}")
+        print(f"{row:32}" + "".join(cells))
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("versions", nargs="*")
-    parser.add_argument("--run", default="run1")
+    parser.add_argument("--label", default="run")
+    parser.add_argument("--repeat", type=int, default=1)
     parser.add_argument("--files", nargs="*")
     args = parser.parse_args()
     load_dotenv(ROOT / ".env")
@@ -88,14 +108,17 @@ def main():
         if args.versions:
             with db.connect() as conn:
                 mappings = db.approved_mappings(conn)
-        for version in args.versions:
-            results, stats = run_version(version, names, suppliers, mappings)
-            scored = score(results, key)
-            (RESULTS / f"{version}_{args.run}.json").write_text(
-                json.dumps({**stats, "score": scored, "results": results}, ensure_ascii=False, indent=1), encoding="utf-8")
+        for number in range(1, args.repeat + 1):
+            for version in args.versions:
+                print(f"{version}, {args.label} {number}")
+                results, stats = run_version(version, names, suppliers, mappings)
+                scored = score(results, key)
+                (RESULTS / f"{version}_{args.label}{number}.json").write_text(
+                    json.dumps({**stats, "score": scored, "results": results}, ensure_ascii=False, indent=1),
+                    encoding="utf-8")
     except (db.DatabaseError, ModelError) as error:
         sys.exit(f"FAILED: {error}")
-    show_table([f"{version}_{args.run}" for version in VERSIONS])
+    show_table()
 
 
 if __name__ == "__main__":

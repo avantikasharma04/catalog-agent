@@ -6,7 +6,7 @@ from catalog.shopify import ShopifyClient, ShopifyError, product_handle, product
 
 DRESS = {
     "supplier_id": "S01", "supplier_sku": "AL101-MID", "title": "Linen Blend Midi Dress", "department": "women",
-    "category": "Dresses", "subcategory": "Midi", "supplier_color": "Midnight", "color_family": "Navy",
+    "category": "Dresses", "subcategory": "Midi", "supplier_color": "Midnight", "color_name": "Midnight", "color_family": "Navy",
     "size_system": "EU", "sizes": ["36", "38"], "us_sizes": ["4", "6"],
     "fibers": [{"fiber": "linen", "percent": 55.0}, {"fiber": "viscose", "percent": 45.0}],
     "wholesale_price": 42.0, "currency": "EUR", "retail_price_usd": 98.0, "country_of_origin": "Portugal", "care": None,

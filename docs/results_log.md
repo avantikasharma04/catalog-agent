@@ -35,3 +35,55 @@ Titles were not scored. Only 73/200 match the key word for word, mostly from hyp
 **Dec 22.** 175 clean products sent to the development store as drafts, 0 failures. The 25 problem products stayed in the review queue.
 
 Seen while reading the output: color names are not translated in the product title ("Oxford Button-Down Shirt in Weiss"), and some titles only expand the supplier's shorthand ("Chunky Cable Crew", "Half Zip Rib"). No metric caught either one. To fix before the final run.
+
+## Comparing three versions
+
+**Run 1, Dec 22.**
+
+| | Rules only | Model for everything | Hybrid |
+|---|---|---|---|
+| Products read | 142/200 | 200/200 | 200/200 |
+| Fully right, no person needed | 56/200 | 86/200 | 159/200 |
+| Passed with something wrong | 1/57 | 10/96 | 16/175 |
+| Planted problems caught | 19/19 | 25/25 | 25/25 |
+| Clean products sent to review | 66 | 79 | 0 |
+
+The model-only column is not a fair result. Its prompt never said that letter sizes are the same in the US, so it left them empty and asked for review. Nearly all of its 79 unneeded reviews and all 84 size misses come from that. Prompt corrected before run 2.
+
+What the run does show: the model alone got 188/188 retail prices right, including the currency conversion and rounding, and caught 25/25 planted problems with no code checks. The expectation that it would get the arithmetic wrong was not supported.
+
+**Run 2, Dec 22.** Size rule fixed in the model-only prompt. Same 200 products.
+
+| | Model for everything | Hybrid |
+|---|---|---|
+| Fully right, no person needed | 128/200 | 156/200 |
+| Passed with something wrong | 37/165 | 19/175 |
+| Planted problems caught | 25/25 | 25/25 |
+| Clean products sent to review | 10 | 0 |
+| Cost | $0.0409 | $0.0293 |
+| Time, 2 files at once | 128s | 98s |
+
+Reading the misses closes most of the gap. 15 of the model-only misses are care = "See label" for Casa Moretti, which is what the footnote says. Without them it is 22 wrong against 19. 8 of its 10 unneeded reviews asked whether Garrick's AW27 sheet is menswear, which the sheet never states. The hybrid assumed men's without telling anyone.
+
+So on these files the two are close to tied on accuracy. Neither passed a wrong price, size or fiber in run 2. The hybrid was cheaper and faster, and its sizes, prices and review decisions were identical in both runs. Its category changed on 6 products and its color family on 9.
+
+Almost all remaining misses are category and color choices that no instruction covered. 13 hybrid misses repeated in both runs, and 16 were shared with the model-only version.
+
+**Changes before the next runs, applied to both versions.** A written style guide for categories, colors and care. The supplier record now lists which departments a supplier makes, and code flags a product outside them. Color names are translated for the product title. The guide was written after seeing these misses, so scores on these 200 products will be optimistic. New products are needed for a fair test.
+
+**Style guide run 1, Dec 22.** Both versions given the first style guide. 1 run each.
+
+| | Model for everything | Hybrid |
+|---|---|---|
+| Fully right, no person needed | 152/200 | 149/200 |
+| Passed with something wrong | 10/162 | 25/174 |
+| of which wrong price, size or fiber | 3 | 0 |
+| Clean products sent to review | 13 | 1 |
+
+- **Model for everything invented a size.** It added XXL to all three colors of Fjordline's merino polo, which is only made in S to XL. It passed them with confidence 80 to 90. The hybrid reads that table with code and cannot do this.
+- **Hybrid: 18 products had origin "Made in Turkey" where the field should hold "Turkey".** It copied the sentence. A formatting bug, now removed in code. Rescoring the saved output with that fix gives 163 fully right and 11 passed with something wrong.
+- **The style guide caused new mistakes.** It said polos are T-Shirts, so knitted merino polos moved out of Knitwear, and ribbed knit tops followed. Rule reworded.
+
+Scores on these products are optimistic, because the guide was written after reading their misses.
+
+**Idempotency on the real store.** Sending 3 products a second time gave "updated 3, created 0".

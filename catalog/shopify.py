@@ -113,7 +113,7 @@ def product_input(data, supplier_name):
     return {
         "handle": product_handle(data),
         "status": "DRAFT",
-        "title": f"{data['title']} in {data['supplier_color'].title()}",
+        "title": f"{data['title']} in {data.get('color_name') or data['supplier_color'].title()}",
         "vendor": supplier_name,
         "productType": data["subcategory"],
         "tags": [data["department"], data["category"], data["subcategory"], data["color_family"]],

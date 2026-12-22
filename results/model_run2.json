@@ -1,0 +1,10188 @@
+{
+ "cost_usd": 0.040885000000000005,
+ "calls": 13,
+ "seconds": 128.3,
+ "workers": 2,
+ "score": {
+  "products": 200,
+  "fields": {
+   "department": {
+    "right": 200
+   },
+   "category": {
+    "right": 200
+   },
+   "subcategory": {
+    "right": 194,
+    "wrong": 6
+   },
+   "color_family": {
+    "right": 183,
+    "wrong": 17
+   },
+   "sizes": {
+    "right": 196
+   },
+   "us_sizes": {
+    "right": 196
+   },
+   "fibers": {
+    "right": 195
+   },
+   "wholesale_price": {
+    "right": 188
+   },
+   "currency": {
+    "right": 200
+   },
+   "retail_price_usd": {
+    "right": 188
+   },
+   "country_of_origin": {
+    "right": 189
+   },
+   "care": {
+    "right": 171,
+    "wrong": 15
+   }
+  },
+  "outcome": {
+   "clean_passed": 165,
+   "fully_right": 128,
+   "planted_caught": 25,
+   "false_alarm": 10
+  },
+  "misses": [
+   [
+    "S01_aldine_ss27.xlsx",
+    "AL106-CHA",
+    "color_family",
+    "Ivory",
+    "White"
+   ],
+   [
+    "S02_brightwell_ss27.csv",
+    "BW15-MOS",
+    "color_family",
+    "Olive",
+    "Green"
+   ],
+   [
+    "S03_casa_moretti_ss27.pdf",
+    "CM-A1-PAN",
+    "care",
+    "See label",
+    ""
+   ],
+   [
+    "S03_casa_moretti_ss27.pdf",
+    "CM-A1-NER",
+    "care",
+    "See label",
+    ""
+   ],
+   [
+    "S03_casa_moretti_ss27.pdf",
+    "CM-A1-CIP",
+    "care",
+    "See label",
+    ""
+   ],
+   [
+    "S03_casa_moretti_ss27.pdf",
+    "CM-A2-NER",
+    "care",
+    "See label",
+    ""
+   ],
+   [
+    "S03_casa_moretti_ss27.pdf",
+    "CM-A2-BOR",
+    "care",
+    "See label",
+    ""
+   ],
+   [
+    "S03_casa_moretti_ss27.pdf",
+    "CM-A2-SME",
+    "care",
+    "See label",
+    ""
+   ],
+   [
+    "S03_casa_moretti_ss27.pdf",
+    "CM-A3-BLU",
+    "care",
+    "See label",
+    ""
+   ],
+   [
+    "S03_casa_moretti_ss27.pdf",
+    "CM-A3-CAM",
+    "care",
+    "See label",
+    ""
+   ],
+   [
+    "S03_casa_moretti_ss27.pdf",
+    "CM-A4-ORO",
+    "care",
+    "See label",
+    ""
+   ],
+   [
+    "S03_casa_moretti_ss27.pdf",
+    "CM-A4-NER",
+    "care",
+    "See label",
+    ""
+   ],
+   [
+    "S03_casa_moretti_ss27.pdf",
+    "CM-A5-CAM",
+    "care",
+    "See label",
+    ""
+   ],
+   [
+    "S03_casa_moretti_ss27.pdf",
+    "CM-A5-ANT",
+    "care",
+    "See label",
+    ""
+   ],
+   [
+    "S03_casa_moretti_ss27.pdf",
+    "CM-A5-ROS",
+    "care",
+    "See label",
+    ""
+   ],
+   [
+    "S03_casa_moretti_ss27.pdf",
+    "CM-A6-AVE",
+    "care",
+    "See label",
+    ""
+   ],
+   [
+    "S03_casa_moretti_ss27.pdf",
+    "CM-A6-GRI",
+    "care",
+    "See label",
+    ""
+   ],
+   [
+    "S04_denholm_ss27.xlsx",
+    "DH506-TAN",
+    "color_family",
+    "Beige",
+    "Brown"
+   ],
+   [
+    "S05_esme_email.txt",
+    "LX204-MOS",
+    "color_family",
+    "Olive",
+    "Green"
+   ],
+   [
+    "S05_esme_email.txt",
+    "LX215-WHI",
+    "subcategory",
+    "Knitwear",
+    "T-Shirts"
+   ],
+   [
+    "S05_esme_email.txt",
+    "LX215-BLA",
+    "subcategory",
+    "Knitwear",
+    "T-Shirts"
+   ],
+   [
+    "S05_esme_email.txt",
+    "LX215-COC",
+    "subcategory",
+    "Knitwear",
+    "T-Shirts"
+   ],
+   [
+    "S06_fjordline_ss27.xlsx",
+    "FJ-01-MOS",
+    "color_family",
+    "Olive",
+    "Green"
+   ],
+   [
+    "S06_fjordline_ss27.xlsx",
+    "FJ-01-GLA",
+    "color_family",
+    "Grey",
+    "Blue"
+   ],
+   [
+    "S06_fjordline_ss27.xlsx",
+    "FJ-02-COA",
+    "color_family",
+    "Grey",
+    "Black"
+   ],
+   [
+    "S06_fjordline_ss27.xlsx",
+    "FJ-02-FJO",
+    "color_family",
+    "Blue",
+    "Navy"
+   ],
+   [
+    "S06_fjordline_ss27.xlsx",
+    "FJ-04-EMB",
+    "color_family",
+    "Orange",
+    "Red"
+   ],
+   [
+    "S07_garrick_ss27.csv",
+    "G-1003-TER",
+    "color_family",
+    "Brown",
+    "Orange"
+   ],
+   [
+    "S07_garrick_ss27.csv",
+    "G-1004-ROT",
+    "color_family",
+    "Red",
+    "Multi"
+   ],
+   [
+    "S07_garrick_ss27.csv",
+    "G-1004-GRÜ",
+    "color_family",
+    "Green",
+    "Multi"
+   ],
+   [
+    "S07_garrick_ss27.csv",
+    "G-1004-BLA",
+    "color_family",
+    "Blue",
+    "Multi"
+   ],
+   [
+    "S08_hana_ss27.pdf",
+    "HS2202-CLA",
+    "color_family",
+    "Beige",
+    "Brown"
+   ],
+   [
+    "S08_hana_ss27.pdf",
+    "HS2205-COA",
+    "color_family",
+    "Grey",
+    "Black"
+   ],
+   [
+    "S10_juno_email.txt",
+    "JB-M2-OAT",
+    "subcategory",
+    "Knitwear",
+    "T-Shirts"
+   ],
+   [
+    "S10_juno_email.txt",
+    "JB-M2-NAV",
+    "subcategory",
+    "Knitwear",
+    "T-Shirts"
+   ],
+   [
+    "S10_juno_email.txt",
+    "JB-M2-BRI",
+    "subcategory",
+    "Knitwear",
+    "T-Shirts"
+   ],
+   [
+    "S10_juno_email.txt",
+    "JB-M2-BRI",
+    "color_family",
+    "Brown",
+    "Red"
+   ],
+   [
+    "S01_aldine_aw27.xlsx",
+    "AL203-CHA",
+    "color_family",
+    "Ivory",
+    "White"
+   ]
+  ]
+ },
+ "results": {
+  "S01_aldine_ss27.xlsx": [
+   {
+    "raw": {
+     "supplier_sku": "AL101-MID",
+     "color": "Midnight"
+    },
+    "data": {
+     "supplier_sku": "AL101-MID",
+     "supplier_color": "Midnight",
+     "title": "Linen Blend Midi Dress",
+     "color_family": "Navy",
+     "sizes": [
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "linen",
+       "percent": 55.0
+      },
+      {
+       "fiber": "viscose",
+       "percent": 45.0
+      }
+     ],
+     "wholesale_price": 42.0,
+     "currency": "EUR",
+     "retail_price_usd": 98.0,
+     "country_of_origin": "Portugal",
+     "care": "Machine wash cold",
+     "supplier_id": "S01",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Midi",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "AL101-SAN",
+     "color": "Sand"
+    },
+    "data": {
+     "supplier_sku": "AL101-SAN",
+     "supplier_color": "Sand",
+     "title": "Linen Blend Midi Dress",
+     "color_family": "Beige",
+     "sizes": [
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "linen",
+       "percent": 55.0
+      },
+      {
+       "fiber": "viscose",
+       "percent": 45.0
+      }
+     ],
+     "wholesale_price": 42.0,
+     "currency": "EUR",
+     "retail_price_usd": 98.0,
+     "country_of_origin": "Portugal",
+     "care": "Machine wash cold",
+     "supplier_id": "S01",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Midi",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "AL101-POP",
+     "color": "Poppy"
+    },
+    "data": {
+     "supplier_sku": "AL101-POP",
+     "supplier_color": "Poppy",
+     "title": "Linen Blend Midi Dress",
+     "color_family": "Red",
+     "sizes": [
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "linen",
+       "percent": 55.0
+      },
+      {
+       "fiber": "viscose",
+       "percent": 45.0
+      }
+     ],
+     "wholesale_price": 42.0,
+     "currency": "EUR",
+     "retail_price_usd": 98.0,
+     "country_of_origin": "Portugal",
+     "care": "Machine wash cold",
+     "supplier_id": "S01",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Midi",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "AL102-INK",
+     "color": "Ink"
+    },
+    "data": {
+     "supplier_sku": "AL102-INK",
+     "supplier_color": "Ink",
+     "title": "Pleated Maxi Dress",
+     "color_family": "Navy",
+     "sizes": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyester",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 48.0,
+     "currency": "EUR",
+     "retail_price_usd": 118.0,
+     "country_of_origin": "Portugal",
+     "care": "Machine wash cold",
+     "supplier_id": "S01",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Maxi",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "AL102-SAG",
+     "color": "Sage"
+    },
+    "data": {
+     "supplier_sku": "AL102-SAG",
+     "supplier_color": "Sage",
+     "title": "Pleated Maxi Dress",
+     "color_family": "Green",
+     "sizes": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyester",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": null,
+     "currency": "EUR",
+     "retail_price_usd": null,
+     "country_of_origin": "Portugal",
+     "care": "Machine wash cold",
+     "supplier_id": "S01",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Maxi",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 40
+    },
+    "problems": [
+     {
+      "code": "model_flag",
+      "message": "Wholesale price missing from line sheet; retail price cannot be calculated"
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "AL102-BLU",
+     "color": "Blush"
+    },
+    "data": {
+     "supplier_sku": "AL102-BLU",
+     "supplier_color": "Blush",
+     "title": "Pleated Maxi Dress",
+     "color_family": "Pink",
+     "sizes": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyester",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 48.0,
+     "currency": "EUR",
+     "retail_price_usd": 118.0,
+     "country_of_origin": "Portugal",
+     "care": "Machine wash cold",
+     "supplier_id": "S01",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Maxi",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 60
+    },
+    "problems": [
+     {
+      "code": "model_flag",
+      "message": "SKU suffix BLU does not match color Blush; confirm color and SKU"
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "AL103-ONY",
+     "color": "Onyx"
+    },
+    "data": {
+     "supplier_sku": "AL103-ONY",
+     "supplier_color": "Onyx",
+     "title": "Wide Leg Trouser",
+     "color_family": "Black",
+     "sizes": [
+      "36",
+      "38",
+      "40",
+      "42",
+      "44",
+      "46"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12",
+      "14"
+     ],
+     "fibers": [
+      {
+       "fiber": "viscose",
+       "percent": 70.0
+      },
+      {
+       "fiber": "linen",
+       "percent": 30.0
+      }
+     ],
+     "wholesale_price": 36.5,
+     "currency": "EUR",
+     "retail_price_usd": 88.0,
+     "country_of_origin": "Portugal",
+     "care": "Machine wash cold",
+     "supplier_id": "S01",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Trousers",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "AL103-ECR",
+     "color": "Ecru"
+    },
+    "data": {
+     "supplier_sku": "AL103-ECR",
+     "supplier_color": "Ecru",
+     "title": "Wide Leg Trouser",
+     "color_family": "Ivory",
+     "sizes": [
+      "36",
+      "38",
+      "40",
+      "42",
+      "44",
+      "46"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12",
+      "14"
+     ],
+     "fibers": [
+      {
+       "fiber": "viscose",
+       "percent": 70.0
+      },
+      {
+       "fiber": "linen",
+       "percent": 30.0
+      }
+     ],
+     "wholesale_price": 36.5,
+     "currency": "EUR",
+     "retail_price_usd": 88.0,
+     "country_of_origin": "Portugal",
+     "care": "Machine wash cold",
+     "supplier_id": "S01",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Trousers",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "AL103-TOB",
+     "color": "Tobacco"
+    },
+    "data": {
+     "supplier_sku": "AL103-TOB",
+     "supplier_color": "Tobacco",
+     "title": "Wide Leg Trouser",
+     "color_family": "Brown",
+     "sizes": [
+      "36",
+      "38",
+      "40",
+      "42",
+      "44",
+      "46"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12",
+      "14"
+     ],
+     "fibers": [
+      {
+       "fiber": "viscose",
+       "percent": 70.0
+      },
+      {
+       "fiber": "linen",
+       "percent": 30.0
+      }
+     ],
+     "wholesale_price": 36.5,
+     "currency": "EUR",
+     "retail_price_usd": 88.0,
+     "country_of_origin": "Portugal",
+     "care": "Machine wash cold",
+     "supplier_id": "S01",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Trousers",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "AL104-OPT",
+     "color": "Optic"
+    },
+    "data": {
+     "supplier_sku": "AL104-OPT",
+     "supplier_color": "Optic",
+     "title": "Oversized Poplin Shirt",
+     "color_family": "White",
+     "sizes": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 24.0,
+     "currency": "EUR",
+     "retail_price_usd": 58.0,
+     "country_of_origin": "Portugal",
+     "care": "Machine wash cold",
+     "supplier_id": "S01",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Shirts",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "AL104-SKY",
+     "color": "Sky"
+    },
+    "data": {
+     "supplier_sku": "AL104-SKY",
+     "supplier_color": "Sky",
+     "title": "Oversized Poplin Shirt",
+     "color_family": "Blue",
+     "sizes": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 24.0,
+     "currency": "EUR",
+     "retail_price_usd": 58.0,
+     "country_of_origin": "Portugal",
+     "care": "Machine wash cold",
+     "supplier_id": "S01",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Shirts",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "AL104-LEM",
+     "color": "Lemon"
+    },
+    "data": {
+     "supplier_sku": "AL104-LEM",
+     "supplier_color": "Lemon",
+     "title": "Oversized Poplin Shirt",
+     "color_family": "Yellow",
+     "sizes": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 24.0,
+     "currency": "EUR",
+     "retail_price_usd": 58.0,
+     "country_of_origin": "Portugal",
+     "care": "Machine wash cold",
+     "supplier_id": "S01",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Shirts",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 70
+    },
+    "problems": [
+     {
+      "code": "model_flag",
+      "message": "Size run written as 44-34 on the line sheet; read as 34-44, please confirm"
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "AL105-CHA",
+     "color": "Champagne"
+    },
+    "data": {
+     "supplier_sku": "AL105-CHA",
+     "supplier_color": "Champagne",
+     "title": "Bias Cut Skirt",
+     "color_family": "Beige",
+     "sizes": [
+      "36",
+      "38",
+      "40",
+      "42"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "fibers": [
+      {
+       "fiber": "viscose",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 29.0,
+     "currency": "EUR",
+     "retail_price_usd": 68.0,
+     "country_of_origin": "Portugal",
+     "care": "Machine wash cold",
+     "supplier_id": "S01",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Skirts",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "AL105-BOT",
+     "color": "Bottle"
+    },
+    "data": {
+     "supplier_sku": "AL105-BOT",
+     "supplier_color": "Bottle",
+     "title": "Bias Cut Skirt",
+     "color_family": "Green",
+     "sizes": [
+      "36",
+      "38",
+      "40",
+      "42"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "fibers": [
+      {
+       "fiber": "viscose",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 29.0,
+     "currency": "EUR",
+     "retail_price_usd": 68.0,
+     "country_of_origin": "Portugal",
+     "care": "Machine wash cold",
+     "supplier_id": "S01",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Skirts",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "AL105-PET",
+     "color": "Petrol"
+    },
+    "data": {
+     "supplier_sku": "AL105-PET",
+     "supplier_color": "Petrol",
+     "title": "Bias Cut Skirt",
+     "color_family": "Blue",
+     "sizes": [
+      "36",
+      "38",
+      "40",
+      "42"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "fibers": [
+      {
+       "fiber": "viscose",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 29.0,
+     "currency": "EUR",
+     "retail_price_usd": 68.0,
+     "country_of_origin": "Portugal",
+     "care": "Machine wash cold",
+     "supplier_id": "S01",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Skirts",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "AL106-CHA",
+     "color": "Chalk"
+    },
+    "data": {
+     "supplier_sku": "AL106-CHA",
+     "supplier_color": "Chalk",
+     "title": "Boxy Cropped Jacket",
+     "color_family": "Ivory",
+     "sizes": [
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 60.0
+      },
+      {
+       "fiber": "linen",
+       "percent": 40.0
+      }
+     ],
+     "wholesale_price": 58.0,
+     "currency": "EUR",
+     "retail_price_usd": 138.0,
+     "country_of_origin": "Portugal",
+     "care": "Machine wash cold",
+     "supplier_id": "S01",
+     "department": "women",
+     "category": "Outerwear",
+     "subcategory": "Jackets",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "AL106-KHA",
+     "color": "Khaki"
+    },
+    "data": {
+     "supplier_sku": "AL106-KHA",
+     "supplier_color": "Khaki",
+     "title": "Boxy Cropped Jacket",
+     "color_family": "Olive",
+     "sizes": [
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 60.0
+      },
+      {
+       "fiber": "linen",
+       "percent": 30.0
+      }
+     ],
+     "wholesale_price": 58.0,
+     "currency": "EUR",
+     "retail_price_usd": 138.0,
+     "country_of_origin": "Portugal",
+     "care": "Machine wash cold",
+     "supplier_id": "S01",
+     "department": "women",
+     "category": "Outerwear",
+     "subcategory": "Jackets",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 50
+    },
+    "problems": [
+     {
+      "code": "model_flag",
+      "message": "Fiber percentages add up to 90, not 100; other rows for this style show 40% linen"
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "AL106-NOI",
+     "color": "Noir"
+    },
+    "data": {
+     "supplier_sku": "AL106-NOI",
+     "supplier_color": "Noir",
+     "title": "Boxy Cropped Jacket",
+     "color_family": "Black",
+     "sizes": [
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 60.0
+      },
+      {
+       "fiber": "linen",
+       "percent": 40.0
+      }
+     ],
+     "wholesale_price": 58.0,
+     "currency": "EUR",
+     "retail_price_usd": 138.0,
+     "country_of_origin": "Portugal",
+     "care": "Machine wash cold",
+     "supplier_id": "S01",
+     "department": "women",
+     "category": "Outerwear",
+     "subcategory": "Jackets",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 95
+    },
+    "problems": []
+   }
+  ],
+  "S02_brightwell_ss27.csv": [
+   {
+    "raw": {
+     "supplier_sku": "BW10-GAR",
+     "color": "Garden Print"
+    },
+    "data": {
+     "supplier_sku": "BW10-GAR",
+     "supplier_color": "Garden Print",
+     "title": "Floral Midi Tea Dress",
+     "color_family": "Multi",
+     "sizes": [
+      "8",
+      "10",
+      "12",
+      "14",
+      "16"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "viscose",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 27.5,
+     "currency": "GBP",
+     "retail_price_usd": 78.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S02",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Midi",
+     "size_system": "UK"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW10-MEA",
+     "color": "Meadow Print"
+    },
+    "data": {
+     "supplier_sku": "BW10-MEA",
+     "supplier_color": "Meadow Print",
+     "title": "Floral Midi Tea Dress",
+     "color_family": "Multi",
+     "sizes": [
+      "8",
+      "10",
+      "12",
+      "14",
+      "16"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "viscose",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 27.5,
+     "currency": "GBP",
+     "retail_price_usd": 78.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S02",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Midi",
+     "size_system": "UK"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW10-DUS",
+     "color": "Dusk Print"
+    },
+    "data": {
+     "supplier_sku": "BW10-DUS",
+     "supplier_color": "Dusk Print",
+     "title": "Floral Midi Tea Dress",
+     "color_family": "Multi",
+     "sizes": [
+      "8",
+      "10",
+      "12",
+      "14",
+      "16"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "viscose",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 27.5,
+     "currency": "GBP",
+     "retail_price_usd": 78.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S02",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Midi",
+     "size_system": "UK"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW11-IVO",
+     "color": "Ivory"
+    },
+    "data": {
+     "supplier_sku": "BW11-IVO",
+     "supplier_color": "Ivory",
+     "title": "Puff Sleeve Blouse",
+     "color_family": "Ivory",
+     "sizes": [
+      "6",
+      "8",
+      "10",
+      "12",
+      "14",
+      "16"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 18.0,
+     "currency": "GBP",
+     "retail_price_usd": 48.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S02",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Blouses",
+     "size_system": "UK"
+    },
+    "confidence": {
+     "all": 40
+    },
+    "problems": [
+     {
+      "code": "model_flag",
+      "message": "Supplier SKU BW11-IVO is used for two colourways (Ivory and Rose); check for duplicate SKU"
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW11-IVO",
+     "color": "Rose"
+    },
+    "data": {
+     "supplier_sku": "BW11-IVO",
+     "supplier_color": "Rose",
+     "title": "Puff Sleeve Blouse",
+     "color_family": "Pink",
+     "sizes": [
+      "6",
+      "8",
+      "10",
+      "12",
+      "14",
+      "16"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 18.0,
+     "currency": "GBP",
+     "retail_price_usd": 48.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S02",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Blouses",
+     "size_system": "UK"
+    },
+    "confidence": {
+     "all": 40
+    },
+    "problems": [
+     {
+      "code": "model_flag",
+      "message": "Supplier SKU BW11-IVO is used for two colourways (Ivory and Rose); check for duplicate SKU"
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW11-COB",
+     "color": "Cobalt"
+    },
+    "data": {
+     "supplier_sku": "BW11-COB",
+     "supplier_color": "Cobalt",
+     "title": "Puff Sleeve Blouse",
+     "color_family": "Blue",
+     "sizes": [
+      "6",
+      "8",
+      "10",
+      "12",
+      "14",
+      "16"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 18.0,
+     "currency": "GBP",
+     "retail_price_usd": 48.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S02",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Blouses",
+     "size_system": "UK"
+    },
+    "confidence": {
+     "all": 85
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW12-MID",
+     "color": "Mid Wash"
+    },
+    "data": {
+     "supplier_sku": "BW12-MID",
+     "supplier_color": "Mid Wash",
+     "title": "High-Waist Straight Jean",
+     "color_family": "Blue",
+     "sizes": [
+      "8",
+      "10",
+      "12",
+      "14",
+      "16",
+      "18"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12",
+      "14"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 99.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 1.0
+      }
+     ],
+     "wholesale_price": 23.0,
+     "currency": "GBP",
+     "retail_price_usd": 68.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S02",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Jeans",
+     "size_system": "UK"
+    },
+    "confidence": {
+     "all": 85
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW12-WAS",
+     "color": "Washed Black"
+    },
+    "data": {
+     "supplier_sku": "BW12-WAS",
+     "supplier_color": "Washed Black",
+     "title": "High-Waist Straight Jean",
+     "color_family": "Black",
+     "sizes": [
+      "8",
+      "10",
+      "12",
+      "14",
+      "16",
+      "18"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12",
+      "14"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 99.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 1.0
+      }
+     ],
+     "wholesale_price": 23.0,
+     "currency": "GBP",
+     "retail_price_usd": 68.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S02",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Jeans",
+     "size_system": "UK"
+    },
+    "confidence": {
+     "all": 85
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW12-RIN",
+     "color": "Rinse"
+    },
+    "data": {
+     "supplier_sku": "BW12-RIN",
+     "supplier_color": "Rinse",
+     "title": "High-Waist Straight Jean",
+     "color_family": "Blue",
+     "sizes": [
+      "8",
+      "10",
+      "12",
+      "14",
+      "16",
+      "18"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12",
+      "14"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 99.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 1.0
+      }
+     ],
+     "wholesale_price": 23.0,
+     "currency": "GBP",
+     "retail_price_usd": 68.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S02",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Jeans",
+     "size_system": "UK"
+    },
+    "confidence": {
+     "all": 85
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW13-RAV",
+     "color": "Raven"
+    },
+    "data": {
+     "supplier_sku": "BW13-RAV",
+     "supplier_color": "Raven",
+     "title": "Mini Shift Dress",
+     "color_family": "Black",
+     "sizes": [
+      "6",
+      "8",
+      "10",
+      "12",
+      "14"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyester",
+       "percent": 63.0
+      },
+      {
+       "fiber": "viscose",
+       "percent": 33.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 4.0
+      }
+     ],
+     "wholesale_price": 25.0,
+     "currency": "GBP",
+     "retail_price_usd": 68.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S02",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Mini",
+     "size_system": "UK"
+    },
+    "confidence": {
+     "all": 85
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW13-FUC",
+     "color": "Fuchsia"
+    },
+    "data": {
+     "supplier_sku": "BW13-FUC",
+     "supplier_color": "Fuchsia",
+     "title": "Mini Shift Dress",
+     "color_family": "Pink",
+     "sizes": [
+      "6",
+      "8",
+      "10",
+      "12",
+      "14"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyester",
+       "percent": 63.0
+      },
+      {
+       "fiber": "viscose",
+       "percent": 33.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 4.0
+      }
+     ],
+     "wholesale_price": 25.0,
+     "currency": "GBP",
+     "retail_price_usd": 68.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S02",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Mini",
+     "size_system": "UK"
+    },
+    "confidence": {
+     "all": 85
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW13-EME",
+     "color": "Emerald"
+    },
+    "data": {
+     "supplier_sku": "BW13-EME",
+     "supplier_color": "Emerald",
+     "title": "Mini Shift Dress",
+     "color_family": "Green",
+     "sizes": [
+      "6",
+      "8",
+      "10",
+      "12",
+      "14"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyester",
+       "percent": 63.0
+      },
+      {
+       "fiber": "viscose",
+       "percent": 33.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 14.0
+      }
+     ],
+     "wholesale_price": 25.0,
+     "currency": "GBP",
+     "retail_price_usd": 68.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S02",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Mini",
+     "size_system": "UK"
+    },
+    "confidence": {
+     "all": 30
+    },
+    "problems": [
+     {
+      "code": "model_flag",
+      "message": "Fibers add up to 110 percent (63 polyester, 33 viscose, 14 elastane); check composition"
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW14-STO",
+     "color": "Stone"
+    },
+    "data": {
+     "supplier_sku": "BW14-STO",
+     "supplier_color": "Stone",
+     "title": "Tailored Short",
+     "color_family": "Beige",
+     "sizes": [
+      "8",
+      "10",
+      "12",
+      "14",
+      "16"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "linen",
+       "percent": 55.0
+      },
+      {
+       "fiber": "cotton",
+       "percent": 45.0
+      }
+     ],
+     "wholesale_price": 16.5,
+     "currency": "GBP",
+     "retail_price_usd": 48.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S02",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Shorts",
+     "size_system": "UK"
+    },
+    "confidence": {
+     "all": 85
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW14-NAV",
+     "color": "Navy"
+    },
+    "data": {
+     "supplier_sku": "BW14-NAV",
+     "supplier_color": "Navy",
+     "title": "Tailored Short",
+     "color_family": "Navy",
+     "sizes": [
+      "8",
+      "10",
+      "12",
+      "14",
+      "16"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "linen",
+       "percent": 55.0
+      },
+      {
+       "fiber": "cotton",
+       "percent": 45.0
+      }
+     ],
+     "wholesale_price": 16.5,
+     "currency": "GBP",
+     "retail_price_usd": 48.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S02",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Shorts",
+     "size_system": "UK"
+    },
+    "confidence": {
+     "all": 85
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW14-TAN",
+     "color": "Tangerine"
+    },
+    "data": {
+     "supplier_sku": "BW14-TAN",
+     "supplier_color": "Tangerine",
+     "title": "Tailored Short",
+     "color_family": "Orange",
+     "sizes": [
+      "8",
+      "10",
+      "12",
+      "14",
+      "16"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "linen",
+       "percent": 55.0
+      },
+      {
+       "fiber": "cotton",
+       "percent": 45.0
+      }
+     ],
+     "wholesale_price": null,
+     "currency": "GBP",
+     "retail_price_usd": null,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S02",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Shorts",
+     "size_system": "UK"
+    },
+    "confidence": {
+     "all": 35
+    },
+    "problems": [
+     {
+      "code": "model_flag",
+      "message": "Trade price missing from line sheet; wholesale and retail price cannot be set"
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW15-CAM",
+     "color": "Camel"
+    },
+    "data": {
+     "supplier_sku": "BW15-CAM",
+     "supplier_color": "Camel",
+     "title": "Longline Trench Coat",
+     "color_family": "Beige",
+     "sizes": [
+      "8",
+      "10",
+      "12",
+      "14",
+      "16"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyester",
+       "percent": 65.0
+      },
+      {
+       "fiber": "cotton",
+       "percent": 35.0
+      }
+     ],
+     "wholesale_price": 52.0,
+     "currency": "GBP",
+     "retail_price_usd": 148.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S02",
+     "department": "women",
+     "category": "Outerwear",
+     "subcategory": "Coats",
+     "size_system": "UK"
+    },
+    "confidence": {
+     "all": 80
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW15-BLA",
+     "color": "Black"
+    },
+    "data": {
+     "supplier_sku": "BW15-BLA",
+     "supplier_color": "Black",
+     "title": "Longline Trench Coat",
+     "color_family": "Black",
+     "sizes": [
+      "8",
+      "10",
+      "12",
+      "14",
+      "16"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyester",
+       "percent": 65.0
+      },
+      {
+       "fiber": "cotton",
+       "percent": 35.0
+      }
+     ],
+     "wholesale_price": 52.0,
+     "currency": "GBP",
+     "retail_price_usd": 148.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S02",
+     "department": "women",
+     "category": "Outerwear",
+     "subcategory": "Coats",
+     "size_system": "UK"
+    },
+    "confidence": {
+     "all": 85
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW15-MOS",
+     "color": "Moss"
+    },
+    "data": {
+     "supplier_sku": "BW15-MOS",
+     "supplier_color": "Moss",
+     "title": "Longline Trench Coat",
+     "color_family": "Olive",
+     "sizes": [
+      "8",
+      "10",
+      "12",
+      "14",
+      "16"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyester",
+       "percent": 65.0
+      },
+      {
+       "fiber": "cotton",
+       "percent": 35.0
+      }
+     ],
+     "wholesale_price": 52.0,
+     "currency": "GBP",
+     "retail_price_usd": 148.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S02",
+     "department": "women",
+     "category": "Outerwear",
+     "subcategory": "Coats",
+     "size_system": "UK"
+    },
+    "confidence": {
+     "all": 85
+    },
+    "problems": []
+   }
+  ],
+  "S03_casa_moretti_ss27.pdf": [
+   {
+    "raw": {
+     "supplier_sku": "CM-A1-PAN",
+     "color": "Panna"
+    },
+    "data": {
+     "supplier_sku": "CM-A1-PAN",
+     "supplier_color": "Panna",
+     "title": "Silk Shirt",
+     "color_family": "Ivory",
+     "sizes": [
+      "38",
+      "40",
+      "42",
+      "44",
+      "46"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "fibers": [
+      {
+       "fiber": "silk",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 64.0,
+     "currency": "EUR",
+     "retail_price_usd": 148.0,
+     "country_of_origin": "Italy",
+     "care": "See label",
+     "supplier_id": "S03",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Shirts",
+     "size_system": "IT"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "CM-A1-NER",
+     "color": "Nero"
+    },
+    "data": {
+     "supplier_sku": "CM-A1-NER",
+     "supplier_color": "Nero",
+     "title": "Silk Shirt",
+     "color_family": "Black",
+     "sizes": [
+      "38",
+      "40",
+      "42",
+      "44",
+      "46"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "fibers": [
+      {
+       "fiber": "silk",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 64.0,
+     "currency": "EUR",
+     "retail_price_usd": 148.0,
+     "country_of_origin": "Italy",
+     "care": "See label",
+     "supplier_id": "S03",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Shirts",
+     "size_system": "IT"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "CM-A1-CIP",
+     "color": "Cipria"
+    },
+    "data": {
+     "supplier_sku": "CM-A1-CIP",
+     "supplier_color": "Cipria",
+     "title": "Silk Shirt",
+     "color_family": "Pink",
+     "sizes": [
+      "38",
+      "40",
+      "42",
+      "44",
+      "46"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "fibers": [
+      {
+       "fiber": "silk",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 64.0,
+     "currency": "EUR",
+     "retail_price_usd": 148.0,
+     "country_of_origin": "Italy",
+     "care": "See label",
+     "supplier_id": "S03",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Shirts",
+     "size_system": "IT"
+    },
+    "confidence": {
+     "all": 85
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "CM-A2-NER",
+     "color": "Nero"
+    },
+    "data": {
+     "supplier_sku": "CM-A2-NER",
+     "supplier_color": "Nero",
+     "title": "Crepe Maxi Dress",
+     "color_family": "Black",
+     "sizes": [
+      "38",
+      "40",
+      "42",
+      "44",
+      "46",
+      "48"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyester",
+       "percent": 96.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 4.0
+      }
+     ],
+     "wholesale_price": 71.0,
+     "currency": "EUR",
+     "retail_price_usd": 168.0,
+     "country_of_origin": "Italy",
+     "care": "See label",
+     "supplier_id": "S03",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Maxi",
+     "size_system": "IT"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "CM-A2-BOR",
+     "color": "Bordeaux"
+    },
+    "data": {
+     "supplier_sku": "CM-A2-BOR",
+     "supplier_color": "Bordeaux",
+     "title": "Crepe Maxi Dress",
+     "color_family": "Red",
+     "sizes": [
+      "38",
+      "40",
+      "42",
+      "44",
+      "46",
+      "48"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyester",
+       "percent": 96.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 4.0
+      }
+     ],
+     "wholesale_price": 71.0,
+     "currency": "EUR",
+     "retail_price_usd": 168.0,
+     "country_of_origin": "Italy",
+     "care": "See label",
+     "supplier_id": "S03",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Maxi",
+     "size_system": "IT"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "CM-A2-SME",
+     "color": "Smeraldo"
+    },
+    "data": {
+     "supplier_sku": "CM-A2-SME",
+     "supplier_color": "Smeraldo",
+     "title": "Crepe Maxi Dress",
+     "color_family": "Green",
+     "sizes": [
+      "38",
+      "40",
+      "42",
+      "44",
+      "46",
+      "48"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyester",
+       "percent": 96.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 4.0
+      }
+     ],
+     "wholesale_price": 71.0,
+     "currency": "EUR",
+     "retail_price_usd": 168.0,
+     "country_of_origin": "Italy",
+     "care": "See label",
+     "supplier_id": "S03",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Maxi",
+     "size_system": "IT"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "CM-A3-BLU",
+     "color": "Blu Notte"
+    },
+    "data": {
+     "supplier_sku": "CM-A3-BLU",
+     "supplier_color": "Blu Notte",
+     "title": "Cigarette Trousers",
+     "color_family": "Navy",
+     "sizes": [
+      "38",
+      "40",
+      "42",
+      "44",
+      "46",
+      "48"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "viscose",
+       "percent": 64.0
+      },
+      {
+       "fiber": "polyamide",
+       "percent": 32.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 4.0
+      }
+     ],
+     "wholesale_price": 46.0,
+     "currency": "EUR",
+     "retail_price_usd": 108.0,
+     "country_of_origin": "Italy",
+     "care": "See label",
+     "supplier_id": "S03",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Trousers",
+     "size_system": "IT"
+    },
+    "confidence": {
+     "all": 85
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "CM-A3-GRI",
+     "color": "Grigio"
+    },
+    "data": {
+     "supplier_sku": "CM-A3-GRI",
+     "supplier_color": "Grigio",
+     "title": "Cigarette Trousers",
+     "color_family": "Grey",
+     "sizes": [
+      "38",
+      "40",
+      "42",
+      "44",
+      "46",
+      "48"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "viscose",
+       "percent": 64.0
+      },
+      {
+       "fiber": "polyamide",
+       "percent": 22.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 4.0
+      }
+     ],
+     "wholesale_price": 46.0,
+     "currency": "EUR",
+     "retail_price_usd": 108.0,
+     "country_of_origin": "Italy",
+     "care": "See label",
+     "supplier_id": "S03",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Trousers",
+     "size_system": "IT"
+    },
+    "confidence": {
+     "all": 40
+    },
+    "problems": [
+     {
+      "code": "model_flag",
+      "message": "Fiber percentages add up to 90, not 100; polyamide value 22% may be a typo for 32% as in the other colors"
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "CM-A3-CAM",
+     "color": "Cammello"
+    },
+    "data": {
+     "supplier_sku": "CM-A3-CAM",
+     "supplier_color": "Cammello",
+     "title": "Cigarette Trousers",
+     "color_family": "Brown",
+     "sizes": [
+      "38",
+      "40",
+      "42",
+      "44",
+      "46",
+      "48"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "viscose",
+       "percent": 64.0
+      },
+      {
+       "fiber": "polyamide",
+       "percent": 32.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 4.0
+      }
+     ],
+     "wholesale_price": 46.0,
+     "currency": "EUR",
+     "retail_price_usd": 108.0,
+     "country_of_origin": "Italy",
+     "care": "See label",
+     "supplier_id": "S03",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Trousers",
+     "size_system": "IT"
+    },
+    "confidence": {
+     "all": 85
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "CM-A4-ORO",
+     "color": "Oro"
+    },
+    "data": {
+     "supplier_sku": "CM-A4-ORO",
+     "supplier_color": "Oro",
+     "title": "Pleated Midi Skirt",
+     "color_family": "Yellow",
+     "sizes": [
+      "38",
+      "40",
+      "42",
+      "44",
+      "46"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyester",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 41.0,
+     "currency": "EUR",
+     "retail_price_usd": 98.0,
+     "country_of_origin": "Italy",
+     "care": "See label",
+     "supplier_id": "S03",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Skirts",
+     "size_system": "IT"
+    },
+    "confidence": {
+     "all": 85
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "CM-A4-NER",
+     "color": "Nero"
+    },
+    "data": {
+     "supplier_sku": "CM-A4-NER",
+     "supplier_color": "Nero",
+     "title": "Pleated Midi Skirt",
+     "color_family": "Black",
+     "sizes": [
+      "38",
+      "40",
+      "42",
+      "44",
+      "46"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyester",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 41.0,
+     "currency": "EUR",
+     "retail_price_usd": 98.0,
+     "country_of_origin": "Italy",
+     "care": "See label",
+     "supplier_id": "S03",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Skirts",
+     "size_system": "IT"
+    },
+    "confidence": {
+     "all": 85
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "CM-A4-MAL",
+     "color": "Malva"
+    },
+    "data": {
+     "supplier_sku": "CM-A4-MAL",
+     "supplier_color": "Malva",
+     "title": "Pleated Midi Skirt",
+     "color_family": "Purple",
+     "sizes": [
+      "38",
+      "40",
+      "42",
+      "44",
+      "46"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyester",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": null,
+     "currency": "EUR",
+     "retail_price_usd": null,
+     "country_of_origin": "Italy",
+     "care": "See label",
+     "supplier_id": "S03",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Skirts",
+     "size_system": "IT"
+    },
+    "confidence": {
+     "all": 60
+    },
+    "problems": [
+     {
+      "code": "model_flag",
+      "message": "Wholesale price is 'su richiesta' (on request), so no price can be calculated"
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "CM-A5-CAM",
+     "color": "Cammello"
+    },
+    "data": {
+     "supplier_sku": "CM-A5-CAM",
+     "supplier_color": "Cammello",
+     "title": "Double-Breasted Coat",
+     "color_family": "Brown",
+     "sizes": [
+      "38",
+      "40",
+      "42",
+      "44",
+      "46",
+      "48"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "wool",
+       "percent": 80.0
+      },
+      {
+       "fiber": "polyamide",
+       "percent": 20.0
+      }
+     ],
+     "wholesale_price": 118.0,
+     "currency": "EUR",
+     "retail_price_usd": 278.0,
+     "country_of_origin": "Italy",
+     "care": "See label",
+     "supplier_id": "S03",
+     "department": "women",
+     "category": "Outerwear",
+     "subcategory": "Coats",
+     "size_system": "IT"
+    },
+    "confidence": {
+     "all": 85
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "CM-A5-ANT",
+     "color": "Antracite"
+    },
+    "data": {
+     "supplier_sku": "CM-A5-ANT",
+     "supplier_color": "Antracite",
+     "title": "Double-Breasted Coat",
+     "color_family": "Grey",
+     "sizes": [
+      "38",
+      "40",
+      "42",
+      "44",
+      "46",
+      "48"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "wool",
+       "percent": 80.0
+      },
+      {
+       "fiber": "polyamide",
+       "percent": 20.0
+      }
+     ],
+     "wholesale_price": 118.0,
+     "currency": "EUR",
+     "retail_price_usd": 278.0,
+     "country_of_origin": "Italy",
+     "care": "See label",
+     "supplier_id": "S03",
+     "department": "women",
+     "category": "Outerwear",
+     "subcategory": "Coats",
+     "size_system": "IT"
+    },
+    "confidence": {
+     "all": 85
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "CM-A5-ROS",
+     "color": "Rosso"
+    },
+    "data": {
+     "supplier_sku": "CM-A5-ROS",
+     "supplier_color": "Rosso",
+     "title": "Double-Breasted Coat",
+     "color_family": "Red",
+     "sizes": [
+      "38",
+      "40",
+      "42",
+      "44",
+      "46",
+      "48"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "wool",
+       "percent": 80.0
+      },
+      {
+       "fiber": "polyamide",
+       "percent": 20.0
+      }
+     ],
+     "wholesale_price": 118.0,
+     "currency": "EUR",
+     "retail_price_usd": 278.0,
+     "country_of_origin": "Italy",
+     "care": "See label",
+     "supplier_id": "S03",
+     "department": "women",
+     "category": "Outerwear",
+     "subcategory": "Coats",
+     "size_system": "IT"
+    },
+    "confidence": {
+     "all": 85
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "CM-A6-AVE",
+     "color": "Avena"
+    },
+    "data": {
+     "supplier_sku": "CM-A6-AVE",
+     "supplier_color": "Avena",
+     "title": "Cashmere Crew Neck Sweater",
+     "color_family": "Beige",
+     "sizes": [
+      "38",
+      "40",
+      "42",
+      "44",
+      "46"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "fibers": [
+      {
+       "fiber": "cashmere",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 89.0,
+     "currency": "EUR",
+     "retail_price_usd": 208.0,
+     "country_of_origin": "Italy",
+     "care": "See label",
+     "supplier_id": "S03",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "size_system": "IT"
+    },
+    "confidence": {
+     "all": 78
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "CM-A6-AZZ",
+     "color": "Azzurro"
+    },
+    "data": {
+     "supplier_sku": "CM-A6-AZZ",
+     "supplier_color": "Azzurro",
+     "title": "Cashmere Crew Neck Sweater",
+     "color_family": "Blue",
+     "sizes": [
+      "38",
+      "40",
+      "42",
+      "44",
+      "46",
+      "48",
+      "50",
+      "52",
+      "54",
+      "56",
+      "58",
+      "60",
+      "62",
+      "64"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12",
+      "14"
+     ],
+     "fibers": [
+      {
+       "fiber": "cashmere",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 89.0,
+     "currency": "EUR",
+     "retail_price_usd": 208.0,
+     "country_of_origin": "Italy",
+     "care": "See label",
+     "supplier_id": "S03",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "size_system": "IT"
+    },
+    "confidence": {
+     "all": 35
+    },
+    "problems": [
+     {
+      "code": "model_flag",
+      "message": "Size range 38-64 is implausible for a women's knit; sizes 52-64 are not in the IT size table so no US equivalent exists; confirm the intended range"
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "CM-A6-GRI",
+     "color": "Grigio"
+    },
+    "data": {
+     "supplier_sku": "CM-A6-GRI",
+     "supplier_color": "Grigio",
+     "title": "Cashmere Crew Neck Sweater",
+     "color_family": "Grey",
+     "sizes": [
+      "38",
+      "40",
+      "42",
+      "44",
+      "46"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "fibers": [
+      {
+       "fiber": "cashmere",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 89.0,
+     "currency": "EUR",
+     "retail_price_usd": 208.0,
+     "country_of_origin": "Italy",
+     "care": "See label",
+     "supplier_id": "S03",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "size_system": "IT"
+    },
+    "confidence": {
+     "all": 78
+    },
+    "problems": []
+   }
+  ],
+  "S04_denholm_ss27.xlsx": [
+   {
+    "raw": {
+     "supplier_sku": "DH501-IND",
+     "color": "Indigo"
+    },
+    "data": {
+     "supplier_sku": "DH501-IND",
+     "supplier_color": "Indigo",
+     "title": "Slim Taper 5-Pocket Jean",
+     "color_family": "Blue",
+     "sizes": [
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36"
+     ],
+     "us_sizes": [
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 98.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 2.0
+      }
+     ],
+     "wholesale_price": 31.0,
+     "currency": "USD",
+     "retail_price_usd": 68.0,
+     "country_of_origin": "Mexico",
+     "care": "Machine wash cold",
+     "supplier_id": "S04",
+     "department": "men",
+     "category": "Bottoms",
+     "subcategory": "Jeans",
+     "size_system": "waist"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "DH501-JET",
+     "color": "Jet"
+    },
+    "data": {
+     "supplier_sku": "DH501-JET",
+     "supplier_color": "Jet",
+     "title": "Slim Taper 5-Pocket Jean",
+     "color_family": "Black",
+     "sizes": [
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36"
+     ],
+     "us_sizes": [
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 98.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 2.0
+      }
+     ],
+     "wholesale_price": 31.0,
+     "currency": "USD",
+     "retail_price_usd": 68.0,
+     "country_of_origin": "Mexico",
+     "care": "Machine wash cold",
+     "supplier_id": "S04",
+     "department": "men",
+     "category": "Bottoms",
+     "subcategory": "Jeans",
+     "size_system": "waist"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "DH501-STO",
+     "color": "Stonewash"
+    },
+    "data": {
+     "supplier_sku": "DH501-STO",
+     "supplier_color": "Stonewash",
+     "title": "Slim Taper 5-Pocket Jean",
+     "color_family": "Blue",
+     "sizes": [
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36"
+     ],
+     "us_sizes": [
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 98.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 2.0
+      }
+     ],
+     "wholesale_price": 31.0,
+     "currency": "USD",
+     "retail_price_usd": 68.0,
+     "country_of_origin": "Mexico",
+     "care": "Machine wash cold",
+     "supplier_id": "S04",
+     "department": "men",
+     "category": "Bottoms",
+     "subcategory": "Jeans",
+     "size_system": "waist"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "DH502-RAW",
+     "color": "Raw"
+    },
+    "data": {
+     "supplier_sku": "DH502-RAW",
+     "supplier_color": "Raw",
+     "title": "Relaxed Straight 5-Pocket Jean",
+     "color_family": "Blue",
+     "sizes": [
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36",
+      "38",
+      "40"
+     ],
+     "us_sizes": [
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36",
+      "38",
+      "40"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 33.0,
+     "currency": "USD",
+     "retail_price_usd": 68.0,
+     "country_of_origin": "Mexico",
+     "care": "Machine wash cold",
+     "supplier_id": "S04",
+     "department": "men",
+     "category": "Bottoms",
+     "subcategory": "Jeans",
+     "size_system": "waist"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "DH502-BLE",
+     "color": "Bleach"
+    },
+    "data": {
+     "supplier_sku": "DH502-BLE",
+     "supplier_color": "Bleach",
+     "title": "Relaxed Straight 5-Pocket Jean",
+     "color_family": "Blue",
+     "sizes": [
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36",
+      "38",
+      "40"
+     ],
+     "us_sizes": [
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36",
+      "38",
+      "40"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 33.0,
+     "currency": "USD",
+     "retail_price_usd": 68.0,
+     "country_of_origin": "Mexico",
+     "care": "Machine wash cold",
+     "supplier_id": "S04",
+     "department": "men",
+     "category": "Bottoms",
+     "subcategory": "Jeans",
+     "size_system": "waist"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "DH502-ASH",
+     "color": "Ash"
+    },
+    "data": {
+     "supplier_sku": "DH502-ASH",
+     "supplier_color": "Ash",
+     "title": "Relaxed Straight 5-Pocket Jean",
+     "color_family": "Grey",
+     "sizes": [
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36",
+      "38",
+      "40"
+     ],
+     "us_sizes": [
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36",
+      "38",
+      "40"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 33.0,
+     "currency": "USD",
+     "retail_price_usd": 68.0,
+     "country_of_origin": "Mexico",
+     "care": "Machine wash cold",
+     "supplier_id": "S04",
+     "department": "men",
+     "category": "Bottoms",
+     "subcategory": "Jeans",
+     "size_system": "waist"
+    },
+    "confidence": {
+     "all": 55
+    },
+    "problems": [
+     {
+      "code": "model_flag",
+      "message": "Size range '30 to 52' is implausible: sizes above 40 are not in the waist size list. Only 30 to 40 (excluding 35, 37, 39) were listed here; confirm the size run."
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "DH503-DUC",
+     "color": "Duck"
+    },
+    "data": {
+     "supplier_sku": "DH503-DUC",
+     "supplier_color": "Duck",
+     "title": "Carpenter Pant",
+     "color_family": "Beige",
+     "sizes": [
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36",
+      "38"
+     ],
+     "us_sizes": [
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36",
+      "38"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 35.0,
+     "currency": "USD",
+     "retail_price_usd": 78.0,
+     "country_of_origin": "Mexico",
+     "care": "Machine wash cold",
+     "supplier_id": "S04",
+     "department": "men",
+     "category": "Bottoms",
+     "subcategory": "Trousers",
+     "size_system": "waist"
+    },
+    "confidence": {
+     "all": 87
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "DH503-FAT",
+     "color": "Fatigue"
+    },
+    "data": {
+     "supplier_sku": "DH503-FAT",
+     "supplier_color": "Fatigue",
+     "title": "Carpenter Pant",
+     "color_family": "Olive",
+     "sizes": [
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36",
+      "38"
+     ],
+     "us_sizes": [
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36",
+      "38"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 35.0,
+     "currency": "USD",
+     "retail_price_usd": 78.0,
+     "country_of_origin": "Mexico",
+     "care": "Machine wash cold",
+     "supplier_id": "S04",
+     "department": "men",
+     "category": "Bottoms",
+     "subcategory": "Trousers",
+     "size_system": "waist"
+    },
+    "confidence": {
+     "all": 87
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "DH503-BON",
+     "color": "Bone"
+    },
+    "data": {
+     "supplier_sku": "DH503-BON",
+     "supplier_color": "Bone",
+     "title": "Carpenter Pant",
+     "color_family": "Ivory",
+     "sizes": [
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36",
+      "38"
+     ],
+     "us_sizes": [
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36",
+      "38"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 35.0,
+     "currency": "USD",
+     "retail_price_usd": 78.0,
+     "country_of_origin": "Mexico",
+     "care": "Machine wash cold",
+     "supplier_id": "S04",
+     "department": "men",
+     "category": "Bottoms",
+     "subcategory": "Trousers",
+     "size_system": "waist"
+    },
+    "confidence": {
+     "all": 87
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "DH504-DUN",
+     "color": "Dune"
+    },
+    "data": {
+     "supplier_sku": "DH504-DUN",
+     "supplier_color": "Dune",
+     "title": "Garment Dyed Chino",
+     "color_family": "Beige",
+     "sizes": [
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36",
+      "38"
+     ],
+     "us_sizes": [
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36",
+      "38"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 97.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 3.0
+      }
+     ],
+     "wholesale_price": 28.0,
+     "currency": "USD",
+     "retail_price_usd": 58.0,
+     "country_of_origin": "Mexico",
+     "care": "Machine wash cold",
+     "supplier_id": "S04",
+     "department": "men",
+     "category": "Bottoms",
+     "subcategory": "Trousers",
+     "size_system": "waist"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "DH504-MAR",
+     "color": "Marine"
+    },
+    "data": {
+     "supplier_sku": "DH504-MAR",
+     "supplier_color": "Marine",
+     "title": "Garment Dyed Chino",
+     "color_family": "Navy",
+     "sizes": [
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36",
+      "38"
+     ],
+     "us_sizes": [
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36",
+      "38"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 97.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 5.0
+      }
+     ],
+     "wholesale_price": 28.0,
+     "currency": "USD",
+     "retail_price_usd": 58.0,
+     "country_of_origin": "Mexico",
+     "care": "Machine wash cold",
+     "supplier_id": "S04",
+     "department": "men",
+     "category": "Bottoms",
+     "subcategory": "Trousers",
+     "size_system": "waist"
+    },
+    "confidence": {
+     "all": 50
+    },
+    "problems": [
+     {
+      "code": "model_flag",
+      "message": "Fiber content adds to 102%: 97% cotton plus 5% spandex. Confirm the elastane percentage with the supplier."
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "DH504-RUS",
+     "color": "Rust"
+    },
+    "data": {
+     "supplier_sku": "DH504-RUS",
+     "supplier_color": "Rust",
+     "title": "Garment Dyed Chino",
+     "color_family": "Brown",
+     "sizes": [
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36",
+      "38"
+     ],
+     "us_sizes": [
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36",
+      "38"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 97.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 3.0
+      }
+     ],
+     "wholesale_price": 28.0,
+     "currency": "USD",
+     "retail_price_usd": 58.0,
+     "country_of_origin": "Mexico",
+     "care": "Machine wash cold",
+     "supplier_id": "S04",
+     "department": "men",
+     "category": "Bottoms",
+     "subcategory": "Trousers",
+     "size_system": "waist"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "DH505-LIG",
+     "color": "Light Wash"
+    },
+    "data": {
+     "supplier_sku": "DH505-LIG",
+     "supplier_color": "Light Wash",
+     "title": "9-Inch Jean Short",
+     "color_family": "Blue",
+     "sizes": [
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36"
+     ],
+     "us_sizes": [
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 22.0,
+     "currency": "USD",
+     "retail_price_usd": 48.0,
+     "country_of_origin": "Mexico",
+     "care": "Machine wash cold",
+     "supplier_id": "S04",
+     "department": "men",
+     "category": "Bottoms",
+     "subcategory": "Shorts",
+     "size_system": "waist"
+    },
+    "confidence": {
+     "all": 60
+    },
+    "problems": [
+     {
+      "code": "model_flag",
+      "message": "Duplicate SKU DH505-LIG also appears for Black. Confirm the correct SKU for each color."
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "DH505-LIG",
+     "color": "Black"
+    },
+    "data": {
+     "supplier_sku": "DH505-LIG",
+     "supplier_color": "Black",
+     "title": "9-Inch Jean Short",
+     "color_family": "Black",
+     "sizes": [
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36"
+     ],
+     "us_sizes": [
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 22.0,
+     "currency": "USD",
+     "retail_price_usd": 48.0,
+     "country_of_origin": "Mexico",
+     "care": "Machine wash cold",
+     "supplier_id": "S04",
+     "department": "men",
+     "category": "Bottoms",
+     "subcategory": "Shorts",
+     "size_system": "waist"
+    },
+    "confidence": {
+     "all": 60
+    },
+    "problems": [
+     {
+      "code": "model_flag",
+      "message": "Duplicate SKU DH505-LIG also appears for Light Wash. Confirm the correct SKU for each color."
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "DH505-ECR",
+     "color": "Ecru"
+    },
+    "data": {
+     "supplier_sku": "DH505-ECR",
+     "supplier_color": "Ecru",
+     "title": "9-Inch Jean Short",
+     "color_family": "Ivory",
+     "sizes": [
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36"
+     ],
+     "us_sizes": [
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 22.0,
+     "currency": "USD",
+     "retail_price_usd": 48.0,
+     "country_of_origin": "Mexico",
+     "care": "Machine wash cold",
+     "supplier_id": "S04",
+     "department": "men",
+     "category": "Bottoms",
+     "subcategory": "Shorts",
+     "size_system": "waist"
+    },
+    "confidence": {
+     "all": 87
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "DH506-TAN",
+     "color": "Tan"
+    },
+    "data": {
+     "supplier_sku": "DH506-TAN",
+     "supplier_color": "Tan",
+     "title": "Cord Trouser",
+     "color_family": "Beige",
+     "sizes": [
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36",
+      "38"
+     ],
+     "us_sizes": [
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36",
+      "38"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 34.0,
+     "currency": "USD",
+     "retail_price_usd": 78.0,
+     "country_of_origin": "Mexico",
+     "care": "Machine wash cold",
+     "supplier_id": "S04",
+     "department": "men",
+     "category": "Bottoms",
+     "subcategory": "Trousers",
+     "size_system": "waist"
+    },
+    "confidence": {
+     "all": 87
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "DH506-FOR",
+     "color": "Forest"
+    },
+    "data": {
+     "supplier_sku": "DH506-FOR",
+     "supplier_color": "Forest",
+     "title": "Cord Trouser",
+     "color_family": "Green",
+     "sizes": [
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36",
+      "38"
+     ],
+     "us_sizes": [
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36",
+      "38"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 34.0,
+     "currency": "USD",
+     "retail_price_usd": 78.0,
+     "country_of_origin": "Mexico",
+     "care": "Machine wash cold",
+     "supplier_id": "S04",
+     "department": "men",
+     "category": "Bottoms",
+     "subcategory": "Trousers",
+     "size_system": "waist"
+    },
+    "confidence": {
+     "all": 87
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "DH506-WIN",
+     "color": "Wine"
+    },
+    "data": {
+     "supplier_sku": "DH506-WIN",
+     "supplier_color": "Wine",
+     "title": "Cord Trouser",
+     "color_family": "Red",
+     "sizes": [
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36",
+      "38"
+     ],
+     "us_sizes": [
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36",
+      "38"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 34.0,
+     "currency": "USD",
+     "retail_price_usd": 78.0,
+     "country_of_origin": "Mexico",
+     "care": "Machine wash cold",
+     "supplier_id": "S04",
+     "department": "men",
+     "category": "Bottoms",
+     "subcategory": "Trousers",
+     "size_system": "waist"
+    },
+    "confidence": {
+     "all": 87
+    },
+    "problems": []
+   }
+  ],
+  "S05_esme_email.txt": [
+   {
+    "raw": {
+     "supplier_sku": "LX204-SAN",
+     "color": "Sand"
+    },
+    "data": {
+     "supplier_sku": "LX204-SAN",
+     "supplier_color": "Sand",
+     "title": "Satin Slip Dress",
+     "color_family": "Beige",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "viscose",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 31.0,
+     "currency": "GBP",
+     "retail_price_usd": 88.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S05",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Midi",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "LX204-BLA",
+     "color": "Black"
+    },
+    "data": {
+     "supplier_sku": "LX204-BLA",
+     "supplier_color": "Black",
+     "title": "Satin Slip Dress",
+     "color_family": "Black",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "viscose",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 31.0,
+     "currency": "GBP",
+     "retail_price_usd": 88.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S05",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Midi",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "LX204-MOS",
+     "color": "Moss"
+    },
+    "data": {
+     "supplier_sku": "LX204-MOS",
+     "supplier_color": "Moss",
+     "title": "Satin Slip Dress",
+     "color_family": "Olive",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "viscose",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 31.0,
+     "currency": "GBP",
+     "retail_price_usd": 88.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S05",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Midi",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "LX210-NAV",
+     "color": "Navy"
+    },
+    "data": {
+     "supplier_sku": "LX210-NAV",
+     "supplier_color": "Navy",
+     "title": "Crepe Wide Trousers",
+     "color_family": "Navy",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyester",
+       "percent": 95.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 5.0
+      }
+     ],
+     "wholesale_price": 26.0,
+     "currency": "GBP",
+     "retail_price_usd": 68.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S05",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Trousers",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "LX210-CRE",
+     "color": "Cream"
+    },
+    "data": {
+     "supplier_sku": "LX210-CRE",
+     "supplier_color": "Cream",
+     "title": "Crepe Wide Trousers",
+     "color_family": "Ivory",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyester",
+       "percent": 95.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 5.0
+      }
+     ],
+     "wholesale_price": 26.0,
+     "currency": "GBP",
+     "retail_price_usd": 68.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S05",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Trousers",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "LX210-TAU",
+     "color": "Taupe"
+    },
+    "data": {
+     "supplier_sku": "LX210-TAU",
+     "supplier_color": "Taupe",
+     "title": "Crepe Wide Trousers",
+     "color_family": "Beige",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyester",
+       "percent": 95.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 5.0
+      }
+     ],
+     "wholesale_price": 26.0,
+     "currency": "GBP",
+     "retail_price_usd": 68.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S05",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Trousers",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "LX215-WHI",
+     "color": "White"
+    },
+    "data": {
+     "supplier_sku": "LX215-WHI",
+     "supplier_color": "White",
+     "title": "Ribbed Vest Top",
+     "color_family": "White",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 95.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 5.0
+      }
+     ],
+     "wholesale_price": 9.5,
+     "currency": "GBP",
+     "retail_price_usd": 28.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S05",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 85
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "LX215-BLA",
+     "color": "Black"
+    },
+    "data": {
+     "supplier_sku": "LX215-BLA",
+     "supplier_color": "Black",
+     "title": "Ribbed Vest Top",
+     "color_family": "Black",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 95.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 5.0
+      }
+     ],
+     "wholesale_price": 9.5,
+     "currency": "GBP",
+     "retail_price_usd": 28.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S05",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 85
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "LX215-COC",
+     "color": "Cocoa"
+    },
+    "data": {
+     "supplier_sku": "LX215-COC",
+     "supplier_color": "Cocoa",
+     "title": "Ribbed Vest Top",
+     "color_family": "Brown",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 95.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 5.0
+      }
+     ],
+     "wholesale_price": 9.5,
+     "currency": "GBP",
+     "retail_price_usd": 28.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S05",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 85
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "LX221-BLU",
+     "color": "Blue Wash"
+    },
+    "data": {
+     "supplier_sku": "LX221-BLU",
+     "supplier_color": "Blue Wash",
+     "title": "Denim Mini Skirt",
+     "color_family": "Blue",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": null,
+     "currency": "GBP",
+     "retail_price_usd": null,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S05",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Skirts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 50
+    },
+    "problems": [
+     {
+      "code": "model_flag",
+      "message": "Wholesale price not confirmed by supplier (still waiting on the mill), so retail price cannot be calculated"
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "LX221-GRE",
+     "color": "Grey Wash"
+    },
+    "data": {
+     "supplier_sku": "LX221-GRE",
+     "supplier_color": "Grey Wash",
+     "title": "Denim Mini Skirt",
+     "color_family": "Grey",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": null,
+     "currency": "GBP",
+     "retail_price_usd": null,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S05",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Skirts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 50
+    },
+    "problems": [
+     {
+      "code": "model_flag",
+      "message": "Wholesale price not confirmed by supplier (still waiting on the mill), so retail price cannot be calculated"
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "LX221-ECR",
+     "color": "Ecru"
+    },
+    "data": {
+     "supplier_sku": "LX221-ECR",
+     "supplier_color": "Ecru",
+     "title": "Denim Mini Skirt",
+     "color_family": "Ivory",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": null,
+     "currency": "GBP",
+     "retail_price_usd": null,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S05",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Skirts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 50
+    },
+    "problems": [
+     {
+      "code": "model_flag",
+      "message": "Wholesale price not confirmed by supplier (still waiting on the mill), so retail price cannot be calculated"
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "LX230-LIL",
+     "color": "Lilac"
+    },
+    "data": {
+     "supplier_sku": "LX230-LIL",
+     "supplier_color": "Lilac",
+     "title": "Wrap Blouse",
+     "color_family": "Purple",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "lyocell",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 24.0,
+     "currency": "GBP",
+     "retail_price_usd": 68.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S05",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Blouses",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "LX230-OLI",
+     "color": "Olive"
+    },
+    "data": {
+     "supplier_sku": "LX230-OLI",
+     "supplier_color": "Olive",
+     "title": "Wrap Blouse",
+     "color_family": "Olive",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "lyocell",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 24.0,
+     "currency": "GBP",
+     "retail_price_usd": 68.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S05",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Blouses",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "LX230-IVO",
+     "color": "Ivory"
+    },
+    "data": {
+     "supplier_sku": "LX230-IVO",
+     "supplier_color": "Ivory",
+     "title": "Wrap Blouse",
+     "color_family": "Ivory",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "lyocell",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 24.0,
+     "currency": "GBP",
+     "retail_price_usd": 68.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S05",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Blouses",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "LX238-BLA",
+     "color": "Black"
+    },
+    "data": {
+     "supplier_sku": "LX238-BLA",
+     "supplier_color": "Black",
+     "title": "Quilted Jacket",
+     "color_family": "Black",
+     "sizes": [
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyamide",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 44.0,
+     "currency": "GBP",
+     "retail_price_usd": 118.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S05",
+     "department": "women",
+     "category": "Outerwear",
+     "subcategory": "Jackets",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "LX238-SAG",
+     "color": "Sage"
+    },
+    "data": {
+     "supplier_sku": "LX238-SAG",
+     "supplier_color": "Sage",
+     "title": "Quilted Jacket",
+     "color_family": "Green",
+     "sizes": [
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyamide",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 44.0,
+     "currency": "GBP",
+     "retail_price_usd": 118.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S05",
+     "department": "women",
+     "category": "Outerwear",
+     "subcategory": "Jackets",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "LX238-BUT",
+     "color": "Butter"
+    },
+    "data": {
+     "supplier_sku": "LX238-BUT",
+     "supplier_color": "Butter",
+     "title": "Quilted Jacket",
+     "color_family": "Yellow",
+     "sizes": [
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyamide",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 44.0,
+     "currency": "GBP",
+     "retail_price_usd": 118.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S05",
+     "department": "women",
+     "category": "Outerwear",
+     "subcategory": "Jackets",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   }
+  ],
+  "S06_fjordline_ss27.xlsx": [
+   {
+    "raw": {
+     "supplier_sku": "FJ-01-OAT",
+     "color": "Oat"
+    },
+    "data": {
+     "supplier_sku": "FJ-01-OAT",
+     "supplier_color": "Oat",
+     "title": "Chunky Cable Crew",
+     "color_family": "Beige",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "wool",
+       "percent": 70.0
+      },
+      {
+       "fiber": "acrylic",
+       "percent": 30.0
+      }
+     ],
+     "wholesale_price": 37.0,
+     "currency": "EUR",
+     "retail_price_usd": 88.0,
+     "country_of_origin": "Lithuania",
+     "care": "Hand wash cold",
+     "supplier_id": "S06",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 85
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "FJ-01-MOS",
+     "color": "Moss"
+    },
+    "data": {
+     "supplier_sku": "FJ-01-MOS",
+     "supplier_color": "Moss",
+     "title": "Chunky Cable Crew",
+     "color_family": "Olive",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "wool",
+       "percent": 70.0
+      },
+      {
+       "fiber": "acrylic",
+       "percent": 30.0
+      }
+     ],
+     "wholesale_price": 37.0,
+     "currency": "EUR",
+     "retail_price_usd": 88.0,
+     "country_of_origin": "Lithuania",
+     "care": "Hand wash cold",
+     "supplier_id": "S06",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 85
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "FJ-01-GLA",
+     "color": "Glacier"
+    },
+    "data": {
+     "supplier_sku": "FJ-01-GLA",
+     "supplier_color": "Glacier",
+     "title": "Chunky Cable Crew",
+     "color_family": "Grey",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "wool",
+       "percent": 70.0
+      },
+      {
+       "fiber": "acrylic",
+       "percent": 30.0
+      }
+     ],
+     "wholesale_price": 37.0,
+     "currency": "EUR",
+     "retail_price_usd": 88.0,
+     "country_of_origin": "Lithuania",
+     "care": "Hand wash cold",
+     "supplier_id": "S06",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 85
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "FJ-02-COA",
+     "color": "Coal"
+    },
+    "data": {
+     "supplier_sku": "FJ-02-COA",
+     "supplier_color": "Coal",
+     "title": "Fine Merino Polo",
+     "color_family": "Grey",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "wool",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 41.0,
+     "currency": "EUR",
+     "retail_price_usd": 98.0,
+     "country_of_origin": "Lithuania",
+     "care": "Hand wash cold",
+     "supplier_id": "S06",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "FJ-02-FJO",
+     "color": "Fjord"
+    },
+    "data": {
+     "supplier_sku": "FJ-02-FJO",
+     "supplier_color": "Fjord",
+     "title": "Fine Merino Polo",
+     "color_family": "Blue",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "wool",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 41.0,
+     "currency": "EUR",
+     "retail_price_usd": 98.0,
+     "country_of_origin": "Lithuania",
+     "care": "Hand wash cold",
+     "supplier_id": "S06",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "FJ-02-RYE",
+     "color": "Rye"
+    },
+    "data": {
+     "supplier_sku": "FJ-02-RYE",
+     "supplier_color": "Rye",
+     "title": "Fine Merino Polo",
+     "color_family": "Brown",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "wool",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 41.0,
+     "currency": "EUR",
+     "retail_price_usd": 98.0,
+     "country_of_origin": "Lithuania",
+     "care": "Hand wash cold",
+     "supplier_id": "S06",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "FJ-03-PET",
+     "color": "Petal"
+    },
+    "data": {
+     "supplier_sku": "FJ-03-PET",
+     "supplier_color": "Petal",
+     "title": "Mohair-Feel Cardigan",
+     "color_family": "Pink",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "acrylic",
+       "percent": 48.0
+      },
+      {
+       "fiber": "polyamide",
+       "percent": 32.0
+      },
+      {
+       "fiber": "wool",
+       "percent": 20.0
+      }
+     ],
+     "wholesale_price": 34.0,
+     "currency": "EUR",
+     "retail_price_usd": 78.0,
+     "country_of_origin": "Lithuania",
+     "care": "Machine wash cold",
+     "supplier_id": "S06",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 80
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "FJ-03-MAU",
+     "color": "Mauve"
+    },
+    "data": {
+     "supplier_sku": "FJ-03-MAU",
+     "supplier_color": "Mauve",
+     "title": "Mohair-Feel Cardigan",
+     "color_family": "Purple",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "acrylic",
+       "percent": 48.0
+      },
+      {
+       "fiber": "polyamide",
+       "percent": 32.0
+      },
+      {
+       "fiber": "wool",
+       "percent": 20.0
+      }
+     ],
+     "wholesale_price": 34.0,
+     "currency": "EUR",
+     "retail_price_usd": 78.0,
+     "country_of_origin": "Lithuania",
+     "care": "Machine wash cold",
+     "supplier_id": "S06",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 80
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "FJ-03-SNO",
+     "color": "Snow"
+    },
+    "data": {
+     "supplier_sku": "FJ-03-SNO",
+     "supplier_color": "Snow",
+     "title": "Mohair-Feel Cardigan",
+     "color_family": "White",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "acrylic",
+       "percent": 48.0
+      },
+      {
+       "fiber": "polyamide",
+       "percent": 32.0
+      },
+      {
+       "fiber": "wool",
+       "percent": 10.0
+      }
+     ],
+     "wholesale_price": 34.0,
+     "currency": "EUR",
+     "retail_price_usd": 78.0,
+     "country_of_origin": "Lithuania",
+     "care": "Machine wash cold",
+     "supplier_id": "S06",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 40
+    },
+    "problems": [
+     {
+      "code": "model_flag",
+      "message": "Fiber percentages add up to 90 percent, not 100. Wool is listed as 10 percent while the other Mohair-feel cardigan colors list 20 percent wool. Please confirm the yarn content."
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "FJ-04-SLA",
+     "color": "Slate"
+    },
+    "data": {
+     "supplier_sku": "FJ-04-SLA",
+     "supplier_color": "Slate",
+     "title": "Half Zip Rib",
+     "color_family": "Grey",
+     "sizes": [
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 50.0
+      },
+      {
+       "fiber": "acrylic",
+       "percent": 50.0
+      }
+     ],
+     "wholesale_price": 29.0,
+     "currency": "EUR",
+     "retail_price_usd": 68.0,
+     "country_of_origin": "Lithuania",
+     "care": "Machine wash cold",
+     "supplier_id": "S06",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 85
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "FJ-04-PIN",
+     "color": "Pine"
+    },
+    "data": {
+     "supplier_sku": "FJ-04-PIN",
+     "supplier_color": "Pine",
+     "title": "Half Zip Rib",
+     "color_family": "Green",
+     "sizes": [
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 50.0
+      },
+      {
+       "fiber": "acrylic",
+       "percent": 50.0
+      }
+     ],
+     "wholesale_price": 29.0,
+     "currency": "EUR",
+     "retail_price_usd": 68.0,
+     "country_of_origin": "Lithuania",
+     "care": "Machine wash cold",
+     "supplier_id": "S06",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 85
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "FJ-04-EMB",
+     "color": "Ember"
+    },
+    "data": {
+     "supplier_sku": "FJ-04-EMB",
+     "supplier_color": "Ember",
+     "title": "Half Zip Rib",
+     "color_family": "Orange",
+     "sizes": [
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 50.0
+      },
+      {
+       "fiber": "acrylic",
+       "percent": 50.0
+      }
+     ],
+     "wholesale_price": 29.0,
+     "currency": "EUR",
+     "retail_price_usd": 68.0,
+     "country_of_origin": "Lithuania",
+     "care": "Machine wash cold",
+     "supplier_id": "S06",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 85
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "FJ-05-CHA",
+     "color": "Charcoal"
+    },
+    "data": {
+     "supplier_sku": "FJ-05-CHA",
+     "supplier_color": "Charcoal",
+     "title": "Knit Midi Dress",
+     "color_family": "Grey",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "viscose",
+       "percent": 80.0
+      },
+      {
+       "fiber": "polyamide",
+       "percent": 20.0
+      }
+     ],
+     "wholesale_price": 45.0,
+     "currency": "EUR",
+     "retail_price_usd": 108.0,
+     "country_of_origin": "Lithuania",
+     "care": "Machine wash cold",
+     "supplier_id": "S06",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Midi",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 85
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "FJ-05-OAT",
+     "color": "Oat"
+    },
+    "data": {
+     "supplier_sku": "FJ-05-OAT",
+     "supplier_color": "Oat",
+     "title": "Knit Midi Dress",
+     "color_family": "Beige",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "viscose",
+       "percent": 80.0
+      },
+      {
+       "fiber": "polyamide",
+       "percent": 20.0
+      }
+     ],
+     "wholesale_price": 45.0,
+     "currency": "EUR",
+     "retail_price_usd": 108.0,
+     "country_of_origin": "Lithuania",
+     "care": "Machine wash cold",
+     "supplier_id": "S06",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Midi",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 85
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "FJ-05-BER",
+     "color": "Berry"
+    },
+    "data": {
+     "supplier_sku": "FJ-05-BER",
+     "supplier_color": "Berry",
+     "title": "Knit Midi Dress",
+     "color_family": "Purple",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "viscose",
+       "percent": 80.0
+      },
+      {
+       "fiber": "polyamide",
+       "percent": 20.0
+      }
+     ],
+     "wholesale_price": 45.0,
+     "currency": "EUR",
+     "retail_price_usd": 108.0,
+     "country_of_origin": "Lithuania",
+     "care": "Machine wash cold",
+     "supplier_id": "S06",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Midi",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 85
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "FJ-06-BAR",
+     "color": "Bark"
+    },
+    "data": {
+     "supplier_sku": "FJ-06-BAR",
+     "supplier_color": "Bark",
+     "title": "Shawl Collar Cardigan",
+     "color_family": "Brown",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "wool",
+       "percent": 60.0
+      },
+      {
+       "fiber": "cotton",
+       "percent": 40.0
+      }
+     ],
+     "wholesale_price": 52.0,
+     "currency": "EUR",
+     "retail_price_usd": 128.0,
+     "country_of_origin": "Lithuania",
+     "care": "Hand wash cold",
+     "supplier_id": "S06",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 80
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "FJ-06-INK",
+     "color": "Ink"
+    },
+    "data": {
+     "supplier_sku": "FJ-06-INK",
+     "supplier_color": "Ink",
+     "title": "Shawl Collar Cardigan",
+     "color_family": "Navy",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "wool",
+       "percent": 60.0
+      },
+      {
+       "fiber": "cotton",
+       "percent": 40.0
+      }
+     ],
+     "wholesale_price": null,
+     "currency": "EUR",
+     "retail_price_usd": null,
+     "country_of_origin": "Lithuania",
+     "care": "Hand wash cold",
+     "supplier_id": "S06",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 30
+    },
+    "problems": [
+     {
+      "code": "model_flag",
+      "message": "Wholesale price is listed as 520 EUR, which is ten times the 52 EUR price of the other colors in this style. Likely a typo. Price left empty until confirmed with the supplier."
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "FJ-06-STO",
+     "color": "Stone"
+    },
+    "data": {
+     "supplier_sku": "FJ-06-STO",
+     "supplier_color": "Stone",
+     "title": "Shawl Collar Cardigan",
+     "color_family": "Beige",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "wool",
+       "percent": 60.0
+      },
+      {
+       "fiber": "cotton",
+       "percent": 40.0
+      }
+     ],
+     "wholesale_price": 52.0,
+     "currency": "EUR",
+     "retail_price_usd": 128.0,
+     "country_of_origin": "Lithuania",
+     "care": "Hand wash cold",
+     "supplier_id": "S06",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 80
+    },
+    "problems": []
+   }
+  ],
+  "S07_garrick_ss27.csv": [
+   {
+    "raw": {
+     "supplier_sku": "G-1001-WEI",
+     "color": "Weiss"
+    },
+    "data": {
+     "supplier_sku": "G-1001-WEI",
+     "supplier_color": "Weiss",
+     "title": "Poplin Shirt Slim",
+     "color_family": "White",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 97.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 3.0
+      }
+     ],
+     "wholesale_price": 18.5,
+     "currency": "EUR",
+     "retail_price_usd": 48.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S07",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "Shirts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "G-1001-HEL",
+     "color": "Hellblau"
+    },
+    "data": {
+     "supplier_sku": "G-1001-HEL",
+     "supplier_color": "Hellblau",
+     "title": "Poplin Shirt Slim",
+     "color_family": "Blue",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 97.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 3.0
+      }
+     ],
+     "wholesale_price": 18.5,
+     "currency": "EUR",
+     "retail_price_usd": 48.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S07",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "Shirts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "G-1001-SCH",
+     "color": "Schwarz"
+    },
+    "data": {
+     "supplier_sku": "G-1001-SCH",
+     "supplier_color": "Schwarz",
+     "title": "Poplin Shirt Slim",
+     "color_family": "Black",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 97.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 3.0
+      }
+     ],
+     "wholesale_price": 18.5,
+     "currency": "EUR",
+     "retail_price_usd": 48.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S07",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "Shirts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "G-1002-WEI",
+     "color": "Weiss"
+    },
+    "data": {
+     "supplier_sku": "G-1002-WEI",
+     "supplier_color": "Weiss",
+     "title": "Oxford Shirt Button-Down",
+     "color_family": "White",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 21.0,
+     "currency": "EUR",
+     "retail_price_usd": 48.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S07",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "Shirts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "G-1002-ROS",
+     "color": "Rosa"
+    },
+    "data": {
+     "supplier_sku": "G-1002-ROS",
+     "supplier_color": "Rosa",
+     "title": "Oxford Shirt Button-Down",
+     "color_family": "Pink",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 21.0,
+     "currency": "EUR",
+     "retail_price_usd": 48.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S07",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "Shirts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "G-1002-DUN",
+     "color": "Dunkelblau"
+    },
+    "data": {
+     "supplier_sku": "G-1002-DUN",
+     "supplier_color": "Dunkelblau",
+     "title": "Oxford Shirt Button-Down",
+     "color_family": "Navy",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 21.0,
+     "currency": "EUR",
+     "retail_price_usd": 48.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S07",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "Shirts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "G-1003-SAN",
+     "color": "Sand"
+    },
+    "data": {
+     "supplier_sku": "G-1003-SAN",
+     "supplier_color": "Sand",
+     "title": "Linen Shirt Short Sleeve",
+     "color_family": "Beige",
+     "sizes": [
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "linen",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 2.49,
+     "currency": "EUR",
+     "retail_price_usd": 8.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S07",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "Shirts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 50
+    },
+    "problems": [
+     {
+      "code": "model_flag",
+      "message": "Wholesale price 2,49 EUR is implausible: the sibling colors of this item are listed at 24,90 EUR, so this is likely a typo. Confirm the price before publishing."
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "G-1003-OLI",
+     "color": "Olivgrün"
+    },
+    "data": {
+     "supplier_sku": "G-1003-OLI",
+     "supplier_color": "Olivgrün",
+     "title": "Linen Shirt Short Sleeve",
+     "color_family": "Olive",
+     "sizes": [
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "linen",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 24.9,
+     "currency": "EUR",
+     "retail_price_usd": 58.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S07",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "Shirts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "G-1003-TER",
+     "color": "Terrakotta"
+    },
+    "data": {
+     "supplier_sku": "G-1003-TER",
+     "supplier_color": "Terrakotta",
+     "title": "Linen Shirt Short Sleeve",
+     "color_family": "Brown",
+     "sizes": [
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "linen",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 24.9,
+     "currency": "EUR",
+     "retail_price_usd": 58.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S07",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "Shirts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "G-1004-ROT",
+     "color": "Rot kariert"
+    },
+    "data": {
+     "supplier_sku": "G-1004-ROT",
+     "supplier_color": "Rot kariert",
+     "title": "Flannel Shirt Check",
+     "color_family": "Red",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 23.0,
+     "currency": "EUR",
+     "retail_price_usd": 58.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S07",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "Shirts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "G-1004-GRÜ",
+     "color": "Grün kariert"
+    },
+    "data": {
+     "supplier_sku": "G-1004-GRÜ",
+     "supplier_color": "Grün kariert",
+     "title": "Flannel Shirt Check",
+     "color_family": "Green",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 23.0,
+     "currency": "EUR",
+     "retail_price_usd": 58.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S07",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "Shirts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "G-1004-BLA",
+     "color": "Blau kariert"
+    },
+    "data": {
+     "supplier_sku": "G-1004-BLA",
+     "supplier_color": "Blau kariert",
+     "title": "Flannel Shirt Check",
+     "color_family": "Blue",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 23.0,
+     "currency": "EUR",
+     "retail_price_usd": 58.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S07",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "Shirts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "G-1005-WEI",
+     "color": "Weiss"
+    },
+    "data": {
+     "supplier_sku": "G-1005-WEI",
+     "supplier_color": "Weiss",
+     "title": "Jersey T-Shirt Crew Neck",
+     "color_family": "White",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 8.9,
+     "currency": "EUR",
+     "retail_price_usd": 18.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S07",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "T-Shirts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "G-1005-GRA",
+     "color": "Grau"
+    },
+    "data": {
+     "supplier_sku": "G-1005-GRA",
+     "supplier_color": "Grau",
+     "title": "Jersey T-Shirt Crew Neck",
+     "color_family": "Grey",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 8.9,
+     "currency": "EUR",
+     "retail_price_usd": 18.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S07",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "T-Shirts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "G-1005-SCH",
+     "color": "Schwarz"
+    },
+    "data": {
+     "supplier_sku": "G-1005-SCH",
+     "supplier_color": "Schwarz",
+     "title": "Jersey T-Shirt Crew Neck",
+     "color_family": "Black",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 8.9,
+     "currency": "EUR",
+     "retail_price_usd": 18.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S07",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "T-Shirts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "G-1006-KHA",
+     "color": "Khaki"
+    },
+    "data": {
+     "supplier_sku": "G-1006-KHA",
+     "supplier_color": "Khaki",
+     "title": "Overshirt Twill",
+     "color_family": "Olive",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 34.5,
+     "currency": "EUR",
+     "retail_price_usd": 78.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S07",
+     "department": "men",
+     "category": "Outerwear",
+     "subcategory": "Jackets",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "G-1006-DUN",
+     "color": "Dunkelblau"
+    },
+    "data": {
+     "supplier_sku": "G-1006-DUN",
+     "supplier_color": "Dunkelblau",
+     "title": "Overshirt Twill",
+     "color_family": "Navy",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 34.5,
+     "currency": "EUR",
+     "retail_price_usd": 78.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S07",
+     "department": "men",
+     "category": "Outerwear",
+     "subcategory": "Jackets",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "G-1006-BRA",
+     "color": "Braun"
+    },
+    "data": {
+     "supplier_sku": "G-1006-BRA",
+     "supplier_color": "Braun",
+     "title": "Overshirt Twill",
+     "color_family": "Brown",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 34.5,
+     "currency": "EUR",
+     "retail_price_usd": 78.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S07",
+     "department": "men",
+     "category": "Outerwear",
+     "subcategory": "Jackets",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   }
+  ],
+  "S08_hana_ss27.pdf": [
+   {
+    "raw": {
+     "supplier_sku": "HS2201-LAG",
+     "color": "Lagoon"
+    },
+    "data": {
+     "supplier_sku": "HS2201-LAG",
+     "supplier_color": "Lagoon",
+     "title": "Tiered Cotton Maxi Dress",
+     "color_family": "Blue",
+     "sizes": [
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 39.0,
+     "currency": "EUR",
+     "retail_price_usd": 88.0,
+     "country_of_origin": "Turkey",
+     "care": "machine wash cold",
+     "supplier_id": "S08",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Maxi",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "HS2201-SAF",
+     "color": "Saffron"
+    },
+    "data": {
+     "supplier_sku": "HS2201-SAF",
+     "supplier_color": "Saffron",
+     "title": "Tiered Cotton Maxi Dress",
+     "color_family": "Yellow",
+     "sizes": [
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": null,
+     "currency": "EUR",
+     "retail_price_usd": null,
+     "country_of_origin": "Turkey",
+     "care": "machine wash cold",
+     "supplier_id": "S08",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Maxi",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 40
+    },
+    "problems": [
+     {
+      "code": "model_flag",
+      "message": "Wholesale price is stated as 3.9 EUR, which is implausible next to sibling styles at 39 EUR; confirm the price before publishing"
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "HS2201-MIL",
+     "color": "Milk"
+    },
+    "data": {
+     "supplier_sku": "HS2201-MIL",
+     "supplier_color": "Milk",
+     "title": "Tiered Cotton Maxi Dress",
+     "color_family": "Ivory",
+     "sizes": [
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 39.0,
+     "currency": "EUR",
+     "retail_price_usd": 88.0,
+     "country_of_origin": "Turkey",
+     "care": "machine wash cold",
+     "supplier_id": "S08",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Maxi",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "HS2202-CLA",
+     "color": "Clay"
+    },
+    "data": {
+     "supplier_sku": "HS2202-CLA",
+     "supplier_color": "Clay",
+     "title": "Linen Shirt Dress",
+     "color_family": "Beige",
+     "sizes": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "fibers": [
+      {
+       "fiber": "linen",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 35.0,
+     "currency": "EUR",
+     "retail_price_usd": 88.0,
+     "country_of_origin": "Turkey",
+     "care": "machine wash cold",
+     "supplier_id": "S08",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Mini",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "HS2202-TEA",
+     "color": "Teal"
+    },
+    "data": {
+     "supplier_sku": "HS2202-TEA",
+     "supplier_color": "Teal",
+     "title": "Linen Shirt Dress",
+     "color_family": "Blue",
+     "sizes": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "fibers": [
+      {
+       "fiber": "linen",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 35.0,
+     "currency": "EUR",
+     "retail_price_usd": 88.0,
+     "country_of_origin": "Turkey",
+     "care": "machine wash cold",
+     "supplier_id": "S08",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Mini",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "HS2202-WHI",
+     "color": "White"
+    },
+    "data": {
+     "supplier_sku": "HS2202-WHI",
+     "supplier_color": "White",
+     "title": "Linen Shirt Dress",
+     "color_family": "White",
+     "sizes": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "fibers": [
+      {
+       "fiber": "linen",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 35.0,
+     "currency": "EUR",
+     "retail_price_usd": 88.0,
+     "country_of_origin": "Turkey",
+     "care": "machine wash cold",
+     "supplier_id": "S08",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Mini",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "HS2203-PEO",
+     "color": "Peony"
+    },
+    "data": {
+     "supplier_sku": "HS2203-PEO",
+     "supplier_color": "Peony",
+     "title": "Balloon Sleeve Top",
+     "color_family": "Pink",
+     "sizes": [
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 80.0
+      },
+      {
+       "fiber": "polyamide",
+       "percent": 20.0
+      }
+     ],
+     "wholesale_price": 22.0,
+     "currency": "EUR",
+     "retail_price_usd": 48.0,
+     "country_of_origin": "Turkey",
+     "care": "machine wash cold",
+     "supplier_id": "S08",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Blouses",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "HS2203-MID",
+     "color": "Midnight"
+    },
+    "data": {
+     "supplier_sku": "HS2203-MID",
+     "supplier_color": "Midnight",
+     "title": "Balloon Sleeve Top",
+     "color_family": "Navy",
+     "sizes": [
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 80.0
+      },
+      {
+       "fiber": "polyamide",
+       "percent": 20.0
+      }
+     ],
+     "wholesale_price": 22.0,
+     "currency": "EUR",
+     "retail_price_usd": 48.0,
+     "country_of_origin": "Turkey",
+     "care": "machine wash cold",
+     "supplier_id": "S08",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Blouses",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "HS2203-PIS",
+     "color": "Pistachio"
+    },
+    "data": {
+     "supplier_sku": "HS2203-PIS",
+     "supplier_color": "Pistachio",
+     "title": "Balloon Sleeve Top",
+     "color_family": "Green",
+     "sizes": [
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 80.0
+      },
+      {
+       "fiber": "polyamide",
+       "percent": 20.0
+      }
+     ],
+     "wholesale_price": 22.0,
+     "currency": "EUR",
+     "retail_price_usd": 48.0,
+     "country_of_origin": "Turkey",
+     "care": "machine wash cold",
+     "supplier_id": "S08",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Blouses",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "HS2204-TER",
+     "color": "Terracotta"
+    },
+    "data": {
+     "supplier_sku": "HS2204-TER",
+     "supplier_color": "Terracotta",
+     "title": "Paperbag Short",
+     "color_family": "Orange",
+     "sizes": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "fibers": [
+      {
+       "fiber": "linen",
+       "percent": 52.0
+      },
+      {
+       "fiber": "viscose",
+       "percent": 48.0
+      }
+     ],
+     "wholesale_price": 19.5,
+     "currency": "EUR",
+     "retail_price_usd": 48.0,
+     "country_of_origin": "Turkey",
+     "care": "machine wash cold",
+     "supplier_id": "S08",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Shorts",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "HS2204-SAN",
+     "color": "Sand"
+    },
+    "data": {
+     "supplier_sku": "HS2204-SAN",
+     "supplier_color": "Sand",
+     "title": "Paperbag Short",
+     "color_family": "Beige",
+     "sizes": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "fibers": [
+      {
+       "fiber": "linen",
+       "percent": 52.0
+      },
+      {
+       "fiber": "viscose",
+       "percent": 48.0
+      }
+     ],
+     "wholesale_price": 19.5,
+     "currency": "EUR",
+     "retail_price_usd": 48.0,
+     "country_of_origin": "Turkey",
+     "care": "machine wash cold",
+     "supplier_id": "S08",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Shorts",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "HS2204-BLA",
+     "color": "Black"
+    },
+    "data": {
+     "supplier_sku": "HS2204-BLA",
+     "supplier_color": "Black",
+     "title": "Paperbag Short",
+     "color_family": "Black",
+     "sizes": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "fibers": [
+      {
+       "fiber": "linen",
+       "percent": 52.0
+      },
+      {
+       "fiber": "viscose",
+       "percent": 48.0
+      }
+     ],
+     "wholesale_price": 19.5,
+     "currency": "EUR",
+     "retail_price_usd": 48.0,
+     "country_of_origin": "Turkey",
+     "care": "machine wash cold",
+     "supplier_id": "S08",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Shorts",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "HS2205-VIN",
+     "color": "Vintage Blue"
+    },
+    "data": {
+     "supplier_sku": "HS2205-VIN",
+     "supplier_color": "Vintage Blue",
+     "title": "Straight Ankle Jean",
+     "color_family": "Blue",
+     "sizes": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 99.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 1.0
+      }
+     ],
+     "wholesale_price": 27.0,
+     "currency": "EUR",
+     "retail_price_usd": 68.0,
+     "country_of_origin": "Turkey",
+     "care": "machine wash cold",
+     "supplier_id": "S08",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Jeans",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "HS2205-OFF",
+     "color": "Off White"
+    },
+    "data": {
+     "supplier_sku": "HS2205-OFF",
+     "supplier_color": "Off White",
+     "title": "Straight Ankle Jean",
+     "color_family": "Ivory",
+     "sizes": [
+      "35",
+      "37",
+      "39",
+      "41",
+      "43"
+     ],
+     "us_sizes": [],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 99.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 1.0
+      }
+     ],
+     "wholesale_price": 27.0,
+     "currency": "EUR",
+     "retail_price_usd": 68.0,
+     "country_of_origin": "Turkey",
+     "care": "machine wash cold",
+     "supplier_id": "S08",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Jeans",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 45
+    },
+    "problems": [
+     {
+      "code": "model_flag",
+      "message": "Size run 35-43 gives odd EU sizes that are not in the size table, so no US conversion was made; confirm the size run"
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "HS2205-COA",
+     "color": "Coal"
+    },
+    "data": {
+     "supplier_sku": "HS2205-COA",
+     "supplier_color": "Coal",
+     "title": "Straight Ankle Jean",
+     "color_family": "Grey",
+     "sizes": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 99.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 1.0
+      }
+     ],
+     "wholesale_price": 27.0,
+     "currency": "EUR",
+     "retail_price_usd": 68.0,
+     "country_of_origin": "Turkey",
+     "care": "machine wash cold",
+     "supplier_id": "S08",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Jeans",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "HS2206-KOI",
+     "color": "Koi Print"
+    },
+    "data": {
+     "supplier_sku": "HS2206-KOI",
+     "supplier_color": "Koi Print",
+     "title": "Kimono Jacket",
+     "color_family": "Multi",
+     "sizes": [
+      "36",
+      "38",
+      "40",
+      "42"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "fibers": [
+      {
+       "fiber": "viscose",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 43.0,
+     "currency": "EUR",
+     "retail_price_usd": 98.0,
+     "country_of_origin": "Turkey",
+     "care": "machine wash cold",
+     "supplier_id": "S08",
+     "department": "women",
+     "category": "Outerwear",
+     "subcategory": "Jackets",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "HS2206-JAD",
+     "color": "Jade"
+    },
+    "data": {
+     "supplier_sku": "HS2206-JAD",
+     "supplier_color": "Jade",
+     "title": "Kimono Jacket",
+     "color_family": "Green",
+     "sizes": [
+      "36",
+      "38",
+      "40",
+      "42"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "fibers": [
+      {
+       "fiber": "viscose",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 43.0,
+     "currency": "EUR",
+     "retail_price_usd": 98.0,
+     "country_of_origin": "Turkey",
+     "care": "machine wash cold",
+     "supplier_id": "S08",
+     "department": "women",
+     "category": "Outerwear",
+     "subcategory": "Jackets",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "HS2206-PLU",
+     "color": "Plum"
+    },
+    "data": {
+     "supplier_sku": "HS2206-PLU",
+     "supplier_color": "Plum",
+     "title": "Kimono Jacket",
+     "color_family": "Purple",
+     "sizes": [
+      "36",
+      "38",
+      "40",
+      "42"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "fibers": [
+      {
+       "fiber": "viscose",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 43.0,
+     "currency": "EUR",
+     "retail_price_usd": 98.0,
+     "country_of_origin": "Turkey",
+     "care": "machine wash cold",
+     "supplier_id": "S08",
+     "department": "women",
+     "category": "Outerwear",
+     "subcategory": "Jackets",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   }
+  ],
+  "S09_ilex_ss27.xlsx": [
+   {
+    "raw": {
+     "supplier_sku": "IX-J1-OLI",
+     "color": "Olive"
+    },
+    "data": {
+     "supplier_sku": "IX-J1-OLI",
+     "supplier_color": "Olive",
+     "title": "Waxed Field Jacket",
+     "color_family": "Olive",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 68.0,
+     "currency": "GBP",
+     "retail_price_usd": 188.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S09",
+     "department": "men",
+     "category": "Outerwear",
+     "subcategory": "Jackets",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "IX-J1-PEA",
+     "color": "Peat"
+    },
+    "data": {
+     "supplier_sku": "IX-J1-PEA",
+     "supplier_color": "Peat",
+     "title": "Waxed Field Jacket",
+     "color_family": "Brown",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 68.0,
+     "currency": "GBP",
+     "retail_price_usd": 188.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S09",
+     "department": "men",
+     "category": "Outerwear",
+     "subcategory": "Jackets",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "IX-J1-NAV",
+     "color": "Navy"
+    },
+    "data": {
+     "supplier_sku": "IX-J1-NAV",
+     "supplier_color": "Navy",
+     "title": "Waxed Field Jacket",
+     "color_family": "Navy",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 68.0,
+     "currency": "GBP",
+     "retail_price_usd": 188.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S09",
+     "department": "men",
+     "category": "Outerwear",
+     "subcategory": "Jackets",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "IX-J2-BLA",
+     "color": "Black"
+    },
+    "data": {
+     "supplier_sku": "IX-J2-BLA",
+     "supplier_color": "Black",
+     "title": "Bomber Jacket",
+     "color_family": "Black",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyamide",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 46.0,
+     "currency": "GBP",
+     "retail_price_usd": 128.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S09",
+     "department": "women",
+     "category": "Outerwear",
+     "subcategory": "Jackets",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "IX-J2-DUS",
+     "color": "Dusty Pink"
+    },
+    "data": {
+     "supplier_sku": "IX-J2-DUS",
+     "supplier_color": "Dusty Pink",
+     "title": "Bomber Jacket",
+     "color_family": "Pink",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyamide",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 46.0,
+     "currency": "GBP",
+     "retail_price_usd": 128.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S09",
+     "department": "women",
+     "category": "Outerwear",
+     "subcategory": "Jackets",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "IX-J2-FER",
+     "color": "Fern"
+    },
+    "data": {
+     "supplier_sku": "IX-J2-FER",
+     "supplier_color": "Fern",
+     "title": "Bomber Jacket",
+     "color_family": "Green",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyamide",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": null,
+     "currency": "GBP",
+     "retail_price_usd": null,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S09",
+     "department": "women",
+     "category": "Outerwear",
+     "subcategory": "Jackets",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 70
+    },
+    "problems": [
+     {
+      "code": "model_flag",
+      "message": "Wholesale price is marked TBC in the line sheet; retail price cannot be calculated."
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "IX-J3-GRA",
+     "color": "Graphite"
+    },
+    "data": {
+     "supplier_sku": "IX-J3-GRA",
+     "supplier_color": "Graphite",
+     "title": "Light Puffer Jacket",
+     "color_family": "Grey",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyester",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 54.0,
+     "currency": "GBP",
+     "retail_price_usd": 148.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S09",
+     "department": "men",
+     "category": "Outerwear",
+     "subcategory": "Jackets",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "IX-J3-ROY",
+     "color": "Royal"
+    },
+    "data": {
+     "supplier_sku": "IX-J3-ROY",
+     "supplier_color": "Royal",
+     "title": "Light Puffer Jacket",
+     "color_family": "Blue",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyester",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 54.0,
+     "currency": "GBP",
+     "retail_price_usd": 148.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S09",
+     "department": "men",
+     "category": "Outerwear",
+     "subcategory": "Jackets",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "IX-J3-FLA",
+     "color": "Flame"
+    },
+    "data": {
+     "supplier_sku": "IX-J3-FLA",
+     "supplier_color": "Flame",
+     "title": "Light Puffer Jacket",
+     "color_family": "Orange",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyester",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 54.0,
+     "currency": "GBP",
+     "retail_price_usd": 148.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S09",
+     "department": "men",
+     "category": "Outerwear",
+     "subcategory": "Jackets",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 75
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "IX-C1-OAT",
+     "color": "Oatmeal"
+    },
+    "data": {
+     "supplier_sku": "IX-C1-OAT",
+     "supplier_color": "Oatmeal",
+     "title": "Wool Wrap Coat",
+     "color_family": "Beige",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "wool",
+       "percent": 70.0
+      },
+      {
+       "fiber": "polyester",
+       "percent": 30.0
+      }
+     ],
+     "wholesale_price": 92.0,
+     "currency": "GBP",
+     "retail_price_usd": 258.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S09",
+     "department": "women",
+     "category": "Outerwear",
+     "subcategory": "Coats",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "IX-C1-CLA",
+     "color": "Claret"
+    },
+    "data": {
+     "supplier_sku": "IX-C1-CLA",
+     "supplier_color": "Claret",
+     "title": "Wool Wrap Coat",
+     "color_family": "Red",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "wool",
+       "percent": 70.0
+      },
+      {
+       "fiber": "polyester",
+       "percent": 30.0
+      }
+     ],
+     "wholesale_price": 92.0,
+     "currency": "GBP",
+     "retail_price_usd": 258.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S09",
+     "department": "women",
+     "category": "Outerwear",
+     "subcategory": "Coats",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "IX-C1-BLA",
+     "color": "Black"
+    },
+    "data": {
+     "supplier_sku": "IX-C1-BLA",
+     "supplier_color": "Black",
+     "title": "Wool Wrap Coat",
+     "color_family": "Black",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "wool",
+       "percent": 70.0
+      },
+      {
+       "fiber": "polyester",
+       "percent": 30.0
+      }
+     ],
+     "wholesale_price": 92.0,
+     "currency": "GBP",
+     "retail_price_usd": 258.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S09",
+     "department": "women",
+     "category": "Outerwear",
+     "subcategory": "Coats",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "IX-C2-CHA",
+     "color": "Charcoal"
+    },
+    "data": {
+     "supplier_sku": "IX-C2-CHA",
+     "supplier_color": "Charcoal",
+     "title": "Car Coat",
+     "color_family": "Grey",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "wool",
+       "percent": 60.0
+      },
+      {
+       "fiber": "polyester",
+       "percent": 40.0
+      }
+     ],
+     "wholesale_price": 88.0,
+     "currency": "GBP",
+     "retail_price_usd": 248.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S09",
+     "department": "men",
+     "category": "Outerwear",
+     "subcategory": "Coats",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "IX-C2-CAM",
+     "color": "Camel"
+    },
+    "data": {
+     "supplier_sku": "IX-C2-CAM",
+     "supplier_color": "Camel",
+     "title": "Car Coat",
+     "color_family": "Beige",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "wool",
+       "percent": 60.0
+      },
+      {
+       "fiber": "polyester",
+       "percent": 40.0
+      }
+     ],
+     "wholesale_price": 88.0,
+     "currency": "GBP",
+     "retail_price_usd": 248.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S09",
+     "department": "men",
+     "category": "Outerwear",
+     "subcategory": "Coats",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "IX-C2-MID",
+     "color": "Midnight"
+    },
+    "data": {
+     "supplier_sku": "IX-C2-MID",
+     "supplier_color": "Midnight",
+     "title": "Car Coat",
+     "color_family": "Navy",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "wool",
+       "percent": 60.0
+      },
+      {
+       "fiber": "polyester",
+       "percent": 40.0
+      }
+     ],
+     "wholesale_price": 88.0,
+     "currency": "GBP",
+     "retail_price_usd": 248.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S09",
+     "department": "men",
+     "category": "Outerwear",
+     "subcategory": "Coats",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "IX-C3-ARM",
+     "color": "Army"
+    },
+    "data": {
+     "supplier_sku": "IX-C3-ARM",
+     "supplier_color": "Army",
+     "title": "Parka",
+     "color_family": "Olive",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyester",
+       "percent": 65.0
+      },
+      {
+       "fiber": "cotton",
+       "percent": 35.0
+      }
+     ],
+     "wholesale_price": 74.0,
+     "currency": "GBP",
+     "retail_price_usd": 208.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S09",
+     "department": "women",
+     "category": "Outerwear",
+     "subcategory": "Coats",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "IX-C3-STO",
+     "color": "Stone"
+    },
+    "data": {
+     "supplier_sku": "IX-C3-STO",
+     "supplier_color": "Stone",
+     "title": "Parka",
+     "color_family": "Beige",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyester",
+       "percent": 65.0
+      },
+      {
+       "fiber": "cotton",
+       "percent": 35.0
+      }
+     ],
+     "wholesale_price": 74.0,
+     "currency": "GBP",
+     "retail_price_usd": 208.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S09",
+     "department": "women",
+     "category": "Outerwear",
+     "subcategory": "Coats",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "IX-C3-INK",
+     "color": "Ink"
+    },
+    "data": {
+     "supplier_sku": "IX-C3-INK",
+     "supplier_color": "Ink",
+     "title": "Parka",
+     "color_family": "Navy",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyester",
+       "percent": 65.0
+      },
+      {
+       "fiber": "cotton",
+       "percent": 35.0
+      }
+     ],
+     "wholesale_price": null,
+     "currency": "GBP",
+     "retail_price_usd": null,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S09",
+     "department": "women",
+     "category": "Outerwear",
+     "subcategory": "Coats",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 70
+    },
+    "problems": [
+     {
+      "code": "model_flag",
+      "message": "Wholesale price is marked TBC in the line sheet; retail price cannot be calculated."
+     }
+    ]
+   }
+  ],
+  "S10_juno_email.txt": [
+   {
+    "raw": {
+     "supplier_sku": "JB-M1-WHI",
+     "color": "white"
+    },
+    "data": {
+     "supplier_sku": "JB-M1-WHI",
+     "supplier_color": "white",
+     "title": "Heavy Tee",
+     "color_family": "White",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 7.5,
+     "currency": "USD",
+     "retail_price_usd": 18.0,
+     "country_of_origin": "India",
+     "care": "Machine wash cold",
+     "supplier_id": "S10",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "T-Shirts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 92
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-M1-BLA",
+     "color": "black"
+    },
+    "data": {
+     "supplier_sku": "JB-M1-BLA",
+     "supplier_color": "black",
+     "title": "Heavy Tee",
+     "color_family": "Black",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 7.5,
+     "currency": "USD",
+     "retail_price_usd": 18.0,
+     "country_of_origin": "India",
+     "care": "Machine wash cold",
+     "supplier_id": "S10",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "T-Shirts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 92
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-M1-HEA",
+     "color": "heather grey"
+    },
+    "data": {
+     "supplier_sku": "JB-M1-HEA",
+     "supplier_color": "heather grey",
+     "title": "Heavy Tee",
+     "color_family": "Grey",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 7.5,
+     "currency": "USD",
+     "retail_price_usd": 18.0,
+     "country_of_origin": "India",
+     "care": "Machine wash cold",
+     "supplier_id": "S10",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "T-Shirts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 92
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-M2-OAT",
+     "color": "oatmeal"
+    },
+    "data": {
+     "supplier_sku": "JB-M2-OAT",
+     "supplier_color": "oatmeal",
+     "title": "Long Sleeve Waffle",
+     "color_family": "Beige",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 60.0
+      },
+      {
+       "fiber": "polyester",
+       "percent": 40.0
+      }
+     ],
+     "wholesale_price": 10.0,
+     "currency": "USD",
+     "retail_price_usd": 18.0,
+     "country_of_origin": "India",
+     "care": "Machine wash cold",
+     "supplier_id": "S10",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-M2-NAV",
+     "color": "navy"
+    },
+    "data": {
+     "supplier_sku": "JB-M2-NAV",
+     "supplier_color": "navy",
+     "title": "Long Sleeve Waffle",
+     "color_family": "Navy",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 60.0
+      },
+      {
+       "fiber": "polyester",
+       "percent": 40.0
+      }
+     ],
+     "wholesale_price": 10.0,
+     "currency": "USD",
+     "retail_price_usd": 18.0,
+     "country_of_origin": "India",
+     "care": "Machine wash cold",
+     "supplier_id": "S10",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 92
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-M2-BRI",
+     "color": "brick"
+    },
+    "data": {
+     "supplier_sku": "JB-M2-BRI",
+     "supplier_color": "brick",
+     "title": "Long Sleeve Waffle",
+     "color_family": "Brown",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 60.0
+      },
+      {
+       "fiber": "polyester",
+       "percent": 40.0
+      }
+     ],
+     "wholesale_price": 10.0,
+     "currency": "USD",
+     "retail_price_usd": 18.0,
+     "country_of_origin": "India",
+     "care": "Machine wash cold",
+     "supplier_id": "S10",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 85
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-M3-BLA",
+     "color": "black"
+    },
+    "data": {
+     "supplier_sku": "JB-M3-BLA",
+     "supplier_color": "black",
+     "title": "Jogger Short",
+     "color_family": "Black",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 80.0
+      },
+      {
+       "fiber": "polyester",
+       "percent": 20.0
+      }
+     ],
+     "wholesale_price": 11.0,
+     "currency": "USD",
+     "retail_price_usd": 28.0,
+     "country_of_origin": "India",
+     "care": "Machine wash cold",
+     "supplier_id": "S10",
+     "department": "men",
+     "category": "Bottoms",
+     "subcategory": "Shorts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 92
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-M3-ARM",
+     "color": "army"
+    },
+    "data": {
+     "supplier_sku": "JB-M3-ARM",
+     "supplier_color": "army",
+     "title": "Jogger Short",
+     "color_family": "Olive",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 80.0
+      },
+      {
+       "fiber": "polyester",
+       "percent": 20.0
+      }
+     ],
+     "wholesale_price": 11.0,
+     "currency": "USD",
+     "retail_price_usd": 28.0,
+     "country_of_origin": "India",
+     "care": "Machine wash cold",
+     "supplier_id": "S10",
+     "department": "men",
+     "category": "Bottoms",
+     "subcategory": "Shorts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-M3-ASH",
+     "color": "ash"
+    },
+    "data": {
+     "supplier_sku": "JB-M3-ASH",
+     "supplier_color": "ash",
+     "title": "Jogger Short",
+     "color_family": "Grey",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 80.0
+      },
+      {
+       "fiber": "polyester",
+       "percent": 20.0
+      }
+     ],
+     "wholesale_price": 11.0,
+     "currency": "USD",
+     "retail_price_usd": 28.0,
+     "country_of_origin": "India",
+     "care": "Machine wash cold",
+     "supplier_id": "S10",
+     "department": "men",
+     "category": "Bottoms",
+     "subcategory": "Shorts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-W1-WHI",
+     "color": "white"
+    },
+    "data": {
+     "supplier_sku": "JB-W1-WHI",
+     "supplier_color": "white",
+     "title": "Baby Tee",
+     "color_family": "White",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 95.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 5.0
+      }
+     ],
+     "wholesale_price": 6.5,
+     "currency": "USD",
+     "retail_price_usd": 18.0,
+     "country_of_origin": "India",
+     "care": "Machine wash cold",
+     "supplier_id": "S10",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "T-Shirts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 92
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-W1-BUB",
+     "color": "bubblegum"
+    },
+    "data": {
+     "supplier_sku": "JB-W1-BUB",
+     "supplier_color": "bubblegum",
+     "title": "Baby Tee",
+     "color_family": "Pink",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 95.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 5.0
+      }
+     ],
+     "wholesale_price": 6.5,
+     "currency": "USD",
+     "retail_price_usd": 18.0,
+     "country_of_origin": "India",
+     "care": "Machine wash cold",
+     "supplier_id": "S10",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "T-Shirts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-W1-SKY",
+     "color": "sky"
+    },
+    "data": {
+     "supplier_sku": "JB-W1-SKY",
+     "supplier_color": "sky",
+     "title": "Baby Tee",
+     "color_family": "Blue",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 95.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 5.0
+      }
+     ],
+     "wholesale_price": 6.5,
+     "currency": "USD",
+     "retail_price_usd": 18.0,
+     "country_of_origin": "India",
+     "care": "Machine wash cold",
+     "supplier_id": "S10",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "T-Shirts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 92
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-W2-BLA",
+     "color": "black"
+    },
+    "data": {
+     "supplier_sku": "JB-W2-BLA",
+     "supplier_color": "black",
+     "title": "Boxy Tee",
+     "color_family": "Black",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 7.25,
+     "currency": "USD",
+     "retail_price_usd": 18.0,
+     "country_of_origin": "India",
+     "care": "Machine wash cold",
+     "supplier_id": "S10",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "T-Shirts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 92
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-W2-BUT",
+     "color": "butter"
+    },
+    "data": {
+     "supplier_sku": "JB-W2-BUT",
+     "supplier_color": "butter",
+     "title": "Boxy Tee",
+     "color_family": "Yellow",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 7.25,
+     "currency": "USD",
+     "retail_price_usd": 18.0,
+     "country_of_origin": "India",
+     "care": "Machine wash cold",
+     "supplier_id": "S10",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "T-Shirts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-W2-LAV",
+     "color": "lavender"
+    },
+    "data": {
+     "supplier_sku": "JB-W2-LAV",
+     "supplier_color": "lavender",
+     "title": "Boxy Tee",
+     "color_family": "Purple",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 7.25,
+     "currency": "USD",
+     "retail_price_usd": 18.0,
+     "country_of_origin": "India",
+     "care": "Machine wash cold",
+     "supplier_id": "S10",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "T-Shirts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 92
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-W3-BLA",
+     "color": "black"
+    },
+    "data": {
+     "supplier_sku": "JB-W3-BLA",
+     "supplier_color": "black",
+     "title": "Tank Mini Dress",
+     "color_family": "Black",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 95.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 5.0
+      }
+     ],
+     "wholesale_price": 12.5,
+     "currency": "USD",
+     "retail_price_usd": 28.0,
+     "country_of_origin": "India",
+     "care": "Machine wash cold",
+     "supplier_id": "S10",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Mini",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 92
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-W3-CHE",
+     "color": "cherry"
+    },
+    "data": {
+     "supplier_sku": "JB-W3-CHE",
+     "supplier_color": "cherry",
+     "title": "Tank Mini Dress",
+     "color_family": "Red",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 95.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 5.0
+      }
+     ],
+     "wholesale_price": 12.5,
+     "currency": "USD",
+     "retail_price_usd": 28.0,
+     "country_of_origin": "India",
+     "care": "Machine wash cold",
+     "supplier_id": "S10",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Mini",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-W3-SAG",
+     "color": "sage"
+    },
+    "data": {
+     "supplier_sku": "JB-W3-SAG",
+     "supplier_color": "sage",
+     "title": "Tank Mini Dress",
+     "color_family": "Green",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 95.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 5.0
+      }
+     ],
+     "wholesale_price": 12.5,
+     "currency": "USD",
+     "retail_price_usd": 28.0,
+     "country_of_origin": "India",
+     "care": "Machine wash cold",
+     "supplier_id": "S10",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Mini",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 88
+    },
+    "problems": []
+   }
+  ],
+  "S01_aldine_aw27.xlsx": [
+   {
+    "raw": {
+     "supplier_sku": "AL201-FIG",
+     "color": "Fig"
+    },
+    "data": {
+     "supplier_sku": "AL201-FIG",
+     "supplier_color": "Fig",
+     "title": "Tie Waist Midi Dress",
+     "color_family": "Purple",
+     "sizes": [
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "lyocell",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 44.0,
+     "currency": "EUR",
+     "retail_price_usd": 108.0,
+     "country_of_origin": "Portugal",
+     "care": "Machine wash cold",
+     "supplier_id": "S01",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Midi",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "AL201-MID",
+     "color": "Midnight"
+    },
+    "data": {
+     "supplier_sku": "AL201-MID",
+     "supplier_color": "Midnight",
+     "title": "Tie Waist Midi Dress",
+     "color_family": "Navy",
+     "sizes": [
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "lyocell",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 44.0,
+     "currency": "EUR",
+     "retail_price_usd": 108.0,
+     "country_of_origin": "Portugal",
+     "care": "Machine wash cold",
+     "supplier_id": "S01",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Midi",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "AL202-ONY",
+     "color": "Onyx"
+    },
+    "data": {
+     "supplier_sku": "AL202-ONY",
+     "supplier_color": "Onyx",
+     "title": "Tapered Trouser",
+     "color_family": "Black",
+     "sizes": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyester",
+       "percent": 63.0
+      },
+      {
+       "fiber": "viscose",
+       "percent": 32.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 5.0
+      }
+     ],
+     "wholesale_price": 38.0,
+     "currency": "EUR",
+     "retail_price_usd": 88.0,
+     "country_of_origin": "Portugal",
+     "care": "Machine wash cold",
+     "supplier_id": "S01",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Trousers",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "AL202-SAN",
+     "color": "Sand"
+    },
+    "data": {
+     "supplier_sku": "AL202-SAN",
+     "supplier_color": "Sand",
+     "title": "Tapered Trouser",
+     "color_family": "Beige",
+     "sizes": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyester",
+       "percent": 63.0
+      },
+      {
+       "fiber": "viscose",
+       "percent": 32.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 5.0
+      }
+     ],
+     "wholesale_price": 38.0,
+     "currency": "EUR",
+     "retail_price_usd": 88.0,
+     "country_of_origin": "Portugal",
+     "care": "Machine wash cold",
+     "supplier_id": "S01",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Trousers",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "AL203-CAM",
+     "color": "Camel"
+    },
+    "data": {
+     "supplier_sku": "AL203-CAM",
+     "supplier_color": "Camel",
+     "title": "Collarless Coat",
+     "color_family": "Brown",
+     "sizes": [
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "wool",
+       "percent": 75.0
+      },
+      {
+       "fiber": "polyamide",
+       "percent": 25.0
+      }
+     ],
+     "wholesale_price": 96.0,
+     "currency": "EUR",
+     "retail_price_usd": 228.0,
+     "country_of_origin": "Portugal",
+     "care": "Hand wash cold",
+     "supplier_id": "S01",
+     "department": "women",
+     "category": "Outerwear",
+     "subcategory": "Coats",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "AL203-CHA",
+     "color": "Chalk"
+    },
+    "data": {
+     "supplier_sku": "AL203-CHA",
+     "supplier_color": "Chalk",
+     "title": "Collarless Coat",
+     "color_family": "Ivory",
+     "sizes": [
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "wool",
+       "percent": 75.0
+      },
+      {
+       "fiber": "polyamide",
+       "percent": 25.0
+      }
+     ],
+     "wholesale_price": 96.0,
+     "currency": "EUR",
+     "retail_price_usd": 228.0,
+     "country_of_origin": "Portugal",
+     "care": "Hand wash cold",
+     "supplier_id": "S01",
+     "department": "women",
+     "category": "Outerwear",
+     "subcategory": "Coats",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "AL204-POP",
+     "color": "Poppy"
+    },
+    "data": {
+     "supplier_sku": "AL204-POP",
+     "supplier_color": "Poppy",
+     "title": "Ribbed Knit Top",
+     "color_family": "Red",
+     "sizes": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "fibers": [
+      {
+       "fiber": "viscose",
+       "percent": 80.0
+      },
+      {
+       "fiber": "polyamide",
+       "percent": 20.0
+      }
+     ],
+     "wholesale_price": 26.0,
+     "currency": "EUR",
+     "retail_price_usd": 58.0,
+     "country_of_origin": "Portugal",
+     "care": "Machine wash cold",
+     "supplier_id": "S01",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "AL204-INK",
+     "color": "Ink"
+    },
+    "data": {
+     "supplier_sku": "AL204-INK",
+     "supplier_color": "Ink",
+     "title": "Ribbed Knit Top",
+     "color_family": "Navy",
+     "sizes": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "fibers": [
+      {
+       "fiber": "viscose",
+       "percent": 80.0
+      },
+      {
+       "fiber": "polyamide",
+       "percent": 20.0
+      }
+     ],
+     "wholesale_price": 26.0,
+     "currency": "EUR",
+     "retail_price_usd": 58.0,
+     "country_of_origin": "Portugal",
+     "care": "Machine wash cold",
+     "supplier_id": "S01",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "size_system": "EU"
+    },
+    "confidence": {
+     "all": 90
+    },
+    "problems": []
+   }
+  ],
+  "S07_garrick_aw27.csv": [
+   {
+    "raw": {
+     "supplier_sku": "G-2001-WEI",
+     "color": "Weiss"
+    },
+    "data": {
+     "supplier_sku": "G-2001-WEI",
+     "supplier_color": "Weiss",
+     "title": "Poplin Shirt Regular",
+     "color_family": "White",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 19.5,
+     "currency": "EUR",
+     "retail_price_usd": 48.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S07",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "Shirts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 60
+    },
+    "problems": [
+     {
+      "code": "model_flag",
+      "message": "Line sheet does not state gender; assigned men's path, please verify."
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "G-2001-HEL",
+     "color": "Hellblau"
+    },
+    "data": {
+     "supplier_sku": "G-2001-HEL",
+     "supplier_color": "Hellblau",
+     "title": "Poplin Shirt Regular",
+     "color_family": "Blue",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 19.5,
+     "currency": "EUR",
+     "retail_price_usd": 48.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S07",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "Shirts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 60
+    },
+    "problems": [
+     {
+      "code": "model_flag",
+      "message": "Line sheet does not state gender; assigned men's path, please verify."
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "G-2002-BRA",
+     "color": "Braun"
+    },
+    "data": {
+     "supplier_sku": "G-2002-BRA",
+     "supplier_color": "Braun",
+     "title": "Corduroy Shirt",
+     "color_family": "Brown",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 27.0,
+     "currency": "EUR",
+     "retail_price_usd": 68.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S07",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "Shirts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 60
+    },
+    "problems": [
+     {
+      "code": "model_flag",
+      "message": "Line sheet does not state gender; assigned men's path, please verify."
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "G-2002-DUN",
+     "color": "Dunkelgrün"
+    },
+    "data": {
+     "supplier_sku": "G-2002-DUN",
+     "supplier_color": "Dunkelgrün",
+     "title": "Corduroy Shirt",
+     "color_family": "Green",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 27.0,
+     "currency": "EUR",
+     "retail_price_usd": 68.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S07",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "Shirts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 60
+    },
+    "problems": [
+     {
+      "code": "model_flag",
+      "message": "Line sheet does not state gender; assigned men's path, please verify."
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "G-2003-DUN",
+     "color": "Dunkelblau"
+    },
+    "data": {
+     "supplier_sku": "G-2003-DUN",
+     "supplier_color": "Dunkelblau",
+     "title": "Piqué Polo Shirt",
+     "color_family": "Navy",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 16.9,
+     "currency": "EUR",
+     "retail_price_usd": 38.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S07",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "T-Shirts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 55
+    },
+    "problems": [
+     {
+      "code": "model_flag",
+      "message": "Line sheet does not state gender; path chosen as men's T-Shirts for a polo, please verify."
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "G-2003-WEI",
+     "color": "Weiss"
+    },
+    "data": {
+     "supplier_sku": "G-2003-WEI",
+     "supplier_color": "Weiss",
+     "title": "Piqué Polo Shirt",
+     "color_family": "White",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 16.9,
+     "currency": "EUR",
+     "retail_price_usd": 38.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S07",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "T-Shirts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 55
+    },
+    "problems": [
+     {
+      "code": "model_flag",
+      "message": "Line sheet does not state gender; path chosen as men's T-Shirts for a polo, please verify."
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "G-2004-SAN",
+     "color": "Sand"
+    },
+    "data": {
+     "supplier_sku": "G-2004-SAN",
+     "supplier_color": "Sand",
+     "title": "Chino Shorts",
+     "color_family": "Beige",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 98.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 2.0
+      }
+     ],
+     "wholesale_price": 22.0,
+     "currency": "EUR",
+     "retail_price_usd": 48.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S07",
+     "department": "men",
+     "category": "Bottoms",
+     "subcategory": "Shorts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 60
+    },
+    "problems": [
+     {
+      "code": "model_flag",
+      "message": "Line sheet does not state gender; assigned men's path, please verify."
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "G-2004-SCH",
+     "color": "Schwarz"
+    },
+    "data": {
+     "supplier_sku": "G-2004-SCH",
+     "supplier_color": "Schwarz",
+     "title": "Chino Shorts",
+     "color_family": "Black",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 98.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 2.0
+      }
+     ],
+     "wholesale_price": 22.0,
+     "currency": "EUR",
+     "retail_price_usd": 48.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S07",
+     "department": "men",
+     "category": "Bottoms",
+     "subcategory": "Shorts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 60
+    },
+    "problems": [
+     {
+      "code": "model_flag",
+      "message": "Line sheet does not state gender; assigned men's path, please verify."
+     }
+    ]
+   }
+  ],
+  "S05_esme_followup_email.txt": [
+   {
+    "raw": {
+     "supplier_sku": "LX204-SAG",
+     "color": "Sage"
+    },
+    "data": {
+     "supplier_sku": "LX204-SAG",
+     "supplier_color": "Sage",
+     "title": "Satin Slip Dress",
+     "color_family": "Green",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "viscose",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 31.0,
+     "currency": "GBP",
+     "retail_price_usd": 88.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S05",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Midi",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 60
+    },
+    "problems": [
+     {
+      "code": "model_flag",
+      "message": "Fibers carried over from the earlier LX204 styles; length (Midi) assumed because the sheet does not state it; sage mapped to Green; XL added per email."
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "LX215-RED",
+     "color": "Red"
+    },
+    "data": {
+     "supplier_sku": "LX215-RED",
+     "supplier_color": "Red",
+     "title": "Ribbed Vest Top",
+     "color_family": "Red",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 95.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 5.0
+      }
+     ],
+     "wholesale_price": 9.5,
+     "currency": "GBP",
+     "retail_price_usd": 28.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S05",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "T-Shirts",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 80
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "LX230-BLU",
+     "color": "Blue"
+    },
+    "data": {
+     "supplier_sku": "LX230-BLU",
+     "supplier_color": "Blue",
+     "title": "Wrap Blouse",
+     "color_family": "Blue",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "lyocell",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 24.0,
+     "currency": "GBP",
+     "retail_price_usd": 68.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S05",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Blouses",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 65
+    },
+    "problems": [
+     {
+      "code": "model_flag",
+      "message": "Wholesale set to the standard GBP 24; the 10% discount for orders of 50+ units (GBP 21.60) applies only at that quantity and needs confirming. Fibers and sizes carried over from the earlier LX230 styles."
+     }
+    ]
+   },
+   {
+    "raw": {
+     "supplier_sku": "LX238-NAV",
+     "color": "Navy"
+    },
+    "data": {
+     "supplier_sku": "LX238-NAV",
+     "supplier_color": "Navy",
+     "title": "Quilted Jacket",
+     "color_family": "Navy",
+     "sizes": [
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyamide",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 48.0,
+     "currency": "GBP",
+     "retail_price_usd": 138.0,
+     "country_of_origin": "",
+     "care": "",
+     "supplier_id": "S05",
+     "department": "women",
+     "category": "Outerwear",
+     "subcategory": "Jackets",
+     "size_system": "letter"
+    },
+    "confidence": {
+     "all": 80
+    },
+    "problems": []
+   }
+  ]
+ }
+}

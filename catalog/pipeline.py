@@ -20,7 +20,7 @@ def build(record, judgment, supplier_id, supplier, source_numbers):
     data = {
         "supplier_id": supplier_id, "supplier_sku": record["supplier_sku"], "supplier_color": record["color"],
         "size_system": system, "currency": currency,
-        "country_of_origin": record["country_of_origin"] or None, "care": record["care"] or None,
+        "country_of_origin": rules.country(record["country_of_origin"]) or None, "care": record["care"] or None,
     }
     if record["unclear"]:
         problems.append(problem("ambiguous_text", record["unclear"]))
@@ -48,7 +48,7 @@ def build(record, judgment, supplier_id, supplier, source_numbers):
         problems.append(problem("no_judgment", "The model returned nothing for this product"))
         return data, {}, problems
 
-    data.update(title=judgment.title, color_family=judgment.color_family)
+    data.update(title=judgment.title, color_family=judgment.color_family, color_name=judgment.color_name)
     if not judgment.color_family:
         problems.append(problem("unknown_color", f"No color family for \"{record['color']}\""))
     if judgment.path:
@@ -57,6 +57,8 @@ def build(record, judgment, supplier_id, supplier, source_numbers):
         stated = rules.department(record["department"])
         if stated and stated != department:
             problems.append(problem("department_conflict", f"File says {stated}, category says {department}"))
+        elif department not in supplier["departments"]:
+            problems.append(problem("department_conflict", f"{supplier['name']} does not make {department}'s clothing"))
     else:
         problems.append(problem("unknown_category", f"No category for \"{record['description']}\""))
 
@@ -105,7 +107,7 @@ def process(parsed, supplier_id, supplier, mapping, model, earlier=()):
     else:
         records = read_text(parsed, model, list(earlier))
         numbers = set(rules.numbers(parsed.text)) | {e["wholesale_price"] for e in earlier}
-    judgments, origin, care = judge(records, parsed.notes, model)
+    judgments, origin, care = judge(records, parsed.notes, supplier, model)
     return assemble(records, judgments, origin, care, supplier_id, supplier, numbers)
 
 

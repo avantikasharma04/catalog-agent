@@ -48,7 +48,8 @@ class PerfectReader:
         if not fibers:
             numbers = PLANTED_FIBERS[key["supplier_sku"]]
             fibers = [{"fiber": f, "percent": n} for f, n in zip(["cotton", "linen", "elastane"], numbers)]
-        return {"row": index, "title": key["title"], "color_family": key["color_family"], "fibers": fibers,
+        return {"row": index, "title": key["title"], "color_family": key["color_family"],
+                "color_name": key["supplier_color"], "fibers": fibers,
                 "path": f"{key['department']} > {key['category']} > {key['subcategory']}",
                 "confidence": {"title": 90, "path": 90, "color_family": 90, "fibers": 90}}
 
@@ -85,3 +86,11 @@ def test_scorer_counts_a_wrong_price_as_a_false_approval():
     results = run(name)
     results[0]["data"]["wholesale_price"] = 24.0
     assert score({name: results}, KEY)["outcome"]["false_approval"] == 1
+
+
+def test_category_outside_the_suppliers_departments_goes_to_review():
+    def swap(products):
+        products[0]["path"] = "men > Tops > Shirts"
+        return products
+    result = run("S01_aldine_ss27.xlsx", swap)[0]
+    assert result["problems"][0]["code"] == "department_conflict"

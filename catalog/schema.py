@@ -29,6 +29,7 @@ class Product(BaseModel):
     category: str
     subcategory: str
     supplier_color: str
+    color_name: str
     color_family: str
     size_system: SizeSystem
     sizes: list[str]

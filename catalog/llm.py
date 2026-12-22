@@ -1,4 +1,5 @@
 import os
+import threading
 import time
 from dataclasses import dataclass
 
@@ -36,6 +37,7 @@ class Model:
             client = Anthropic(api_key=key, max_retries=5)
         self.client = client
         self.total = Usage()
+        self.lock = threading.Lock()
 
     def ask(self, system, prompt, output, max_tokens=4000):
         started = time.time()
@@ -48,10 +50,11 @@ class Model:
         )
         tokens_in, tokens_out = response.usage.input_tokens, response.usage.output_tokens
         spent = cost(tokens_in, tokens_out)
-        self.total.calls += 1
-        self.total.input_tokens += tokens_in
-        self.total.output_tokens += tokens_out
-        self.total.cost_usd += spent
+        with self.lock:
+            self.total.calls += 1
+            self.total.input_tokens += tokens_in
+            self.total.output_tokens += tokens_out
+            self.total.cost_usd += spent
         if response.stop_reason != "end_turn" or response.parsed_output is None:
             raise ModelError(f"No usable answer (stop reason: {response.stop_reason})")
         return response.parsed_output, {"seconds": time.time() - started, "cost_usd": spent}

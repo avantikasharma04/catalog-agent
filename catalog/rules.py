@@ -15,6 +15,7 @@ COLORS = load("colors")["families"]
 FIBERS = load("fibers")["fibers"]
 SIZES = load("sizes")
 PRICING = load("pricing")
+STYLE_GUIDE = (FOLDER / "style_guide.md").read_text(encoding="utf-8")
 PATHS = [f"{department} > {category} > {sub}"
          for department, groups in CATEGORIES.items()
          for category, subs in groups.items() for sub in subs]
@@ -82,3 +83,7 @@ def department(text):
 
 def numbers(text):
     return [parse_price(n) for n in re.findall(r"\d[\d.,]*", text)]
+
+
+def country(text):
+    return re.sub(r"(?i)^\s*(?:made|produced|manufactured) in\s+", "", text).strip()
