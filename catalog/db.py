@@ -111,7 +111,7 @@ def save_product(conn, supplier_id, sku, file_id, data):
     conn.execute(
         "INSERT INTO products (supplier_id, supplier_sku, file_id, data, status) VALUES (%s, %s, %s, %s, 'ready') "
         "ON CONFLICT (supplier_id, supplier_sku) DO UPDATE "
-        "SET file_id = EXCLUDED.file_id, data = EXCLUDED.data, status = 'ready', updated_at = now()",
+        "SET file_id = EXCLUDED.file_id, data = products.data || jsonb_strip_nulls(EXCLUDED.data), status = 'ready', updated_at = now()",
         (supplier_id, sku, file_id, Jsonb(data)),
     )
 
@@ -182,8 +182,12 @@ def find_product(conn, supplier_id, sku):
     ).fetchone()
 
 
-def drafted_products(conn):
-    return products_to_push(conn, ["drafted"])
+def products_in_store(conn):
+    return products_to_push(conn, ["drafted", "published"])
+
+
+def update_product_data(conn, product_id, data):
+    conn.execute("UPDATE products SET data = %s, updated_at = now() WHERE id = %s", (Jsonb(data), product_id))
 
 
 def lock_product(conn, product_id):
@@ -195,12 +199,3 @@ def lock_product(conn, product_id):
 
 def mark_published(conn, product_id):
     conn.execute("UPDATE products SET status = 'published', updated_at = now() WHERE id = %s", (product_id,))
-
-
-def counts(conn):
-    return conn.execute(
-        "SELECT (SELECT count(*) FROM review_items WHERE status = 'open') AS review, "
-        "(SELECT count(*) FROM products WHERE status = 'ready') AS ready, "
-        "(SELECT count(*) FROM products WHERE status = 'drafted') AS drafted, "
-        "(SELECT count(*) FROM products WHERE status = 'published') AS published"
-    ).fetchone()

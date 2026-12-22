@@ -38,6 +38,10 @@ th { font-size:12px; color:var(--soft); font-weight:500; }
 #message { position:sticky; top:0; z-index:1; background:var(--paper); padding:8px 0; min-height:38px; margin-bottom:8px; }
 .confirm { display:flex; gap:8px; align-items:center; margin-top:14px; font-size:14px; color:var(--ink); }
 .confirm input { width:auto; margin:0; }
+.style { border-top:1px solid var(--line); margin-top:16px; padding-top:16px; }
+.row { display:flex; gap:12px 16px; align-items:flex-end; margin-top:8px; flex-wrap:wrap; }
+.row label { flex:1 1 200px; }
+textarea { width:100%; margin-top:12px; padding:12px; font:14px/1.5 inherit; font-family:inherit; border:1px solid var(--line); border-radius:6px; background:var(--note); color:var(--ink); resize:vertical; }
 [hidden] { display:none !important; }
 </style>
 </head>
@@ -46,12 +50,14 @@ th { font-size:12px; color:var(--soft); font-weight:500; }
   <h1>Linea catalog review</h1>
   <nav role="tablist">
     <button role="tab" id="tab-review" aria-selected="true">Needs a fix</button>
+    <button role="tab" id="tab-asks" aria-selected="false">Ask suppliers</button>
     <button role="tab" id="tab-drafts" aria-selected="false">Ready to approve</button>
   </nav>
 </header>
 <main>
   <div id="message" role="status" class="muted">Loading</div>
   <section id="review"></section>
+  <section id="asks" hidden></section>
   <section id="drafts" hidden></section>
 </main>
 <script>
@@ -91,10 +97,62 @@ async function run(buttons, busy, work) {
   buttons[0].textContent = text;
 }
 
+const ready = () => state.products.filter(p => !p.published && !p.missing.length);
+const groupBy = (list, key) => Map.groupBy ? [...Map.groupBy(list, key)] : [...list.reduce((m, x) => m.set(key(x), [...(m.get(key(x)) || []), x]), new Map())];
+const waiting = () => groupBy(state.products.filter(p => p.missing.length), p => p.supplier);
+
 function showCounts() {
-  const c = state.counts;
-  document.getElementById("tab-review").textContent = `Needs a fix (${c.review})`;
-  document.getElementById("tab-drafts").textContent = `Ready to approve (${c.drafted})`;
+  document.getElementById("tab-review").textContent = `Needs a fix (${state.items.length})`;
+  document.getElementById("tab-asks").textContent = `Ask suppliers (${waiting().length})`;
+  document.getElementById("tab-drafts").textContent = `Ready to approve (${ready().length})`;
+}
+
+function redraw(...names) {
+  const parts = {
+    review: () => state.items.length ? state.items.map(reviewCard) : ["Nothing needs a fix. Process a supplier file to add products."],
+    asks: () => waiting().length ? waiting().map(askCard) : ["No supplier owes you any details."],
+    drafts: () => [ready().length ? draftTable() : "No drafts are waiting. Fix a product, or fill in what a supplier sent."],
+  };
+  const typed = new Map([...document.querySelectorAll("#asks input")].map(i => [i.dataset.key, i.value]));
+  for (const name of names) document.getElementById(name).replaceChildren(...parts[name]());
+  for (const i of document.querySelectorAll("#asks input")) i.value = typed.get(i.dataset.key) || "";
+  showCounts();
+}
+
+const ASK = { country_of_origin:"country of origin", care:"washing instructions" };
+
+function askCard([supplier, products]) {
+  const styles = groupBy(products, p => p.title);
+  const wanted = Object.keys(ASK).filter(f => products.some(p => p.missing.includes(f)));
+  const lines = styles.map(([title, list]) => `- ${title} (${list.map(p => p.sku).join(", ")})`);
+  const message = `Hello,\n\nWe now need the ${wanted.map(f => ASK[f]).join(" and ")} for every product before we can list it. Please send this for each style below.\n\n${lines.join("\n")}\n\nThank you,\nLinea`;
+  const copy = el("button", { className:"btn", type:"button", textContent:"Copy message" });
+  const text = el("textarea", { value:message, rows:Math.min(16, message.split("\n").length + 1) });
+  text.setAttribute("aria-label", `Message to ${supplier}`);
+  copy.onclick = async () => {
+    try { await navigator.clipboard.writeText(text.value); say(`Message to ${supplier} copied.`); }
+    catch { text.select(); say("Press Cmd+C to copy the selected message."); }
+  };
+  const rows = styles.map(([title, list]) => {
+    const inputs = wanted.filter(f => list.some(p => p.missing.includes(f))).map(f => el("input", { name:f }));
+    const save = el("button", { className:"btn go", type:"button", textContent:"Save for this style" });
+    save.onclick = () => run([save], "Saving", async () => {
+      const answers = Object.fromEntries(inputs.map(i => [i.name, i.value.trim()]));
+      if (!Object.values(answers).some(Boolean)) return say(`Fill in what ${supplier} sent for ${title}.`);
+      const answer = await call("/api/products/details", { ids:list.map(p => p.id), ...answers });
+      const fresh = new Map(answer.products.map(p => [p.id, p]));
+      state.products = state.products.map(p => fresh.get(p.id) || p);
+      inputs.forEach(i => { i.value = ""; });
+      redraw("asks", "drafts");
+      say(`${title}: ${list.length} products updated in Shopify.`);
+    });
+    for (const i of inputs) i.dataset.key = `${supplier}/${title}/${i.name}`;
+    return el("div", { className:"style" }, el("strong", { textContent:title }), el("div", { className:"muted", textContent:list.map(p => `${p.color} ${p.sku}`).join(", ") }),
+      el("div", { className:"row" }, ...inputs.map(i => el("label", {}, LABELS[i.name], i)), save));
+  });
+  return el("article", { className:"card" },
+    el("div", { className:"top" }, el("h2", { textContent:supplier }), el("span", { className:"muted", textContent:`${styles.length} styles, ${products.length} products` })),
+    text, el("div", { className:"actions" }, copy), ...rows);
 }
 
 function reviewCard(item) {
@@ -121,7 +179,6 @@ function reviewCard(item) {
     ...hints, form, confirm, el("div", { className:"actions" }, approve, reject));
   const done = text => {
     state.items = state.items.filter(i => i !== item);
-    state.counts.review -= 1;
     card.remove();
     showCounts();
     say(text);
@@ -134,26 +191,23 @@ function reviewCard(item) {
       input.nextElementSibling.textContent = problem;
     }
     if (!answer.ok) return say("Not saved yet. Fix the fields marked in red.");
-    state.drafts.push(answer.draft);
-    state.counts.drafted += 1;
-    document.getElementById("drafts").replaceChildren(draftTable());
-    done(`${heading} saved as a draft at $${answer.draft.price}.`);
+    state.products.push(answer.product);
+    redraw("asks", "drafts");
+    done(`${heading} saved as a draft at $${answer.product.price}.`);
   });
   reject.onclick = () => run([reject, approve], "Saving", async () => { await call(`/api/review/${item.id}/reject`, {}); done(`${heading} left out of the store.`); });
   return card;
 }
 
 function draftTable() {
-  const rows = state.drafts.map(d => {
+  const rows = ready().map(d => {
     const button = el("button", { className:"btn go", textContent:"Approve" });
     button.onclick = () => run([button], "Publishing", async () => {
       await call(`/api/drafts/${d.id}/publish`, {});
-      state.drafts = state.drafts.filter(x => x !== d);
-      state.counts.drafted -= 1;
-      state.counts.published += 1;
+      d.published = true;
       row.remove();
       showCounts();
-      say(`${d.title} in ${d.color} is live.`);
+      say(`${d.title} in ${d.color} is approved and Active in Shopify.`);
     });
     const row = el("tr", {}, el("td", {}, el("strong", { textContent:d.title }), el("div", { className:"muted", textContent:`${d.supplier}, ${d.sku}` })),
       el("td", { textContent:`${d.color} (${d.family})` }), el("td", { textContent:d.path }), el("td", { textContent:d.sizes.join(" ") }),
@@ -166,18 +220,17 @@ function draftTable() {
 
 async function load() {
   state = await call("/api/state");
-  showCounts();
-  document.getElementById("review").replaceChildren(...(state.items.length ? state.items.map(reviewCard) : [el("p", { textContent:"Nothing needs a fix. Process a supplier file to add products." })]));
-  document.getElementById("drafts").replaceChildren(state.drafts.length ? draftTable() : el("p", { textContent:"No drafts are waiting. Fix a product or send new drafts." }));
-  say(`${state.counts.published} live in the store.`);
+  redraw("review", "asks", "drafts");
+  say(`${state.products.filter(p => p.published).length} approved so far.`);
 }
 function show(name) {
-  for (const tab of ["review", "drafts"]) {
+  for (const tab of ["review", "asks", "drafts"]) {
     document.getElementById(tab).hidden = tab !== name;
     document.getElementById(`tab-${tab}`).setAttribute("aria-selected", tab === name);
   }
 }
 document.getElementById("tab-review").onclick = () => show("review");
+document.getElementById("tab-asks").onclick = () => show("asks");
 document.getElementById("tab-drafts").onclick = () => show("drafts");
 load().catch(error => say(error.message));
 </script>

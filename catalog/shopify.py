@@ -84,9 +84,9 @@ class ShopifyClient:
             return body["data"]
         raise ShopifyError("Shopify kept asking us to slow down")
 
-    def save_draft(self, data, supplier_name):
+    def save_draft(self, data, supplier_name, status="DRAFT"):
         handle = product_handle(data)
-        result = self.graphql(PRODUCT_SET, {"identifier": {"handle": handle}, "input": product_input(data, supplier_name)})
+        result = self.graphql(PRODUCT_SET, {"identifier": {"handle": handle}, "input": product_input(data, supplier_name, status)})
         errors = result["productSet"]["userErrors"]
         if errors:
             raise ShopifyError(f"{handle}: " + "; ".join(e["message"] for e in errors))
@@ -112,7 +112,7 @@ def product_handle(data):
     return slug(f"{data['supplier_id']} {data['supplier_sku']}")
 
 
-def product_input(data, supplier_name):
+def product_input(data, supplier_name, status="DRAFT"):
     fibers = ", ".join(f"{f['percent']:g}% {f['fiber']}" for f in data["fibers"])
     facts = {
         "supplier_id": data["supplier_id"],
@@ -126,7 +126,7 @@ def product_input(data, supplier_name):
     lines = [fibers, data["care"], data["country_of_origin"] and f"Made in {data['country_of_origin']}"]
     return {
         "handle": product_handle(data),
-        "status": "DRAFT",
+        "status": status,
         "title": f"{data['title']} in {data.get('color_name') or data['supplier_color'].title()}",
         "vendor": supplier_name,
         "productType": data["subcategory"],

@@ -43,7 +43,8 @@ Shoppers increasingly find products through AI shopping assistants, and those as
 - Nothing goes live in the store without a person's approval.
 - The system must not silently change supplier data. Every change is either a rule the retailer set or a suggestion a person approves.
 - Re-sending a file must not create duplicate products.
-- Upcoming EU Digital Product Passport rules mean country of origin and care instructions will become required fields.
+- Country of origin and care were optional at the start. Linea later made both required before a product can be approved.
+- Why: US rules already require catalog and mail order textile listings to say made in USA, imported, or both (16 CFR 303.34). The EU is also preparing a digital product passport for clothing. Its required fields are not final, but care instructions are among those proposed.
 
 ## Success metrics
 

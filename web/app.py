@@ -15,7 +15,7 @@ from pydantic import BaseModel
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from catalog import db, review, rules
+from catalog import db, details, review, rules
 from catalog.shopify import ShopifyClient, ShopifyError
 
 load_dotenv(ROOT / ".env")
@@ -47,13 +47,14 @@ def database():
     return pools[0].connection()
 
 
-def draft_row(product, supplier_name):
+def store_row(product, supplier_name):
     data = product["data"]
     return {
         "id": product["id"], "supplier": supplier_name, "sku": product["supplier_sku"], "title": data["title"],
         "color": data.get("color_name") or data["supplier_color"], "family": data["color_family"],
         "path": f"{data['department']} > {data['category']} > {data['subcategory']}",
         "sizes": data["us_sizes"], "price": data["retail_price_usd"],
+        "missing": details.missing(data), "published": product["status"] == "published",
     }
 
 
@@ -82,6 +83,12 @@ class Form(BaseModel):
     price_confirmed: bool = False
 
 
+class Answers(BaseModel):
+    ids: list[int]
+    country_of_origin: str = ""
+    care: str = ""
+
+
 @app.get("/health")
 def health():
     return {"ok": True}
@@ -102,8 +109,8 @@ def state(user: str = Depends(person)):
             "form": (form := review.form_values(r["raw"], r["data"])),
             "confirm_price": review.price_needs_confirming(form, form, r["problems"]),
         } for r in db.open_review_items(conn)]
-        drafts = [draft_row(r, r["supplier_name"]) for r in db.drafted_products(conn)]
-        return {"counts": db.counts(conn), "items": items, "drafts": drafts,
+        products = [store_row(r, r["supplier_name"]) for r in db.products_in_store(conn)]
+        return {"items": items, "products": products,
                 "paths": rules.PATHS, "colors": rules.COLORS}
 
 
@@ -139,7 +146,7 @@ def approve(item_id: int, form: Form, user: str = Depends(person)):
             detail["price_confirmed"] = True
         db.save_trace(conn, "review", detail,
                       file_id=item["file_id"], supplier_sku=data["supplier_sku"])
-        return {"ok": True, "draft": draft_row(saved, supplier["name"])}
+        return {"ok": True, "product": store_row(saved, supplier["name"])}
 
 
 @app.post("/api/review/{item_id}/reject")
@@ -160,6 +167,8 @@ def publish(product_id: int, user: str = Depends(person)):
         product = db.lock_product(conn, product_id)
         if not product or product["status"] != "drafted":
             raise HTTPException(404, "Not waiting for approval")
+        if details.missing(product["data"]):
+            raise HTTPException(409, "Waiting for the supplier to send the missing details")
         try:
             shop().publish(product["shopify_id"])
         except (ShopifyError, httpx.HTTPError) as error:
@@ -167,3 +176,26 @@ def publish(product_id: int, user: str = Depends(person)):
         db.mark_published(conn, product_id)
         db.save_trace(conn, "publish", {"by": user}, file_id=product["file_id"], supplier_sku=product["supplier_sku"])
         return {"ok": True}
+
+
+@app.post("/api/products/details")
+def add_details(answers: Answers, user: str = Depends(person)):
+    rows = []
+    with database() as conn:
+        for product_id in answers.ids:
+            product = db.lock_product(conn, product_id)
+            if not product or product["status"] not in ("drafted", "published"):
+                raise HTTPException(404, "One of these products is no longer in the store")
+            data, changed = details.fill(product["data"], answers.model_dump(exclude={"ids"}))
+            if not changed:
+                raise HTTPException(422, "Write the detail itself. \"See label\" does not count.")
+            status = "ACTIVE" if product["status"] == "published" else "DRAFT"
+            try:
+                shop().save_draft(data, product["supplier_name"], status)
+            except (ShopifyError, httpx.HTTPError) as error:
+                raise HTTPException(502, f"Shopify refused it: {error}")
+            db.update_product_data(conn, product_id, data)
+            db.save_trace(conn, "details", {"by": user, "added": changed},
+                          file_id=product["file_id"], supplier_sku=product["supplier_sku"])
+            rows.append(store_row({**product, "data": data}, product["supplier_name"]))
+    return {"ok": True, "products": rows}

@@ -124,3 +124,16 @@ Known gap: the sage slip dress (LX204-SAG) was a draft from run 1 and now needs 
 
 - The count looked stuck and the page was slow. Every click opened a new database connection and downloaded the whole catalog again. Now connections are reused, the page updates only what changed, and buttons say Saving or Publishing.
 - The model suggested a missing price from the other colors and told the person to confirm it, but one click accepted it. Missing, unusual or edited prices now need a "supplier has confirmed" tick, checked on the server and saved in the trace.
+
+## Change request: country of origin and care become required
+
+**Dec 22.** 102 of 200 products lack one or both, because five suppliers (S02, S03, S05, S07, S09) never state them.
+
+- Obvious fix, rejected: flag every product. The review queue goes from 26 to 113, all asking the same question.
+- Built instead: products stay as drafts and cannot be approved until complete. The page groups the gaps into one message per supplier, and one answer fills every color of a style. In the store that is 5 messages and 33 styles.
+- A supplier's answer survives when the same product arrives again in a later file. Running `process.py --fresh` still wipes everything.
+- "See label" is refused as an answer.
+
+Not measured: how long this takes a person, and whether care or origin ever differs between colors of one style. The page assumes it does not.
+
+Approving sets a product to Active in Shopify but adds it to no sales channel (Shopify shows Channels: 0), so shoppers cannot see it yet. The page used to say "live", which was wrong.
