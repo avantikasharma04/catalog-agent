@@ -1,0 +1,52 @@
+{
+  "S01": {
+    "name": "Aldine Atelier",
+    "currency": "EUR",
+    "size_system": "EU"
+  },
+  "S02": {
+    "name": "Brightwell London",
+    "currency": "GBP",
+    "size_system": "UK"
+  },
+  "S03": {
+    "name": "Casa Moretti",
+    "currency": "EUR",
+    "size_system": "IT"
+  },
+  "S04": {
+    "name": "Denholm Denim",
+    "currency": "USD",
+    "size_system": "waist"
+  },
+  "S05": {
+    "name": "Esme & Co",
+    "currency": "GBP",
+    "size_system": "letter"
+  },
+  "S06": {
+    "name": "Fjordline Knit",
+    "currency": "EUR",
+    "size_system": "letter"
+  },
+  "S07": {
+    "name": "Garrick Hemden",
+    "currency": "EUR",
+    "size_system": "letter"
+  },
+  "S08": {
+    "name": "Hana Studio",
+    "currency": "EUR",
+    "size_system": "EU"
+  },
+  "S09": {
+    "name": "Ilex Outerwear",
+    "currency": "GBP",
+    "size_system": "letter"
+  },
+  "S10": {
+    "name": "Juno Basics",
+    "currency": "USD",
+    "size_system": "letter"
+  }
+}

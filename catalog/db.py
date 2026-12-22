@@ -3,6 +3,7 @@ from pathlib import Path
 
 import psycopg
 from psycopg.rows import dict_row
+from psycopg.types.json import Jsonb
 
 SCHEMA = Path(__file__).with_name("schema.sql")
 
@@ -29,3 +30,53 @@ def table_names(conn):
         "WHERE table_schema = 'public' ORDER BY table_name"
     )
     return [row["table_name"] for row in rows]
+
+
+def save_supplier(conn, supplier_id, name):
+    conn.execute(
+        "INSERT INTO suppliers (id, name) VALUES (%s, %s) ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name",
+        (supplier_id, name),
+    )
+
+
+def find_mapping(conn, supplier_id, columns):
+    return conn.execute(
+        "SELECT * FROM mappings WHERE supplier_id = %s AND source_columns = %s",
+        (supplier_id, Jsonb(columns)),
+    ).fetchone()
+
+
+def latest_mapping(conn, supplier_id):
+    return conn.execute(
+        "SELECT * FROM mappings WHERE supplier_id = %s ORDER BY version DESC LIMIT 1", (supplier_id,)
+    ).fetchone()
+
+
+def save_mapping(conn, supplier_id, columns, mapping):
+    previous = latest_mapping(conn, supplier_id)
+    version = previous["version"] + 1 if previous else 1
+    conn.execute(
+        "INSERT INTO mappings (supplier_id, version, source_columns, mapping) VALUES (%s, %s, %s, %s)",
+        (supplier_id, version, Jsonb(columns), Jsonb(mapping)),
+    )
+    return version
+
+
+def approve_mapping(conn, supplier_id, version):
+    row = conn.execute(
+        "UPDATE mappings SET status = 'approved', approved_at = now() "
+        "WHERE supplier_id = %s AND version = %s RETURNING id",
+        (supplier_id, version),
+    ).fetchone()
+    return row is not None
+
+
+def save_trace(conn, step, detail, file_id=None, supplier_sku=None, seconds=None, cost_usd=None):
+    conn.execute(
+        "INSERT INTO traces (file_id, supplier_sku, step, detail, seconds, cost_usd) VALUES (%s, %s, %s, %s, %s, %s)",
+        (file_id, supplier_sku, step, Jsonb(detail), seconds, cost_usd),
+    )
+
+
+def drop_unapproved_mappings(conn):
+    return conn.execute("DELETE FROM mappings WHERE status = 'proposed'").rowcount

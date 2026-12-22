@@ -15,8 +15,10 @@ CREATE TABLE IF NOT EXISTS mappings (
     UNIQUE (supplier_id, version)
 );
 
-CREATE UNIQUE INDEX IF NOT EXISTS one_approved_mapping
-    ON mappings (supplier_id) WHERE status = 'approved';
+DROP INDEX IF EXISTS one_approved_mapping;
+
+CREATE UNIQUE INDEX IF NOT EXISTS one_mapping_per_layout
+    ON mappings (supplier_id, source_columns);
 
 CREATE TABLE IF NOT EXISTS files (
     id BIGSERIAL PRIMARY KEY,
