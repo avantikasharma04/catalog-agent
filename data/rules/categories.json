@@ -1,0 +1,13 @@
+{
+  "women": {
+    "Dresses": ["Mini", "Midi", "Maxi"],
+    "Tops": ["T-Shirts", "Shirts", "Blouses", "Knitwear"],
+    "Bottoms": ["Jeans", "Trousers", "Skirts", "Shorts"],
+    "Outerwear": ["Jackets", "Coats"]
+  },
+  "men": {
+    "Tops": ["T-Shirts", "Shirts", "Knitwear"],
+    "Bottoms": ["Jeans", "Trousers", "Shorts"],
+    "Outerwear": ["Jackets", "Coats"]
+  }
+}

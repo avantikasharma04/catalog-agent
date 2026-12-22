@@ -1,0 +1,8 @@
+{
+  "fibers": ["cotton", "linen", "viscose", "polyester", "polyamide", "elastane", "wool", "silk", "cashmere", "lyocell", "acrylic", "modal"],
+  "abbreviations": {
+    "CO": "cotton", "LI": "linen", "CV": "viscose", "PES": "polyester", "PL": "polyester",
+    "PA": "polyamide", "EA": "elastane", "EL": "elastane", "WO": "wool", "SE": "silk",
+    "WS": "cashmere", "CLY": "lyocell", "PAN": "acrylic", "CMD": "modal"
+  }
+}

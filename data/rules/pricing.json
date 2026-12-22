@@ -1,0 +1,5 @@
+{
+  "fx_to_usd": {"USD": 1.0, "EUR": 1.08, "GBP": 1.27},
+  "markup": 2.2,
+  "price_ending": 8
+}

@@ -1,0 +1,10 @@
+anthropic
+pydantic>=2
+fastapi
+uvicorn
+psycopg[binary]
+openpyxl
+pdfplumber
+httpx
+python-dotenv
+pytest
