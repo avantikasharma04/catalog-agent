@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linea catalog review</title>
+<style>
+:root { --ink:#1d1d1f; --soft:#6b6b70; --line:#e2e1dc; --paper:#faf9f6; --card:#fff; --go:#1f5c46; --stop:#a3341f; --note:#f3efe2; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.5 -apple-system, "Segoe UI", sans-serif; }
+header { padding:28px 32px 0; max-width:1080px; margin:auto; }
+h1 { font-size:22px; margin:0 0 16px; font-weight:600; }
+nav { display:flex; gap:24px; border-bottom:1px solid var(--line); }
+nav button { background:none; border:0; border-bottom:2px solid transparent; padding:10px 0; font:inherit; color:var(--soft); cursor:pointer; }
+nav button[aria-selected=true] { color:var(--ink); border-color:var(--ink); font-weight:600; }
+main { max-width:1080px; margin:auto; padding:24px 32px 80px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:20px; margin-bottom:16px; }
+.top { display:flex; justify-content:space-between; gap:16px; align-items:baseline; }
+.top h2 { font-size:16px; margin:0; }
+.muted { color:var(--soft); font-size:13px; }
+.problem { color:var(--stop); margin:8px 0 0; }
+.suggest { background:var(--note); border-radius:6px; padding:10px 12px; margin-top:10px; display:flex; justify-content:space-between; gap:12px; align-items:center; }
+code { font:13px ui-monospace, Menlo, monospace; overflow-wrap:anywhere; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:12px 16px; margin-top:16px; }
+label { display:block; font-size:12px; color:var(--soft); }
+input, select { width:100%; margin-top:3px; padding:8px; font:14px inherit; font-family:inherit; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--ink); }
+.bad input, .bad select { border-color:var(--stop); }
+.bad span { color:var(--stop); font-size:12px; }
+.actions { margin-top:16px; display:flex; gap:10px; }
+.btn { border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:6px; padding:8px 14px; font:inherit; cursor:pointer; white-space:nowrap; }
+.btn.go { background:var(--go); border-color:var(--go); color:#fff; }
+.btn:disabled { opacity:.5; cursor:default; }
+:focus-visible { outline:2px solid var(--go); outline-offset:2px; }
+table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:8px; }
+th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { font-size:12px; color:var(--soft); font-weight:500; }
+.scroll { overflow-x:auto; }
+#message { min-height:22px; margin-bottom:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Linea catalog review</h1>
+  <nav role="tablist">
+    <button role="tab" id="tab-review" aria-selected="true">Needs a fix</button>
+    <button role="tab" id="tab-drafts" aria-selected="false">Ready to approve</button>
+  </nav>
+</header>
+<main>
+  <div id="message" role="status" class="muted">Loading</div>
+  <section id="review"></section>
+  <section id="drafts" hidden></section>
+</main>
+<script>
+const LABELS = { supplier_sku:"SKU", title:"Title", path:"Category", supplier_color:"Supplier's color", color_name:"Color in English", color_family:"Color filter", sizes:"Sizes, as the supplier writes them", fibers:"Fibers", wholesale_price:"Wholesale price", country_of_origin:"Made in", care:"Care" };
+let state;
+
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children.filter(c => c !== null));
+  return node;
+}
+const say = text => { document.getElementById("message").textContent = text; };
+
+async function call(url, body) {
+  const options = body === undefined ? {} : { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(body) };
+  const response = await fetch(url, options);
+  const answer = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(answer.detail || "Something went wrong");
+  return answer;
+}
+
+function field(name, value, item) {
+  const choices = name === "path" ? state.paths : name === "color_family" ? state.colors : null;
+  const input = choices ? el("select", {}, el("option", { value:"", textContent:"Choose" }), ...choices.map(c => el("option", { value:c, textContent:c }))) : el("input");
+  input.name = name;
+  input.value = value;
+  const text = name === "wholesale_price" ? `${LABELS[name]} (${item.currency})` : LABELS[name];
+  return el("label", {}, text, input, el("span"));
+}
+
+function reviewCard(item) {
+  const form = el("form", { className:"grid" }, ...Object.entries(item.form).map(([k, v]) => field(k, v, item)));
+  const approve = el("button", { className:"btn go", type:"button", textContent:"Save as draft" });
+  const reject = el("button", { className:"btn", type:"button", textContent:"Leave it out" });
+  const heading = item.form.title ? `${item.form.title}, ${item.form.color_name || item.form.supplier_color}` : item.form.supplier_sku;
+  const hints = item.suggestions.map(s => {
+    const has = s.field !== "none" && s.value;
+    const words = el("div", {}, has ? el("strong", { textContent:`${LABELS[s.field]}: ${s.value}. ` }) : null, s.reason);
+    const use = has ? el("button", { className:"btn", type:"button", textContent:"Use this" }) : null;
+    if (use) use.onclick = () => { form.elements[s.field].value = s.value; form.elements[s.field].focus(); };
+    return el("div", { className:"suggest" }, words, use);
+  });
+  const card = el("article", { className:"card" },
+    el("div", { className:"top" }, el("h2", { textContent:heading }), el("span", { className:"muted", textContent:`${item.supplier}, ${item.file}` })),
+    ...item.problems.map(p => el("p", { className:"problem", textContent:p })),
+    ...hints, form, el("div", { className:"actions" }, approve, reject));
+  const run = async (button, work) => {
+    button.disabled = true;
+    try { await work(); } catch (error) { say(error.message); } finally { button.disabled = false; }
+  };
+  approve.onclick = () => run(approve, async () => {
+    const answer = await call(`/api/review/${item.id}/approve`, Object.fromEntries(new FormData(form)));
+    for (const input of form.elements) {
+      const problem = (answer.problems || {})[input.name] || "";
+      input.parentElement.classList.toggle("bad", Boolean(problem));
+      input.nextElementSibling.textContent = problem;
+    }
+    if (!answer.ok) return say("Not saved yet. Fix the fields marked in red.");
+    await load(`${heading} saved as a draft at $${answer.price}.`);
+  });
+  reject.onclick = () => run(reject, async () => { await call(`/api/review/${item.id}/reject`, {}); await load(`${heading} left out of the store.`); });
+  return card;
+}
+
+function draftTable() {
+  const rows = state.drafts.map(d => {
+    const button = el("button", { className:"btn go", textContent:"Approve" });
+    button.onclick = async () => {
+      button.disabled = true;
+      try { await call(`/api/drafts/${d.id}/publish`, {}); await load(`${d.title} in ${d.color} is live.`); }
+      catch (error) { say(error.message); button.disabled = false; }
+    };
+    return el("tr", {}, el("td", {}, el("strong", { textContent:d.title }), el("div", { className:"muted", textContent:`${d.supplier}, ${d.sku}` })),
+      el("td", { textContent:`${d.color} (${d.family})` }), el("td", { textContent:d.path }), el("td", { textContent:d.sizes.join(" ") }),
+      el("td", { textContent:`$${d.price}` }), el("td", {}, button));
+  });
+  const head = el("tr", {}, ...["Product", "Color", "Category", "US sizes", "Price", ""].map(t => el("th", { textContent:t })));
+  return el("div", { className:"scroll" }, el("table", {}, el("thead", {}, head), el("tbody", {}, ...rows)));
+}
+
+async function load(text) {
+  state = await call("/api/state");
+  const c = state.counts;
+  document.getElementById("tab-review").textContent = `Needs a fix (${c.review})`;
+  document.getElementById("tab-drafts").textContent = `Ready to approve (${c.drafted})`;
+  document.getElementById("review").replaceChildren(...(state.items.length ? state.items.map(reviewCard) : [el("p", { textContent:"Nothing needs a fix. Process a supplier file to add products." })]));
+  document.getElementById("drafts").replaceChildren(state.drafts.length ? draftTable() : el("p", { textContent:"No drafts are waiting. Fix a product or send new drafts." }));
+  say(text || `${c.published} live in the store.`);
+}
+function show(name) {
+  for (const tab of ["review", "drafts"]) {
+    document.getElementById(tab).hidden = tab !== name;
+    document.getElementById(`tab-${tab}`).setAttribute("aria-selected", tab === name);
+  }
+}
+document.getElementById("tab-review").onclick = () => show("review");
+document.getElementById("tab-drafts").onclick = () => show("drafts");
+load().catch(error => say(error.message));
+</script>
+</body>
+</html>

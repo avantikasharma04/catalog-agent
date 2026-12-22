@@ -1,5 +1,6 @@
 import argparse
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import httpx
@@ -19,6 +20,7 @@ def main():
     args = parser.parse_args()
     load_dotenv(ROOT / ".env")
     created = updated = failed = 0
+    started = datetime.now(timezone.utc) - timedelta(seconds=30)
     try:
         shop = ShopifyClient.from_env()
         with db.connect() as conn:
@@ -34,7 +36,7 @@ def main():
                     if failed == 3 and not created + updated:
                         sys.exit("Stopping: the first three all failed")
                     continue
-                same = row["shopify_id"] == draft["id"]
+                same = datetime.fromisoformat(draft["createdAt"]) < started
                 updated, created = updated + same, created + (not same)
                 db.mark_drafted(conn, row["id"], draft["id"])
                 conn.commit()

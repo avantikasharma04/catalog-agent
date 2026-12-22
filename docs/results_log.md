@@ -102,3 +102,18 @@ Scores on these products are optimistic, because the guide was written after rea
 She labelled two more edits as harmless that also changed the price (27.50 to 0.2750, and 23.00 to 2.300). The model flagged both. Counting them as mistakes gives 6/6 against 1/6.
 
 **Fixed after this run.** A line that cannot be read, or has the wrong number of cells, is now kept as an unreadable row and sent to a person, and the lines after it are read normally. Any rerun on this file is no longer blind.
+
+**Blind test 1, rerun after the fix.** Hybrid 4/4, model for everything 4/4. Not blind any more, so this only shows the fix works.
+
+## Full pipeline with the reworded style guide
+
+**Dec 22.** Hybrid, 200 products, 1 run, $0.0397 including suggested fixes for the review queue. Saved in `results/pipeline_dec22.json`.
+
+- 166/200 fully right with no person needed. 8 of the 174 products that passed had a wrong category or color. No wrong price, size or fiber.
+- 25/25 planted problems caught, 1 clean product sent to review.
+- 4 of the 9 misses are the ribbed vest top, now filed as Knitwear. The reworded guide says "ribbed knit tops" are Knitwear, and the model stretched that to a ribbed jersey vest. Each guide edit has fixed some products and moved others.
+- Sent to Shopify again: created 0, updated 174, failed 0.
+
+Still optimistic, because the guide was written from misses on these same products.
+
+Known gap: the sage slip dress (LX204-SAG) was a draft from run 1 and now needs review, but its old draft is still in the store. Nothing withdraws a draft when a later run changes its mind.

@@ -64,3 +64,5 @@ CREATE TABLE IF NOT EXISTS traces (
     cost_usd NUMERIC(10, 6),
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+ALTER TABLE review_items ADD COLUMN IF NOT EXISTS suggestions JSONB NOT NULL DEFAULT '[]';

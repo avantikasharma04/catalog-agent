@@ -11,7 +11,15 @@ MAX_ATTEMPTS = 6
 PRODUCT_SET = """
 mutation SaveDraft($identifier: ProductSetIdentifiers, $input: ProductSetInput!) {
   productSet(identifier: $identifier, input: $input, synchronous: true) {
-    product { id title status handle variantsCount { count } }
+    product { id title status handle createdAt variantsCount { count } }
+    userErrors { field message }
+  }
+}
+"""
+PUBLISH = """
+mutation Publish($product: ProductUpdateInput!) {
+  productUpdate(product: $product) {
+    product { id status }
     userErrors { field message }
   }
 }
@@ -83,6 +91,12 @@ class ShopifyClient:
         if errors:
             raise ShopifyError(f"{handle}: " + "; ".join(e["message"] for e in errors))
         return result["productSet"]["product"]
+
+    def publish(self, shopify_id):
+        result = self.graphql(PUBLISH, {"product": {"id": shopify_id, "status": "ACTIVE"}})["productUpdate"]
+        if result["userErrors"]:
+            raise ShopifyError("; ".join(e["message"] for e in result["userErrors"]))
+        return result["product"]
 
 
 def throttled(body):

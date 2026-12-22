@@ -13,6 +13,7 @@ from catalog.llm import Model, ModelError
 from catalog.parse import parse_file
 from catalog.pipeline import process
 from catalog.score import load_key, report, score
+from catalog.suggest import suggest
 
 FOLDER = ROOT / "data" / "suppliers"
 EARLIER_FIELDS = ["supplier_sku", "title", "supplier_color", "sizes", "fibers", "wholesale_price"]
@@ -37,11 +38,13 @@ def run_file(conn, name, suppliers, model):
         earlier = [{k: p[k] for k in EARLIER_FIELDS} for p in db.known_products(conn, supplier_id)]
     before = model.total.cost_usd
     results = process(parsed, supplier_id, supplier, mapping, model, earlier)
+    suggestions = suggest(results, model)
     file_id = db.save_file(conn, supplier_id, name, parsed.sha256)
-    for r in results:
+    for i, r in enumerate(results):
         sku = r["raw"]["supplier_sku"]
         if r["problems"]:
-            db.save_review_item(conn, supplier_id, sku, file_id, r["raw"], r["data"], r["problems"])
+            db.save_review_item(conn, supplier_id, sku, file_id, r["raw"], r["data"], r["problems"],
+                                suggestions.get(i, []))
         else:
             db.save_product(conn, supplier_id, sku, file_id, r["data"])
         db.save_trace(conn, "product", r, file_id=file_id, supplier_sku=sku)

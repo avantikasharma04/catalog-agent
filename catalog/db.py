@@ -104,11 +104,11 @@ def save_product(conn, supplier_id, sku, file_id, data):
     )
 
 
-def save_review_item(conn, supplier_id, sku, file_id, raw, data, problems):
+def save_review_item(conn, supplier_id, sku, file_id, raw, data, problems, suggestions=()):
     conn.execute(
-        "INSERT INTO review_items (supplier_id, supplier_sku, file_id, raw, data, problems) "
-        "VALUES (%s, %s, %s, %s, %s, %s)",
-        (supplier_id, sku, file_id, Jsonb(raw), Jsonb(data), Jsonb(problems)),
+        "INSERT INTO review_items (supplier_id, supplier_sku, file_id, raw, data, problems, suggestions) "
+        "VALUES (%s, %s, %s, %s, %s, %s, %s)",
+        (supplier_id, sku, file_id, Jsonb(raw), Jsonb(data), Jsonb(problems), Jsonb(list(suggestions))),
     )
 
 
@@ -144,3 +144,51 @@ def mark_drafted(conn, product_id, shopify_id):
 def approved_mappings(conn):
     rows = conn.execute("SELECT supplier_id, source_columns, mapping FROM mappings WHERE status = 'approved'")
     return {(row["supplier_id"], tuple(row["source_columns"])): row["mapping"] for row in rows}
+
+
+def open_review_items(conn):
+    return conn.execute(
+        "SELECT r.*, s.name AS supplier_name, f.filename FROM review_items r "
+        "JOIN suppliers s ON s.id = r.supplier_id LEFT JOIN files f ON f.id = r.file_id "
+        "WHERE r.status = 'open' ORDER BY r.supplier_id, r.id"
+    ).fetchall()
+
+
+def lock_review_item(conn, item_id):
+    return conn.execute(
+        "SELECT * FROM review_items WHERE id = %s AND status = 'open' FOR UPDATE", (item_id,)
+    ).fetchone()
+
+
+def close_review_item(conn, item_id, status):
+    conn.execute("UPDATE review_items SET status = %s, resolved_at = now() WHERE id = %s", (status, item_id))
+
+
+def find_product(conn, supplier_id, sku):
+    return conn.execute(
+        "SELECT * FROM products WHERE supplier_id = %s AND supplier_sku = %s", (supplier_id, sku)
+    ).fetchone()
+
+
+def drafted_products(conn):
+    return products_to_push(conn, ["drafted"])
+
+
+def lock_product(conn, product_id):
+    return conn.execute(
+        "SELECT p.*, s.name AS supplier_name FROM products p JOIN suppliers s ON s.id = p.supplier_id "
+        "WHERE p.id = %s FOR UPDATE OF p", (product_id,)
+    ).fetchone()
+
+
+def mark_published(conn, product_id):
+    conn.execute("UPDATE products SET status = 'published', updated_at = now() WHERE id = %s", (product_id,))
+
+
+def counts(conn):
+    return conn.execute(
+        "SELECT (SELECT count(*) FROM review_items WHERE status = 'open') AS review, "
+        "(SELECT count(*) FROM products WHERE status = 'ready') AS ready, "
+        "(SELECT count(*) FROM products WHERE status = 'drafted') AS drafted, "
+        "(SELECT count(*) FROM products WHERE status = 'published') AS published"
+    ).fetchone()
