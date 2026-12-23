@@ -107,12 +107,12 @@ def save_file(conn, supplier_id, filename, sha256):
     ).fetchone()["id"]
 
 
-def save_product(conn, supplier_id, sku, file_id, data):
+def save_product(conn, supplier_id, sku, file_id, data, raw=None):
     conn.execute(
-        "INSERT INTO products (supplier_id, supplier_sku, file_id, data, status) VALUES (%s, %s, %s, %s, 'ready') "
+        "INSERT INTO products (supplier_id, supplier_sku, file_id, data, raw, status) VALUES (%s, %s, %s, %s, %s, 'ready') "
         "ON CONFLICT (supplier_id, supplier_sku) DO UPDATE "
-        "SET file_id = EXCLUDED.file_id, data = products.data || jsonb_strip_nulls(EXCLUDED.data), status = 'ready', updated_at = now()",
-        (supplier_id, sku, file_id, Jsonb(data)),
+        "SET file_id = EXCLUDED.file_id, data = products.data || jsonb_strip_nulls(EXCLUDED.data), raw = EXCLUDED.raw, status = 'ready', updated_at = now()",
+        (supplier_id, sku, file_id, Jsonb(data), Jsonb(raw)),
     )
 
 
@@ -131,6 +131,33 @@ def known_products(conn, supplier_id):
     return [row["data"] for row in rows]
 
 
+def known_rows(conn, supplier_id):
+    rows = conn.execute(
+        "SELECT supplier_sku, raw FROM products WHERE supplier_id = %s AND raw IS NOT NULL "
+        "UNION ALL SELECT supplier_sku, raw FROM review_items WHERE supplier_id = %s AND status <> 'superseded'",
+        (supplier_id, supplier_id),
+    )
+    known = {}
+    for row in rows:
+        known.setdefault(row["supplier_sku"], []).append(row["raw"])
+    return known
+
+
+def replace_open_items(conn, supplier_id, sku):
+    conn.execute(
+        "UPDATE review_items SET status = 'superseded', resolved_at = now() "
+        "WHERE supplier_id = %s AND supplier_sku = %s AND status = 'open'",
+        (supplier_id, sku),
+    )
+
+
+def is_held(conn, supplier_id, sku):
+    return conn.execute(
+        "SELECT 1 FROM review_items WHERE supplier_id = %s AND supplier_sku = %s AND status = 'open' LIMIT 1",
+        (supplier_id, sku),
+    ).fetchone() is not None
+
+
 def clear_results(conn):
     conn.execute("DELETE FROM traces WHERE step = 'product'")
     conn.execute("DELETE FROM review_items")
@@ -141,7 +168,8 @@ def clear_results(conn):
 def products_to_push(conn, statuses, limit=None):
     return conn.execute(
         "SELECT p.*, s.name AS supplier_name FROM products p JOIN suppliers s ON s.id = p.supplier_id "
-        "WHERE p.status = ANY(%s) ORDER BY p.supplier_id, p.id LIMIT %s",
+        "WHERE p.status = ANY(%s) AND NOT EXISTS (SELECT 1 FROM review_items r WHERE r.supplier_id = p.supplier_id "
+        "AND r.supplier_sku = p.supplier_sku AND r.status = 'open') ORDER BY p.supplier_id, p.id LIMIT %s",
         (list(statuses), limit),
     ).fetchall()
 
@@ -183,7 +211,15 @@ def find_product(conn, supplier_id, sku):
 
 
 def products_in_store(conn):
-    return products_to_push(conn, ["drafted", "published"])
+    return conn.execute(
+        "SELECT p.*, s.name AS supplier_name FROM products p JOIN suppliers s ON s.id = p.supplier_id "
+        "WHERE p.status IN ('drafted', 'published') ORDER BY p.supplier_id, p.id"
+    ).fetchall()
+
+
+def known_skus(conn):
+    rows = conn.execute("SELECT supplier_id, supplier_sku FROM products")
+    return [(row["supplier_id"], row["supplier_sku"]) for row in rows]
 
 
 def update_product_data(conn, product_id, data):

@@ -1,0 +1,37 @@
+id,file,supplier_id,supplier_sku,expected_outcome,review_reason,title,department,category,subcategory,supplier_color,color_family,size_system,sizes,us_sizes,fibers,wholesale_price,currency,retail_price_usd,country_of_origin,care,also_accept_color
+N01,S02_brightwell_aw27.csv,S02,BW20-MER,draft,,Wool-Blend Skater Skirt,women,Bottoms,Skirts,Merlot,Red,UK,8 10 12 14 16,4 6 8 10 12,60 wool; 40 polyester,29.00,GBP,78,,,
+N02,S02_brightwell_aw27.csv,S02,BW20-CHA,draft,,Wool-Blend Skater Skirt,women,Bottoms,Skirts,Charcoal,Grey,UK,8 10 12 14 16,4 6 8 10 12,60 wool; 40 polyester,29.00,GBP,78,,,
+N03,S02_brightwell_aw27.csv,S02,BW21-CIN,draft,,Short Corduroy Pinafore Dress,women,Dresses,Mini,Cinnamon,Brown,UK,6 8 10 12 14,2 4 6 8 10,100 cotton,34.00,GBP,98,,,Orange
+N04,S02_brightwell_aw27.csv,S02,BW21-DAR,draft,,Short Corduroy Pinafore Dress,women,Dresses,Mini,Dark Teal,Green,UK,6 8 10 12 14,2 4 6 8 10,100 cotton,34.00,GBP,98,,,Blue
+N05,S02_brightwell_aw27.csv,S02,BW22-SAP,draft,,Satin Shirt,women,Tops,Shirts,Sapphire,Blue,UK,8 10 12 14 16,4 6 8 10 12,100 polyester,22.50,GBP,58,,,
+N06,S02_brightwell_aw27.csv,S02,BW22-PEA,draft,,Satin Shirt,women,Tops,Shirts,Pearl,Ivory,UK,8 10 12 14 16,4 6 8 10 12,100 polyester,22.50,GBP,58,,,White
+N07,S02_brightwell_aw27.csv,S02,BW23-PEW,draft,,Longline Quilted Coat,women,Outerwear,Coats,Pewter,Grey,UK,8 10 12 14 16 18,4 6 8 10 12 14,100 polyamide,61.00,GBP,168,,,
+N08,S02_brightwell_aw27.csv,S02,BW23-PIN,draft,,Longline Quilted Coat,women,Outerwear,Coats,Pine,Green,UK,8 10 12 14 16 18,4 6 8 10 12 14,100 polyamide,61.00,GBP,168,,,
+N09,S02_brightwell_aw27.csv,S02,BW24-DAR,draft,,Bootcut Jeans,women,Bottoms,Jeans,Dark Indigo,Navy,UK,6 8 10 12 14 16,2 4 6 8 10 12,98 cotton; 2 elastane,25.00,GBP,68,,,Blue
+N10,S02_brightwell_aw27.csv,S02,BW24-GRE,draft,,Bootcut Jeans,women,Bottoms,Jeans,Grey Wash,Grey,UK,6 8 10 12 14 16,2 4 6 8 10 12,98 cotton; 2 elastane,25.00,GBP,68,,,
+N11,S02_brightwell_aw27.csv,S02,BW25-COC,draft,,High-Neck Jersey Top,women,Tops,T-Shirts,Cocoa,Brown,UK,8 10 12 14 16,4 6 8 10 12,95 viscose; 5 elastane,12.00,GBP,38,,,
+N12,S02_brightwell_aw27.csv,S02,BW25-LEO,draft,,High-Neck Jersey Top,women,Tops,T-Shirts,Leopard,Multi,UK,8 10 12 14 16,4 6 8 10 12,95 viscose; 5 elastane,12.00,GBP,38,,,
+N13,S06_fjordline_aw27.xlsx,S06,FJ-10-CRA,draft,,Roll-Neck Jumper,women,Tops,Knitwear,Cranberry,Red,letter,XS S M L,XS S M L,80 wool; 20 polyamide,39.00,EUR,88,Lithuania,Hand wash cold,Pink
+N14,S06_fjordline_aw27.xlsx,S06,FJ-10-CRE,draft,,Roll-Neck Jumper,women,Tops,Knitwear,Cream,Ivory,letter,XS S M L,XS S M L,80 wool; 20 polyamide,39.00,EUR,88,Lithuania,Hand wash cold,
+N15,S06_fjordline_aw27.xlsx,S06,FJ-11-NAV,draft,,Fisherman-Rib Cardigan,men,Tops,Knitwear,Navy Marl,Navy,letter,S M L XL XXL,S M L XL XXL,100 wool,58.00,EUR,138,Lithuania,Hand wash cold,
+N16,S06_fjordline_aw27.xlsx,S06,FJ-11-MOS,draft,,Fisherman-Rib Cardigan,men,Tops,Knitwear,Moss,Green,letter,S M L XL XXL,S M L XL XXL,100 wool,58.00,EUR,138,Lithuania,Hand wash cold,
+N17,S06_fjordline_aw27.xlsx,S06,FJ-12-CAM,draft,,V-Neck Knitted Vest,men,Tops,Knitwear,Camel,Brown,letter,S M L XL,S M L XL,70 wool; 30 acrylic,31.00,EUR,78,Lithuania,Hand wash cold,Beige
+N18,S06_fjordline_aw27.xlsx,S06,FJ-12-BLA,draft,,V-Neck Knitted Vest,men,Tops,Knitwear,Black,Black,letter,S M L XL,S M L XL,70 wool; 30 acrylic,31.00,EUR,78,Lithuania,Hand wash cold,
+N19,S06_fjordline_aw27.xlsx,S06,FJ-13-LIL,draft,,Knitted Mini Dress,women,Dresses,Mini,Lilac,Purple,letter,XS S M L,XS S M L,80 viscose; 20 polyamide,42.00,EUR,98,Lithuania,Machine wash cold,
+N20,S06_fjordline_aw27.xlsx,S06,FJ-13-GRA,draft,,Knitted Mini Dress,women,Dresses,Mini,Graphite,Grey,letter,XS S M L,XS S M L,80 viscose; 20 polyamide,42.00,EUR,98,Lithuania,Machine wash cold,
+N21,S06_fjordline_aw27.xlsx,S06,FJ-14-BUT,draft,,Cropped Cable Cardigan,women,Tops,Knitwear,Butter,Yellow,letter,XS S M L XL,XS S M L XL,60 cotton; 40 acrylic,36.00,EUR,88,Lithuania,Machine wash cold,
+N22,S06_fjordline_aw27.xlsx,S06,FJ-14-RUS,draft,,Cropped Cable Cardigan,women,Tops,Knitwear,Rust,Orange,letter,XS S M L XL,XS S M L XL,60 cotton; 40 acrylic,36.00,EUR,88,Lithuania,Machine wash cold,Brown
+N23,S06_fjordline_aw27.xlsx,S06,FJ-15-BLU,draft,,Fair Isle Crewneck Jumper,men,Tops,Knitwear,Blue Pattern,Multi,letter,M L XL XXL,M L XL XXL,100 wool,47.00,EUR,108,Lithuania,Hand wash cold,
+N24,S06_fjordline_aw27.xlsx,S06,FJ-15-RED,draft,,Fair Isle Crewneck Jumper,men,Tops,Knitwear,Red Pattern,Multi,letter,M L XL XXL,M L XL XXL,100 wool,47.00,EUR,108,Lithuania,Hand wash cold,
+N25,S10_juno_aw27.txt,S10,JB-M10-NAV,draft,,Fleece Joggers,men,Bottoms,Trousers,navy,Navy,letter,S M L XL,S M L XL,80 cotton; 20 polyester,14.00,USD,28,India,Machine wash cold,
+N26,S10_juno_aw27.txt,S10,JB-M10-HEA,draft,,Fleece Joggers,men,Bottoms,Trousers,heather grey,Grey,letter,S M L XL,S M L XL,80 cotton; 20 polyester,14.00,USD,28,India,Machine wash cold,
+N27,S10_juno_aw27.txt,S10,JB-M11-FOR,draft,,Pocket T-Shirt,men,Tops,T-Shirts,forest,Green,letter,S M L XL XXL,S M L XL XXL,100 cotton,7.00,USD,18,India,Machine wash cold,
+N28,S10_juno_aw27.txt,S10,JB-M11-BON,draft,,Pocket T-Shirt,men,Tops,T-Shirts,bone,Ivory,letter,S M L XL XXL,S M L XL XXL,100 cotton,7.00,USD,18,India,Machine wash cold,White Beige
+N29,S10_juno_aw27.txt,S10,JB-M12-MAR,draft,,Long-Sleeve Henley,men,Tops,T-Shirts,maroon,Red,letter,S M L XL,S M L XL,60 cotton; 40 polyester,10.50,USD,28,India,Machine wash cold,
+N30,S10_juno_aw27.txt,S10,JB-M12-CHA,draft,,Long-Sleeve Henley,men,Tops,T-Shirts,charcoal,Grey,letter,S M L XL,S M L XL,60 cotton; 40 polyester,10.50,USD,28,India,Machine wash cold,
+N31,S10_juno_aw27.txt,S10,JB-W10-BLA,draft,,Ribbed Tank Top,women,Tops,T-Shirts,black,Black,letter,XS S M L,XS S M L,95 cotton; 5 elastane,6.00,USD,18,India,Machine wash cold,
+N32,S10_juno_aw27.txt,S10,JB-W10-COR,draft,,Ribbed Tank Top,women,Tops,T-Shirts,coral,Orange,letter,XS S M L,XS S M L,95 cotton; 5 elastane,6.00,USD,18,India,Machine wash cold,Pink
+N33,S10_juno_aw27.txt,S10,JB-W11-NAV,draft,,Midi T-Shirt Dress,women,Dresses,Midi,navy stripe,Multi,letter,XS S M L XL,XS S M L XL,100 cotton,13.00,USD,28,India,Machine wash cold,
+N34,S10_juno_aw27.txt,S10,JB-W11-BLA,draft,,Midi T-Shirt Dress,women,Dresses,Midi,black,Black,letter,XS S M L XL,XS S M L XL,100 cotton,13.00,USD,28,India,Machine wash cold,
+N35,S10_juno_aw27.txt,S10,JB-W12-BLA,draft,,Leggings,women,Bottoms,Trousers,black,Black,letter,XS S M L,XS S M L,90 cotton; 10 elastane,8.50,USD,18,India,Machine wash cold,
+N36,S10_juno_aw27.txt,S10,JB-W12-ESP,draft,,Leggings,women,Bottoms,Trousers,espresso,Brown,letter,XS S M L,XS S M L,90 cotton; 10 elastane,8.50,USD,18,India,Machine wash cold,

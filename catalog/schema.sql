@@ -66,3 +66,16 @@ CREATE TABLE IF NOT EXISTS traces (
 );
 
 ALTER TABLE review_items ADD COLUMN IF NOT EXISTS suggestions JSONB NOT NULL DEFAULT '[]';
+
+ALTER TABLE products ADD COLUMN IF NOT EXISTS raw JSONB;
+
+UPDATE products p SET raw = (
+    SELECT t.detail->'raw' FROM traces t
+    WHERE t.step = 'product' AND t.file_id = p.file_id AND t.supplier_sku = p.supplier_sku
+    ORDER BY t.id DESC LIMIT 1
+) WHERE raw IS NULL;
+
+ALTER TABLE review_items DROP CONSTRAINT IF EXISTS review_items_status_check;
+
+ALTER TABLE review_items ADD CONSTRAINT review_items_status_check
+    CHECK (status IN ('open', 'resolved', 'rejected', 'superseded'));

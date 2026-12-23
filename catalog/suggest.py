@@ -32,8 +32,8 @@ def suggest(results, model):
     if not flagged:
         return {}
     others = [{k: r["raw"].get(k, "") for k in ("supplier_sku", "description", "color", "sizes", "fibers", "wholesale_price")}
-              for r in results if not r["raw"].get("broken")]
-    items = [{"item": i, "row": r["raw"].get("broken") or r["raw"], "problems": [p["message"] for p in r["problems"]]}
+              for r in results if not (r["raw"].get("broken") or r["raw"].get("skipped"))]
+    items = [{"item": i, "row": r["raw"].get("broken") or r["raw"].get("skipped") or r["raw"], "problems": [p["message"] for p in r["problems"]]}
              for i, r in flagged]
     prompt = json.dumps({"all_products_in_file": others, "items_to_fix": items}, ensure_ascii=False, indent=1)
     answer, _ = model.ask(SYSTEM, prompt, Suggestions, max_tokens=6000)

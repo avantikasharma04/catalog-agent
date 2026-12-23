@@ -16,8 +16,16 @@ mutation SaveDraft($identifier: ProductSetIdentifiers, $input: ProductSetInput!)
   }
 }
 """
-PUBLISH = """
-mutation Publish($product: ProductUpdateInput!) {
+LIST = """
+query Drafts($after: String) {
+  products(first: 100, after: $after, query: "status:draft") {
+    nodes { id title handle }
+    pageInfo { hasNextPage endCursor }
+  }
+}
+"""
+SET_STATUS = """
+mutation SetStatus($product: ProductUpdateInput!) {
   productUpdate(product: $product) {
     product { id status }
     userErrors { field message }
@@ -92,8 +100,23 @@ class ShopifyClient:
             raise ShopifyError(f"{handle}: " + "; ".join(e["message"] for e in errors))
         return result["productSet"]["product"]
 
+    def drafts(self):
+        found, after = [], None
+        while True:
+            page = self.graphql(LIST, {"after": after})["products"]
+            found += page["nodes"]
+            if not page["pageInfo"]["hasNextPage"]:
+                return found
+            after = page["pageInfo"]["endCursor"]
+
     def publish(self, shopify_id):
-        result = self.graphql(PUBLISH, {"product": {"id": shopify_id, "status": "ACTIVE"}})["productUpdate"]
+        return self.set_status(shopify_id, "ACTIVE")
+
+    def archive(self, shopify_id):
+        return self.set_status(shopify_id, "ARCHIVED")
+
+    def set_status(self, shopify_id, status):
+        result = self.graphql(SET_STATUS, {"product": {"id": shopify_id, "status": status}})["productUpdate"]
         if result["userErrors"]:
             raise ShopifyError("; ".join(e["message"] for e in result["userErrors"]))
         return result["product"]

@@ -22,14 +22,16 @@ from catalog.versions import model_for_everything, rules_only
 VERSIONS = {"rules": rules_only, "model": model_for_everything, "hybrid": process}
 EARLIER_FIELDS = ["supplier_sku", "title", "supplier_color", "sizes", "fibers", "wholesale_price"]
 RESULTS = ROOT / "results"
+SETS = {"main": (ROOT / "data" / "suppliers", ROOT / "data" / "answer_key.csv"),
+        "new": (ROOT / "data" / "new_products", ROOT / "data" / "new_products" / "answer_key.csv")}
 WORKERS = 2
 
 
-def run_supplier(version, names, suppliers, mappings, model):
+def run_supplier(version, names, suppliers, mappings, model, folder):
     results = {}
     for name in names:
         started = time.time()
-        parsed, supplier_id = parse_file(ROOT / "data" / "suppliers" / name), name[:3]
+        parsed, supplier_id = parse_file(folder / name), name[:3]
         mapping = mappings.get((supplier_id, tuple(parsed.columns)))
         if parsed.kind == "table" and mapping is None and version != "model":
             raise ModelError(f"No approved mapping for {name}")
@@ -42,17 +44,23 @@ def run_supplier(version, names, suppliers, mappings, model):
     return results
 
 
-def run_version(version, names, suppliers, mappings):
+def run_version(version, names, suppliers, mappings, folder):
     model = None if version == "rules" else Model()
     groups, started, merged = {}, time.time(), {}
     for name in names:
         groups.setdefault(name[:3], []).append(name)
     with ThreadPoolExecutor(WORKERS) as pool:
-        for part in pool.map(lambda g: run_supplier(version, g, suppliers, mappings, model), groups.values()):
+        for part in pool.map(lambda g: run_supplier(version, g, suppliers, mappings, model, folder), groups.values()):
             merged.update(part)
     cost, calls = (model.total.cost_usd, model.total.calls) if model else (0.0, 0)
     stats = {"cost_usd": cost, "calls": calls, "seconds": round(time.time() - started, 1), "workers": WORKERS}
     return {name: merged[name] for name in names}, stats
+
+
+def load_run(path):
+    saved = json.loads(path.read_text(encoding="utf-8"))
+    saved["score"] = score(saved["results"], load_key(SETS[saved.get("set", "main")][1]))
+    return saved
 
 
 def numbers(saved):
@@ -79,7 +87,7 @@ def show_table():
     for version in VERSIONS:
         for path in sorted(RESULTS.glob(f"{version}_*.json")):
             label = path.stem.rstrip("0123456789")
-            groups[label].append(numbers(json.loads(path.read_text(encoding="utf-8"))))
+            groups[label].append(numbers(load_run(path)))
     if not groups:
         return
     print("\nAverages\n" + " " * 32 + "".join(f"{label:>15}" for label in groups))
@@ -98,10 +106,12 @@ def main():
     parser.add_argument("--label", default="run")
     parser.add_argument("--repeat", type=int, default=1)
     parser.add_argument("--files", nargs="*")
+    parser.add_argument("--set", choices=SETS, default="main")
     args = parser.parse_args()
     load_dotenv(ROOT / ".env")
     suppliers = json.loads((ROOT / "data" / "suppliers.json").read_text(encoding="utf-8"))
-    key = load_key(ROOT / "data" / "answer_key.csv")
+    folder, key_path = SETS[args.set]
+    key = load_key(key_path)
     names = args.files or list(dict.fromkeys(row["file"] for row in key))
     RESULTS.mkdir(exist_ok=True)
     try:
@@ -111,10 +121,10 @@ def main():
         for number in range(1, args.repeat + 1):
             for version in args.versions:
                 print(f"{version}, {args.label} {number}")
-                results, stats = run_version(version, names, suppliers, mappings)
+                results, stats = run_version(version, names, suppliers, mappings, folder)
                 scored = score(results, key)
                 (RESULTS / f"{version}_{args.label}{number}.json").write_text(
-                    json.dumps({**stats, "score": scored, "results": results}, ensure_ascii=False, indent=1),
+                    json.dumps({**stats, "set": args.set, "score": scored, "results": results}, ensure_ascii=False, indent=1),
                     encoding="utf-8")
     except (db.DatabaseError, ModelError) as error:
         sys.exit(f"FAILED: {error}")

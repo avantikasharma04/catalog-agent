@@ -4,7 +4,7 @@ from statistics import median
 from pydantic import ValidationError
 
 from catalog import rules
-from catalog.extract import judge, read_table, read_text
+from catalog.extract import judge, read_table, read_text, skipped_lines
 from catalog.schema import Product
 
 OUTLIER_RATIO = 3
@@ -22,6 +22,8 @@ def build(record, judgment, supplier_id, supplier, source_numbers):
         "size_system": system, "currency": currency,
         "country_of_origin": rules.country(record["country_of_origin"]) or None, "care": record["care"] or None,
     }
+    if record.get("skipped"):
+        return data, {}, [problem("not_extracted", f"The file mentions this, but it was not read as a product: {record['skipped']}")]
     if record.get("broken"):
         return data, {}, [problem("unreadable_row", f"This line does not match the columns: {record['broken']}")]
     if record["unclear"]:
@@ -108,6 +110,7 @@ def process(parsed, supplier_id, supplier, mapping, model, earlier=()):
         records, numbers = read_table(parsed, mapping), None
     else:
         records = read_text(parsed, model, list(earlier))
+        records += skipped_lines(parsed.text, records)
         numbers = set(rules.numbers(parsed.text)) | {e["wholesale_price"] for e in earlier}
     judgments, origin, care = judge(records, parsed.notes, supplier, model)
     return assemble(records, judgments, origin, care, supplier_id, supplier, numbers)

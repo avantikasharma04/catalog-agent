@@ -1,4 +1,5 @@
 import json
+import re
 from typing import Literal
 
 from pydantic import BaseModel
@@ -105,9 +106,24 @@ def read_text(parsed, model, earlier):
     return [{**p.model_dump(), "section": ""} for p in answer.products]
 
 
+def skipped_lines(text, records):
+    skus = [r["supplier_sku"].upper() for r in records]
+    families = {match[0] for sku in skus if (match := re.match(r"[A-Z]+(?=-?[A-Z]*\d)", sku))}
+    skipped, seen = [], set()
+    for line in text.splitlines():
+        for code in re.findall(r"[A-Z]+-?[A-Z]*\d[A-Z0-9-]*", line.upper()):
+            code = code.strip("-")
+            family = re.match(r"[A-Z]+", code)[0]
+            if family in families and code not in seen and not any(sku.startswith(code) for sku in skus):
+                skipped.append({**dict.fromkeys(FIELDS, ""), "supplier_sku": code, "section": "", "unclear": "",
+                                "skipped": line.strip()})
+            seen.add(code)
+    return skipped
+
+
 def judge(records, notes, supplier, model):
     results, origin, care = {}, "", ""
-    readable = [(i, r) for i, r in enumerate(records) if not r.get("broken")]
+    readable = [(i, r) for i, r in enumerate(records) if not (r.get("broken") or r.get("skipped"))]
     for start in range(0, len(readable), BATCH):
         rows = [{"row": i, "description": r["description"], "color": r["color"], "fibers": r["fibers"],
                  "sizes": r["sizes"], "department": r["department"], "section": r["section"]}

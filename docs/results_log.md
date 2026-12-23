@@ -137,3 +137,14 @@ Known gap: the sage slip dress (LX204-SAG) was a draft from run 1 and now needs 
 Not measured: how long this takes a person, and whether care or origin ever differs between colors of one style. The page assumes it does not.
 
 Approving sets a product to Active in Shopify but adds it to no sales channel (Shopify shows Channels: 0), so shoppers cannot see it yet. The page used to say "live", which was wrong.
+
+## Before the final runs
+
+**Dec 23.** Changes since the last scored run. No prompt and no style guide wording changed.
+
+- **Files that arrive again.** Processing the corrected Ilex file would have sent all 18 products again and left its two old review items open. Rows are now compared with what the supplier sent before: 3 changed, 15 left alone, old items closed.
+- **Held products.** If a newer file has a problem with a product, the older draft cannot be approved until a person settles it.
+- **Abandoned drafts.** `tidy_store.py` lists drafts in Shopify that the catalog no longer has and asks before archiving them.
+- **Skipped products.** In emails, codes that appear in the text but not in the output now go to a person. A color listed without its own code can still be dropped unnoticed.
+- **36 new products** in `data/new_products/`, written after the style guide was frozen and committed with their key before any run. The author had already seen the earlier misses, so they are new to the system but not chosen by an outsider.
+- **Scoring is redone from saved output.** Corrections to the answer key apply to every saved run without calling the model again.

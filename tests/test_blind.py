@@ -29,6 +29,5 @@ def test_changes_are_found_without_being_told(tmp_path, monkeypatch):
     (originals / "a.csv").write_text("Ref,Trade\nBW1-A,£5\nBW1-B,£6\nBW1-C,£7\n", encoding="utf-8")
     (edited / "a.csv").write_text("Ref,Trade\nBW1-A,£5\nBW1-B,£600\nBW1-C,£7\n", encoding="utf-8")
     monkeypatch.setattr(blind, "ORIGINALS", originals)
-    monkeypatch.setattr(blind, "FOLDER", edited)
-    changes = blind.find_changes("a.csv")
+    changes = blind.find_changes("a.csv", edited)
     assert [(c["supplier_sku"], c["after"], c["known"]) for c in changes] == [("BW1-B", "BW1-B,£600", True)]

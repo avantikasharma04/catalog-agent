@@ -48,6 +48,7 @@ textarea { width:100%; margin-top:12px; padding:12px; font:14px/1.5 inherit; fon
 <body>
 <header>
   <h1>Linea catalog review</h1>
+  <p id="demo" class="muted" hidden>Demo with a made-up store and made-up products. Anyone can look around. Saving needs a login.</p>
   <nav role="tablist">
     <button role="tab" id="tab-review" aria-selected="true">Needs a fix</button>
     <button role="tab" id="tab-asks" aria-selected="false">Ask suppliers</button>
@@ -75,6 +76,7 @@ async function call(url, body) {
   const options = body === undefined ? {} : { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(body) };
   const response = await fetch(url, options);
   const answer = await response.json().catch(() => ({}));
+  if (response.status === 401) throw new Error("Anyone can look, but saving needs a login.");
   if (!response.ok) throw new Error(answer.detail || "Something went wrong");
   return answer;
 }
@@ -97,9 +99,10 @@ async function run(buttons, busy, work) {
   buttons[0].textContent = text;
 }
 
-const ready = () => state.products.filter(p => !p.published && !p.missing.length);
+const held = p => state.items.some(i => i.supplier === p.supplier && i.form.supplier_sku === p.sku);
+const ready = () => state.products.filter(p => !p.published && !p.missing.length && !held(p));
 const groupBy = (list, key) => Map.groupBy ? [...Map.groupBy(list, key)] : [...list.reduce((m, x) => m.set(key(x), [...(m.get(key(x)) || []), x]), new Map())];
-const waiting = () => groupBy(state.products.filter(p => p.missing.length), p => p.supplier);
+const waiting = () => groupBy(state.products.filter(p => p.missing.length && !held(p)), p => p.supplier);
 
 function showCounts() {
   document.getElementById("tab-review").textContent = `Needs a fix (${state.items.length})`;
@@ -179,6 +182,7 @@ function reviewCard(item) {
     ...hints, form, confirm, el("div", { className:"actions" }, approve, reject));
   const done = text => {
     state.items = state.items.filter(i => i !== item);
+    redraw("asks", "drafts");
     card.remove();
     showCounts();
     say(text);
@@ -191,8 +195,7 @@ function reviewCard(item) {
       input.nextElementSibling.textContent = problem;
     }
     if (!answer.ok) return say("Not saved yet. Fix the fields marked in red.");
-    state.products.push(answer.product);
-    redraw("asks", "drafts");
+    state.products = [...state.products.filter(p => p.id !== answer.product.id), answer.product];
     done(`${heading} saved as a draft at $${answer.product.price}.`);
   });
   reject.onclick = () => run([reject, approve], "Saving", async () => { await call(`/api/review/${item.id}/reject`, {}); done(`${heading} left out of the store.`); });
@@ -220,6 +223,7 @@ function draftTable() {
 
 async function load() {
   state = await call("/api/state");
+  document.getElementById("demo").hidden = !state.public;
   redraw("review", "asks", "drafts");
   say(`${state.products.filter(p => p.published).length} approved so far.`);
 }

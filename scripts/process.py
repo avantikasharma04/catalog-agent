@@ -40,17 +40,23 @@ def run_file(conn, name, suppliers, model):
     results = process(parsed, supplier_id, supplier, mapping, model, earlier)
     suggestions = suggest(results, model)
     file_id = db.save_file(conn, supplier_id, name, parsed.sha256)
-    for i, r in enumerate(results):
+    known = db.known_rows(conn, supplier_id)
+    fresh = [(i, r) for i, r in enumerate(results) if r["raw"] not in known.get(r["raw"]["supplier_sku"], [])]
+    for sku in {r["raw"]["supplier_sku"] for _, r in fresh}:
+        db.replace_open_items(conn, supplier_id, sku)
+    for i, r in fresh:
         sku = r["raw"]["supplier_sku"]
         if r["problems"]:
             db.save_review_item(conn, supplier_id, sku, file_id, r["raw"], r["data"], r["problems"],
                                 suggestions.get(i, []))
         else:
-            db.save_product(conn, supplier_id, sku, file_id, r["data"])
+            db.save_product(conn, supplier_id, sku, file_id, r["data"], r["raw"])
         db.save_trace(conn, "product", r, file_id=file_id, supplier_sku=sku)
     conn.commit()
-    review = sum(1 for r in results if r["problems"])
-    print(f"{name}: {len(results)} products, {len(results) - review} ready, {review} to review, "
+    review = sum(1 for _, r in fresh if r["problems"])
+    new = sum(1 for _, r in fresh if r["raw"]["supplier_sku"] not in known)
+    print(f"{name}: {new} new, {len(fresh) - new} changed, {len(results) - len(fresh)} unchanged. "
+          f"{len(fresh) - review} ready, {review} to review, "
           f"${model.total.cost_usd - before:.4f}", flush=True)
     return results
 
@@ -73,9 +79,10 @@ def main():
             if args.fresh:
                 db.clear_results(conn)
                 conn.commit()
+            scored_files = {row["file"] for row in key}
             for name in names:
                 outcome = run_file(conn, name, suppliers, model)
-                if outcome is not None:
+                if outcome is not None and name in scored_files:
                     results[name] = outcome
     except (db.DatabaseError, ModelError) as error:
         sys.exit(f"FAILED: {error}")

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import httpx
 from dotenv import load_dotenv
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse
 from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from pydantic import BaseModel
@@ -33,6 +33,12 @@ def person(credentials: HTTPBasicCredentials = Depends(login)):
     if not secrets.compare_digest(credentials.password.encode(), password.encode()):
         raise HTTPException(401, "Wrong password", {"WWW-Authenticate": "Basic"})
     return credentials.username or "reviewer"
+
+
+async def visitor(request: Request):
+    if os.environ.get("PUBLIC_VIEW") == "1":
+        return "visitor"
+    return person(await login(request))
 
 
 def shop():
@@ -95,23 +101,23 @@ def health():
 
 
 @app.get("/", response_class=HTMLResponse)
-def page(user: str = Depends(person)):
+def page(user: str = Depends(visitor)):
     return PAGE.read_text(encoding="utf-8")
 
 
 @app.get("/api/state")
-def state(user: str = Depends(person)):
+def state(user: str = Depends(visitor)):
     with database() as conn:
         items = [{
             "id": r["id"], "supplier": r["supplier_name"], "file": r["filename"],
-            "broken": r["raw"].get("broken", ""), "currency": SUPPLIERS[r["supplier_id"]]["currency"],
+            "broken": r["raw"].get("broken") or r["raw"].get("skipped", ""), "currency": SUPPLIERS[r["supplier_id"]]["currency"],
             "problems": [p["message"] for p in r["problems"]], "suggestions": r["suggestions"],
             "form": (form := review.form_values(r["raw"], r["data"])),
             "confirm_price": review.price_needs_confirming(form, form, r["problems"]),
         } for r in db.open_review_items(conn)]
         products = [store_row(r, r["supplier_name"]) for r in db.products_in_store(conn)]
         return {"items": items, "products": products,
-                "paths": rules.PATHS, "colors": rules.COLORS}
+                "public": user == "visitor", "paths": rules.PATHS, "colors": rules.COLORS}
 
 
 @app.post("/api/review/{item_id}/approve")
@@ -128,7 +134,9 @@ def approve(item_id: int, form: Form, user: str = Depends(person)):
         needs_confirming = review.price_needs_confirming(values, before, item["problems"])
         if needs_confirming and not form.price_confirmed:
             problems.setdefault("wholesale_price", "Tick the box once the supplier has confirmed this price")
-        if not problems and db.find_product(conn, supplier_id, data["supplier_sku"]):
+        existing = db.find_product(conn, supplier_id, data["supplier_sku"])
+        is_update = existing and existing["file_id"] != item["file_id"] and data["supplier_sku"] == item["supplier_sku"]
+        if not problems and existing and not is_update:
             problems["supplier_sku"] = "Another product already uses this SKU"
         if problems:
             return {"ok": False, "problems": problems}
@@ -136,7 +144,7 @@ def approve(item_id: int, form: Form, user: str = Depends(person)):
             draft = shop().save_draft(data, supplier["name"])
         except (ShopifyError, httpx.HTTPError) as error:
             raise HTTPException(502, f"Shopify refused it: {error}")
-        db.save_product(conn, supplier_id, data["supplier_sku"], item["file_id"], data)
+        db.save_product(conn, supplier_id, data["supplier_sku"], item["file_id"], data, item["raw"])
         saved = db.find_product(conn, supplier_id, data["supplier_sku"])
         db.mark_drafted(conn, saved["id"], draft["id"])
         db.close_review_item(conn, item_id, "resolved")
@@ -167,6 +175,8 @@ def publish(product_id: int, user: str = Depends(person)):
         product = db.lock_product(conn, product_id)
         if not product or product["status"] != "drafted":
             raise HTTPException(404, "Not waiting for approval")
+        if db.is_held(conn, product["supplier_id"], product["supplier_sku"]):
+            raise HTTPException(409, "A newer file has a problem with this product. Settle it under Needs a fix first")
         if details.missing(product["data"]):
             raise HTTPException(409, "Waiting for the supplier to send the missing details")
         try:

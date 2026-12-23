@@ -31,8 +31,9 @@ Every step of today's manual process, sorted into four buckets.
 2. New supplier: LLM proposes a column mapping, human approves once, mapping is saved and versioned.
 3. LLM extracts the judgment fields; code fills the rule-based fields.
 4. Code validates everything.
-5. Clean products go to Shopify as drafts. Failures go to the review queue with a reason.
-6. Human approves drafts and resolves queue items. Code publishes.
+5. Clean products go to Shopify as drafts. Failures go to the review queue with a reason and a suggested fix.
+6. Details a supplier never sent are grouped into one message per supplier.
+7. Human approves drafts and resolves queue items. Code marks them Active.
 
 ## Counts
 
