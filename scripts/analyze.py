@@ -21,9 +21,8 @@ def load(label):
 
 
 def spread(values):
-    low, high = min(values), max(values)
-    text = f"{mean(values):.1f}".removesuffix(".0")
-    return text if low == high else f"{text} ({low:.4g} to {high:.4g})"
+    middle, low, high = (f"{v:.1f}".removesuffix(".0") for v in (mean(values), min(values), max(values)))
+    return middle if low == high else f"{middle} ({low} to {high})"
 
 
 def table(header, rows):

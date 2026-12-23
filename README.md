@@ -36,8 +36,73 @@ The rule behind the design is **the model suggests, code checks, a person approv
 ## Results
 
 <!-- results start -->
-Run `python scripts/analyze.py final --readme` to fill this in.
+
+### The three versions
+
+Average, with the lowest and highest run in brackets.
+
+| 200 products | Rules only | Model for everything | Hybrid |
+|---|---|---|---|
+| Runs | 1 | 3 | 3 |
+| Products read | 142 | 200 | 200 |
+| Fully right, no person needed | 56 | 153 (150 to 155) | 162 (160 to 165) |
+| Passed with something wrong | 1 | 13.3 (10 to 15) | 12.7 (10 to 14) |
+| Of which price, size, fiber | 0 | 2 (0 to 3) | 0 |
+| Planted problems missed | 0 | 0 | 0 |
+| Clean products sent to review | 66 | 8.7 (5 to 11) | 0.3 (0 to 1) |
+| Cost, cents | 0 | 4.6 (4.5 to 4.7) | 3.3 |
+| Seconds | 0.1 | 173 (169.8 to 178.3) | 111.2 (107.7 to 114.1) |
+
+### Products it had never seen
+
+Written after the prompts and the style guide were frozen. No planted problems, so this only tests judgment.
+
+| 36 products | Model for everything | Hybrid |
+|---|---|---|
+| Runs | 3 | 3 |
+| Products read | 36 | 36 |
+| Fully right, no person needed | 28 (25 to 31) | 34.3 (34 to 35) |
+| Passed with something wrong | 2.7 (2 to 3) | 1.7 (1 to 2) |
+| Of which price, size, fiber | 0 | 0 |
+| Clean products sent to review | 5.3 (2 to 9) | 0 |
+| Cost, cents | 0.9 | 0.6 |
+| Seconds | 41.5 (40.1 to 42.6) | 26.7 (24.2 to 29.2) |
+
+### What goes wrong
+
+Hybrid, among products that passed without a person.
+
+| Cause | Products per run | Same product wrong in every run | Examples |
+|---|---|---|---|
+| Color choice | 7.0 | 5 | BW13-RAV, BW15-MOS, DH506-TAN, FJ-01-GLA |
+| Category choice | 5.7 | 4 | G-2003-DUN, G-2003-WEI, HS2203-MID, HS2203-PEO |
+
+### Does the model know when it is wrong?
+
+Hybrid. The lower of its category and color confidence, all runs together.
+
+| Confidence | Products | Wrong | Share wrong |
+|---|---|---|---|
+| 90 to 100 | 111 | 0 | 0% |
+| 80 to 89 | 217 | 5 | 2% |
+| 70 to 79 | 93 | 9 | 10% |
+| under 70 | 103 | 24 | 23% |
+
+Sending low-confidence products to a person, average per run:
+
+| Send everything under | Extra reviews | Wrong products caught |
+|---|---|---|
+| 60 | 17 | 6.7 of 12.7 |
+| 70 | 34 | 8.0 of 12.7 |
+| 75 | 51 | 9.7 of 12.7 |
+| 80 | 65 | 11.0 of 12.7 |
+| 90 | 138 | 12.7 of 12.7 |
+
 <!-- results end -->
+
+**How I read this.** On category and color, the hybrid and the model on its own make about the same number of mistakes. The difference is elsewhere. In two of its three runs the model gave a men's polo an XXL that the supplier does not make, in all three colors, and passed it. The hybrid reads sizes with code, so it passed no wrong size, price or fiber. It also sent far fewer good products to a person, cost about 28% less and finished about 36% sooner.
+
+Not every extra review from the model was silly. It asked whether a balloon-sleeve top is jersey or woven, which the file never says and which decides the category.
 
 **Blind test.** I broke lines in a supplier file without telling anyone what I had changed. The first time, the hybrid caught **0 of 4** and the model-only version caught 4 of 4. The first failure below explains why.
 

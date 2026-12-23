@@ -1,0 +1,2265 @@
+{
+ "cost_usd": 0.0062337,
+ "calls": 4,
+ "seconds": 29.2,
+ "workers": 2,
+ "set": "new",
+ "score": {
+  "products": 36,
+  "fields": {
+   "department": {
+    "right": 36
+   },
+   "category": {
+    "right": 36
+   },
+   "subcategory": {
+    "right": 34,
+    "wrong": 2
+   },
+   "color_family": {
+    "right": 36
+   },
+   "sizes": {
+    "right": 36
+   },
+   "us_sizes": {
+    "right": 36
+   },
+   "fibers": {
+    "right": 36
+   },
+   "wholesale_price": {
+    "right": 36
+   },
+   "currency": {
+    "right": 36
+   },
+   "retail_price_usd": {
+    "right": 36
+   },
+   "country_of_origin": {
+    "right": 36
+   },
+   "care": {
+    "right": 36
+   }
+  },
+  "outcome": {
+   "clean_passed": 36,
+   "fully_right": 34
+  },
+  "misses": [
+   [
+    "S10_juno_aw27.txt",
+    "JB-W10-BLA",
+    "subcategory",
+    "Knitwear",
+    "T-Shirts"
+   ],
+   [
+    "S10_juno_aw27.txt",
+    "JB-W10-COR",
+    "subcategory",
+    "Knitwear",
+    "T-Shirts"
+   ]
+  ]
+ },
+ "results": {
+  "S02_brightwell_aw27.csv": [
+   {
+    "raw": {
+     "supplier_sku": "BW20-MER",
+     "description": "Wool mix skater skirt",
+     "department": "",
+     "color": "Merlot",
+     "sizes": "8/10/12/14/16",
+     "fibers": "60% wool 40% polyester",
+     "wholesale_price": "£29.00",
+     "country_of_origin": "",
+     "care": "",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S02",
+     "supplier_sku": "BW20-MER",
+     "title": "Wool Mix Skater Skirt",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Skirts",
+     "supplier_color": "Merlot",
+     "color_name": "Merlot",
+     "color_family": "Red",
+     "size_system": "UK",
+     "sizes": [
+      "8",
+      "10",
+      "12",
+      "14",
+      "16"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "wool",
+       "percent": 60.0
+      },
+      {
+       "fiber": "polyester",
+       "percent": 40.0
+      }
+     ],
+     "wholesale_price": 29.0,
+     "currency": "GBP",
+     "retail_price_usd": 78.0,
+     "country_of_origin": null,
+     "care": null
+    },
+    "confidence": {
+     "title": 90,
+     "path": 80,
+     "color_family": 75,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW20-CHA",
+     "description": "Wool mix skater skirt",
+     "department": "",
+     "color": "Charcoal",
+     "sizes": "8/10/12/14/16",
+     "fibers": "60% wool 40% polyester",
+     "wholesale_price": "£29.00",
+     "country_of_origin": "",
+     "care": "",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S02",
+     "supplier_sku": "BW20-CHA",
+     "title": "Wool Mix Skater Skirt",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Skirts",
+     "supplier_color": "Charcoal",
+     "color_name": "Charcoal",
+     "color_family": "Grey",
+     "size_system": "UK",
+     "sizes": [
+      "8",
+      "10",
+      "12",
+      "14",
+      "16"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "wool",
+       "percent": 60.0
+      },
+      {
+       "fiber": "polyester",
+       "percent": 40.0
+      }
+     ],
+     "wholesale_price": 29.0,
+     "currency": "GBP",
+     "retail_price_usd": 78.0,
+     "country_of_origin": null,
+     "care": null
+    },
+    "confidence": {
+     "title": 90,
+     "path": 80,
+     "color_family": 85,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW21-CIN",
+     "description": "Cord pinafore dress, short",
+     "department": "",
+     "color": "Cinnamon",
+     "sizes": "6/8/10/12/14",
+     "fibers": "100% cotton",
+     "wholesale_price": "£34.00",
+     "country_of_origin": "",
+     "care": "",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S02",
+     "supplier_sku": "BW21-CIN",
+     "title": "Cord Pinafore Dress",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Mini",
+     "supplier_color": "Cinnamon",
+     "color_name": "Cinnamon",
+     "color_family": "Brown",
+     "size_system": "UK",
+     "sizes": [
+      "6",
+      "8",
+      "10",
+      "12",
+      "14"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 34.0,
+     "currency": "GBP",
+     "retail_price_usd": 98.0,
+     "country_of_origin": null,
+     "care": null
+    },
+    "confidence": {
+     "title": 90,
+     "path": 70,
+     "color_family": 65,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW21-DAR",
+     "description": "Cord pinafore dress, short",
+     "department": "",
+     "color": "Dark Teal",
+     "sizes": "6/8/10/12/14",
+     "fibers": "100% cotton",
+     "wholesale_price": "£34.00",
+     "country_of_origin": "",
+     "care": "",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S02",
+     "supplier_sku": "BW21-DAR",
+     "title": "Cord Pinafore Dress",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Mini",
+     "supplier_color": "Dark Teal",
+     "color_name": "Dark Teal",
+     "color_family": "Green",
+     "size_system": "UK",
+     "sizes": [
+      "6",
+      "8",
+      "10",
+      "12",
+      "14"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 34.0,
+     "currency": "GBP",
+     "retail_price_usd": 98.0,
+     "country_of_origin": null,
+     "care": null
+    },
+    "confidence": {
+     "title": 90,
+     "path": 70,
+     "color_family": 50,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW22-SAP",
+     "description": "Satin shirt",
+     "department": "",
+     "color": "Sapphire",
+     "sizes": "8/10/12/14/16",
+     "fibers": "100% polyester",
+     "wholesale_price": "£22.50",
+     "country_of_origin": "",
+     "care": "",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S02",
+     "supplier_sku": "BW22-SAP",
+     "title": "Satin Shirt",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Shirts",
+     "supplier_color": "Sapphire",
+     "color_name": "Sapphire",
+     "color_family": "Blue",
+     "size_system": "UK",
+     "sizes": [
+      "8",
+      "10",
+      "12",
+      "14",
+      "16"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyester",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 22.5,
+     "currency": "GBP",
+     "retail_price_usd": 58.0,
+     "country_of_origin": null,
+     "care": null
+    },
+    "confidence": {
+     "title": 90,
+     "path": 75,
+     "color_family": 85,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW22-PEA",
+     "description": "Satin shirt",
+     "department": "",
+     "color": "Pearl",
+     "sizes": "8/10/12/14/16",
+     "fibers": "100% polyester",
+     "wholesale_price": "£22.50",
+     "country_of_origin": "",
+     "care": "",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S02",
+     "supplier_sku": "BW22-PEA",
+     "title": "Satin Shirt",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Shirts",
+     "supplier_color": "Pearl",
+     "color_name": "Pearl",
+     "color_family": "Ivory",
+     "size_system": "UK",
+     "sizes": [
+      "8",
+      "10",
+      "12",
+      "14",
+      "16"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyester",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 22.5,
+     "currency": "GBP",
+     "retail_price_usd": 58.0,
+     "country_of_origin": null,
+     "care": null
+    },
+    "confidence": {
+     "title": 90,
+     "path": 75,
+     "color_family": 50,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW23-PEW",
+     "description": "Quilted longline coat",
+     "department": "",
+     "color": "Pewter",
+     "sizes": "8/10/12/14/16/18",
+     "fibers": "100% polyamide",
+     "wholesale_price": "£61.00",
+     "country_of_origin": "",
+     "care": "",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S02",
+     "supplier_sku": "BW23-PEW",
+     "title": "Quilted Longline Coat",
+     "department": "women",
+     "category": "Outerwear",
+     "subcategory": "Coats",
+     "supplier_color": "Pewter",
+     "color_name": "Pewter",
+     "color_family": "Grey",
+     "size_system": "UK",
+     "sizes": [
+      "8",
+      "10",
+      "12",
+      "14",
+      "16",
+      "18"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12",
+      "14"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyamide",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 61.0,
+     "currency": "GBP",
+     "retail_price_usd": 168.0,
+     "country_of_origin": null,
+     "care": null
+    },
+    "confidence": {
+     "title": 90,
+     "path": 90,
+     "color_family": 75,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW23-PIN",
+     "description": "Quilted longline coat",
+     "department": "",
+     "color": "Pine",
+     "sizes": "8/10/12/14/16/18",
+     "fibers": "100% polyamide",
+     "wholesale_price": "£61.00",
+     "country_of_origin": "",
+     "care": "",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S02",
+     "supplier_sku": "BW23-PIN",
+     "title": "Quilted Longline Coat",
+     "department": "women",
+     "category": "Outerwear",
+     "subcategory": "Coats",
+     "supplier_color": "Pine",
+     "color_name": "Pine",
+     "color_family": "Green",
+     "size_system": "UK",
+     "sizes": [
+      "8",
+      "10",
+      "12",
+      "14",
+      "16",
+      "18"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12",
+      "14"
+     ],
+     "fibers": [
+      {
+       "fiber": "polyamide",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 61.0,
+     "currency": "GBP",
+     "retail_price_usd": 168.0,
+     "country_of_origin": null,
+     "care": null
+    },
+    "confidence": {
+     "title": 90,
+     "path": 90,
+     "color_family": 70,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW24-DAR",
+     "description": "Bootcut jean",
+     "department": "",
+     "color": "Dark Indigo",
+     "sizes": "6/8/10/12/14/16",
+     "fibers": "98% cotton 2% elastane",
+     "wholesale_price": "£25.00",
+     "country_of_origin": "",
+     "care": "",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S02",
+     "supplier_sku": "BW24-DAR",
+     "title": "Bootcut Jeans",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Jeans",
+     "supplier_color": "Dark Indigo",
+     "color_name": "Dark Indigo",
+     "color_family": "Navy",
+     "size_system": "UK",
+     "sizes": [
+      "6",
+      "8",
+      "10",
+      "12",
+      "14",
+      "16"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 98.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 2.0
+      }
+     ],
+     "wholesale_price": 25.0,
+     "currency": "GBP",
+     "retail_price_usd": 68.0,
+     "country_of_origin": null,
+     "care": null
+    },
+    "confidence": {
+     "title": 92,
+     "path": 95,
+     "color_family": 80,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW24-GRE",
+     "description": "Bootcut jean",
+     "department": "",
+     "color": "Grey Wash",
+     "sizes": "6/8/10/12/14/16",
+     "fibers": "98% cotton 2% elastane",
+     "wholesale_price": "£25.00",
+     "country_of_origin": "",
+     "care": "",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S02",
+     "supplier_sku": "BW24-GRE",
+     "title": "Bootcut Jeans",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Jeans",
+     "supplier_color": "Grey Wash",
+     "color_name": "Grey Wash",
+     "color_family": "Grey",
+     "size_system": "UK",
+     "sizes": [
+      "6",
+      "8",
+      "10",
+      "12",
+      "14",
+      "16"
+     ],
+     "us_sizes": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 98.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 2.0
+      }
+     ],
+     "wholesale_price": 25.0,
+     "currency": "GBP",
+     "retail_price_usd": 68.0,
+     "country_of_origin": null,
+     "care": null
+    },
+    "confidence": {
+     "title": 92,
+     "path": 95,
+     "color_family": 70,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW25-COC",
+     "description": "High neck jersey top",
+     "department": "",
+     "color": "Cocoa",
+     "sizes": "8/10/12/14/16",
+     "fibers": "95% viscose 5% elastane",
+     "wholesale_price": "£12.00",
+     "country_of_origin": "",
+     "care": "",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S02",
+     "supplier_sku": "BW25-COC",
+     "title": "High Neck Jersey Top",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "T-Shirts",
+     "supplier_color": "Cocoa",
+     "color_name": "Cocoa",
+     "color_family": "Brown",
+     "size_system": "UK",
+     "sizes": [
+      "8",
+      "10",
+      "12",
+      "14",
+      "16"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "viscose",
+       "percent": 95.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 5.0
+      }
+     ],
+     "wholesale_price": 12.0,
+     "currency": "GBP",
+     "retail_price_usd": 38.0,
+     "country_of_origin": null,
+     "care": null
+    },
+    "confidence": {
+     "title": 90,
+     "path": 60,
+     "color_family": 70,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "BW25-LEO",
+     "description": "High neck jersey top",
+     "department": "",
+     "color": "Leopard",
+     "sizes": "8/10/12/14/16",
+     "fibers": "95% viscose 5% elastane",
+     "wholesale_price": "£12.00",
+     "country_of_origin": "",
+     "care": "",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S02",
+     "supplier_sku": "BW25-LEO",
+     "title": "High Neck Jersey Top",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "T-Shirts",
+     "supplier_color": "Leopard",
+     "color_name": "Leopard",
+     "color_family": "Multi",
+     "size_system": "UK",
+     "sizes": [
+      "8",
+      "10",
+      "12",
+      "14",
+      "16"
+     ],
+     "us_sizes": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "fibers": [
+      {
+       "fiber": "viscose",
+       "percent": 95.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 5.0
+      }
+     ],
+     "wholesale_price": 12.0,
+     "currency": "GBP",
+     "retail_price_usd": 38.0,
+     "country_of_origin": null,
+     "care": null
+    },
+    "confidence": {
+     "title": 90,
+     "path": 60,
+     "color_family": 90,
+     "fibers": 95
+    },
+    "problems": []
+   }
+  ],
+  "S06_fjordline_aw27.xlsx": [
+   {
+    "raw": {
+     "supplier_sku": "FJ-10-CRA",
+     "description": "Roll neck jumper",
+     "department": "W",
+     "color": "Cranberry",
+     "sizes": "XS/S/M/L",
+     "fibers": "80% wool 20% polyamide",
+     "wholesale_price": "39",
+     "country_of_origin": "Lithuania",
+     "care": "Hand wash cold",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S06",
+     "supplier_sku": "FJ-10-CRA",
+     "title": "Roll Neck Jumper",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "supplier_color": "Cranberry",
+     "color_name": "Cranberry",
+     "color_family": "Red",
+     "size_system": "letter",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "wool",
+       "percent": 80.0
+      },
+      {
+       "fiber": "polyamide",
+       "percent": 20.0
+      }
+     ],
+     "wholesale_price": 39.0,
+     "currency": "EUR",
+     "retail_price_usd": 88.0,
+     "country_of_origin": "Lithuania",
+     "care": "Hand wash cold"
+    },
+    "confidence": {
+     "title": 90,
+     "path": 92,
+     "color_family": 75,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "FJ-10-CRE",
+     "description": "Roll neck jumper",
+     "department": "W",
+     "color": "Cream",
+     "sizes": "XS/S/M/L",
+     "fibers": "80% wool 20% polyamide",
+     "wholesale_price": "39",
+     "country_of_origin": "Lithuania",
+     "care": "Hand wash cold",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S06",
+     "supplier_sku": "FJ-10-CRE",
+     "title": "Roll Neck Jumper",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "supplier_color": "Cream",
+     "color_name": "Cream",
+     "color_family": "Ivory",
+     "size_system": "letter",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "wool",
+       "percent": 80.0
+      },
+      {
+       "fiber": "polyamide",
+       "percent": 20.0
+      }
+     ],
+     "wholesale_price": 39.0,
+     "currency": "EUR",
+     "retail_price_usd": 88.0,
+     "country_of_origin": "Lithuania",
+     "care": "Hand wash cold"
+    },
+    "confidence": {
+     "title": 90,
+     "path": 92,
+     "color_family": 70,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "FJ-11-NAV",
+     "description": "Fisherman rib cardigan",
+     "department": "M",
+     "color": "Navy Marl",
+     "sizes": "S/M/L/XL/XXL",
+     "fibers": "100% wool",
+     "wholesale_price": "58",
+     "country_of_origin": "Lithuania",
+     "care": "Hand wash cold",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S06",
+     "supplier_sku": "FJ-11-NAV",
+     "title": "Fisherman Rib Cardigan",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "supplier_color": "Navy Marl",
+     "color_name": "Navy Marl",
+     "color_family": "Navy",
+     "size_system": "letter",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "wool",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 58.0,
+     "currency": "EUR",
+     "retail_price_usd": 138.0,
+     "country_of_origin": "Lithuania",
+     "care": "Hand wash cold"
+    },
+    "confidence": {
+     "title": 92,
+     "path": 94,
+     "color_family": 75,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "FJ-11-MOS",
+     "description": "Fisherman rib cardigan",
+     "department": "M",
+     "color": "Moss",
+     "sizes": "S/M/L/XL/XXL",
+     "fibers": "100% wool",
+     "wholesale_price": "58",
+     "country_of_origin": "Lithuania",
+     "care": "Hand wash cold",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S06",
+     "supplier_sku": "FJ-11-MOS",
+     "title": "Fisherman Rib Cardigan",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "supplier_color": "Moss",
+     "color_name": "Moss",
+     "color_family": "Green",
+     "size_system": "letter",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "wool",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 58.0,
+     "currency": "EUR",
+     "retail_price_usd": 138.0,
+     "country_of_origin": "Lithuania",
+     "care": "Hand wash cold"
+    },
+    "confidence": {
+     "title": 92,
+     "path": 94,
+     "color_family": 70,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "FJ-12-CAM",
+     "description": "V-neck knitted vest",
+     "department": "M",
+     "color": "Camel",
+     "sizes": "S/M/L/XL",
+     "fibers": "70% wool 30% acrylic",
+     "wholesale_price": "31",
+     "country_of_origin": "Lithuania",
+     "care": "Hand wash cold",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S06",
+     "supplier_sku": "FJ-12-CAM",
+     "title": "Knitted V-Neck Vest",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "supplier_color": "Camel",
+     "color_name": "Camel",
+     "color_family": "Beige",
+     "size_system": "letter",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "wool",
+       "percent": 70.0
+      },
+      {
+       "fiber": "acrylic",
+       "percent": 30.0
+      }
+     ],
+     "wholesale_price": 31.0,
+     "currency": "EUR",
+     "retail_price_usd": 78.0,
+     "country_of_origin": "Lithuania",
+     "care": "Hand wash cold"
+    },
+    "confidence": {
+     "title": 88,
+     "path": 90,
+     "color_family": 80,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "FJ-12-BLA",
+     "description": "V-neck knitted vest",
+     "department": "M",
+     "color": "Black",
+     "sizes": "S/M/L/XL",
+     "fibers": "70% wool 30% acrylic",
+     "wholesale_price": "31",
+     "country_of_origin": "Lithuania",
+     "care": "Hand wash cold",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S06",
+     "supplier_sku": "FJ-12-BLA",
+     "title": "Knitted V-Neck Vest",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "supplier_color": "Black",
+     "color_name": "Black",
+     "color_family": "Black",
+     "size_system": "letter",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "wool",
+       "percent": 70.0
+      },
+      {
+       "fiber": "acrylic",
+       "percent": 30.0
+      }
+     ],
+     "wholesale_price": 31.0,
+     "currency": "EUR",
+     "retail_price_usd": 78.0,
+     "country_of_origin": "Lithuania",
+     "care": "Hand wash cold"
+    },
+    "confidence": {
+     "title": 88,
+     "path": 90,
+     "color_family": 95,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "FJ-13-LIL",
+     "description": "Knit mini dress",
+     "department": "W",
+     "color": "Lilac",
+     "sizes": "XS/S/M/L",
+     "fibers": "80% viscose 20% polyamide",
+     "wholesale_price": "42",
+     "country_of_origin": "Lithuania",
+     "care": "Machine wash cold",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S06",
+     "supplier_sku": "FJ-13-LIL",
+     "title": "Knit Mini Dress",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Mini",
+     "supplier_color": "Lilac",
+     "color_name": "Lilac",
+     "color_family": "Purple",
+     "size_system": "letter",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "viscose",
+       "percent": 80.0
+      },
+      {
+       "fiber": "polyamide",
+       "percent": 20.0
+      }
+     ],
+     "wholesale_price": 42.0,
+     "currency": "EUR",
+     "retail_price_usd": 98.0,
+     "country_of_origin": "Lithuania",
+     "care": "Machine wash cold"
+    },
+    "confidence": {
+     "title": 92,
+     "path": 85,
+     "color_family": 80,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "FJ-13-GRA",
+     "description": "Knit mini dress",
+     "department": "W",
+     "color": "Graphite",
+     "sizes": "XS/S/M/L",
+     "fibers": "80% viscose 20% polyamide",
+     "wholesale_price": "42",
+     "country_of_origin": "Lithuania",
+     "care": "Machine wash cold",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S06",
+     "supplier_sku": "FJ-13-GRA",
+     "title": "Knit Mini Dress",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Mini",
+     "supplier_color": "Graphite",
+     "color_name": "Graphite",
+     "color_family": "Grey",
+     "size_system": "letter",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "viscose",
+       "percent": 80.0
+      },
+      {
+       "fiber": "polyamide",
+       "percent": 20.0
+      }
+     ],
+     "wholesale_price": 42.0,
+     "currency": "EUR",
+     "retail_price_usd": 98.0,
+     "country_of_origin": "Lithuania",
+     "care": "Machine wash cold"
+    },
+    "confidence": {
+     "title": 92,
+     "path": 85,
+     "color_family": 75,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "FJ-14-BUT",
+     "description": "Cropped cable cardi",
+     "department": "W",
+     "color": "Butter",
+     "sizes": "XS/S/M/L/XL",
+     "fibers": "60% cotton 40% acrylic",
+     "wholesale_price": "36",
+     "country_of_origin": "Lithuania",
+     "care": "Machine wash cold",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S06",
+     "supplier_sku": "FJ-14-BUT",
+     "title": "Cropped Cable Cardigan",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "supplier_color": "Butter",
+     "color_name": "Butter",
+     "color_family": "Yellow",
+     "size_system": "letter",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 60.0
+      },
+      {
+       "fiber": "acrylic",
+       "percent": 40.0
+      }
+     ],
+     "wholesale_price": 36.0,
+     "currency": "EUR",
+     "retail_price_usd": 88.0,
+     "country_of_origin": "Lithuania",
+     "care": "Machine wash cold"
+    },
+    "confidence": {
+     "title": 90,
+     "path": 92,
+     "color_family": 75,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "FJ-14-RUS",
+     "description": "Cropped cable cardi",
+     "department": "W",
+     "color": "Rust",
+     "sizes": "XS/S/M/L/XL",
+     "fibers": "60% cotton 40% acrylic",
+     "wholesale_price": "36",
+     "country_of_origin": "Lithuania",
+     "care": "Machine wash cold",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S06",
+     "supplier_sku": "FJ-14-RUS",
+     "title": "Cropped Cable Cardigan",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "supplier_color": "Rust",
+     "color_name": "Rust",
+     "color_family": "Orange",
+     "size_system": "letter",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 60.0
+      },
+      {
+       "fiber": "acrylic",
+       "percent": 40.0
+      }
+     ],
+     "wholesale_price": 36.0,
+     "currency": "EUR",
+     "retail_price_usd": 88.0,
+     "country_of_origin": "Lithuania",
+     "care": "Machine wash cold"
+    },
+    "confidence": {
+     "title": 90,
+     "path": 92,
+     "color_family": 60,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "FJ-15-BLU",
+     "description": "Fair isle crew",
+     "department": "M",
+     "color": "Blue Pattern",
+     "sizes": "M/L/XL/XXL",
+     "fibers": "100% wool",
+     "wholesale_price": "47",
+     "country_of_origin": "Lithuania",
+     "care": "Hand wash cold",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S06",
+     "supplier_sku": "FJ-15-BLU",
+     "title": "Fair Isle Crew Neck Jumper",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "supplier_color": "Blue Pattern",
+     "color_name": "Blue Pattern",
+     "color_family": "Multi",
+     "size_system": "letter",
+     "sizes": [
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "wool",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 47.0,
+     "currency": "EUR",
+     "retail_price_usd": 108.0,
+     "country_of_origin": "Lithuania",
+     "care": "Hand wash cold"
+    },
+    "confidence": {
+     "title": 90,
+     "path": 93,
+     "color_family": 90,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "FJ-15-RED",
+     "description": "Fair isle crew",
+     "department": "M",
+     "color": "Red Pattern",
+     "sizes": "M/L/XL/XXL",
+     "fibers": "100% wool",
+     "wholesale_price": "47",
+     "country_of_origin": "Lithuania",
+     "care": "Hand wash cold",
+     "section": "",
+     "unclear": ""
+    },
+    "data": {
+     "supplier_id": "S06",
+     "supplier_sku": "FJ-15-RED",
+     "title": "Fair Isle Crew Neck Jumper",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "supplier_color": "Red Pattern",
+     "color_name": "Red Pattern",
+     "color_family": "Multi",
+     "size_system": "letter",
+     "sizes": [
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "wool",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 47.0,
+     "currency": "EUR",
+     "retail_price_usd": 108.0,
+     "country_of_origin": "Lithuania",
+     "care": "Hand wash cold"
+    },
+    "confidence": {
+     "title": 90,
+     "path": 93,
+     "color_family": 90,
+     "fibers": 95
+    },
+    "problems": []
+   }
+  ],
+  "S10_juno_aw27.txt": [
+   {
+    "raw": {
+     "supplier_sku": "JB-M10-NAV",
+     "description": "fleece jogger, full length",
+     "department": "MEN",
+     "color": "navy",
+     "sizes": "S,M,L,XL",
+     "fibers": "80 cotton 20 polyester",
+     "wholesale_price": "14.00",
+     "country_of_origin": "India",
+     "care": "machine wash cold",
+     "unclear": "",
+     "section": ""
+    },
+    "data": {
+     "supplier_id": "S10",
+     "supplier_sku": "JB-M10-NAV",
+     "title": "Fleece Jogger Trousers",
+     "department": "men",
+     "category": "Bottoms",
+     "subcategory": "Trousers",
+     "supplier_color": "navy",
+     "color_name": "Navy",
+     "color_family": "Navy",
+     "size_system": "letter",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 80.0
+      },
+      {
+       "fiber": "polyester",
+       "percent": 20.0
+      }
+     ],
+     "wholesale_price": 14.0,
+     "currency": "USD",
+     "retail_price_usd": 28.0,
+     "country_of_origin": "India",
+     "care": "machine wash cold"
+    },
+    "confidence": {
+     "title": 85,
+     "path": 85,
+     "color_family": 95,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-M10-HEA",
+     "description": "fleece jogger, full length",
+     "department": "MEN",
+     "color": "heather grey",
+     "sizes": "S,M,L,XL",
+     "fibers": "80 cotton 20 polyester",
+     "wholesale_price": "14.00",
+     "country_of_origin": "India",
+     "care": "machine wash cold",
+     "unclear": "",
+     "section": ""
+    },
+    "data": {
+     "supplier_id": "S10",
+     "supplier_sku": "JB-M10-HEA",
+     "title": "Fleece Jogger Trousers",
+     "department": "men",
+     "category": "Bottoms",
+     "subcategory": "Trousers",
+     "supplier_color": "heather grey",
+     "color_name": "Heather Grey",
+     "color_family": "Grey",
+     "size_system": "letter",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 80.0
+      },
+      {
+       "fiber": "polyester",
+       "percent": 20.0
+      }
+     ],
+     "wholesale_price": 14.0,
+     "currency": "USD",
+     "retail_price_usd": 28.0,
+     "country_of_origin": "India",
+     "care": "machine wash cold"
+    },
+    "confidence": {
+     "title": 85,
+     "path": 85,
+     "color_family": 90,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-M11-FOR",
+     "description": "pocket tee",
+     "department": "MEN",
+     "color": "forest",
+     "sizes": "S,M,L,XL,XXL",
+     "fibers": "100 cotton",
+     "wholesale_price": "7.00",
+     "country_of_origin": "India",
+     "care": "machine wash cold",
+     "unclear": "",
+     "section": ""
+    },
+    "data": {
+     "supplier_id": "S10",
+     "supplier_sku": "JB-M11-FOR",
+     "title": "Pocket T-Shirt",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "T-Shirts",
+     "supplier_color": "forest",
+     "color_name": "Forest",
+     "color_family": "Green",
+     "size_system": "letter",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 7.0,
+     "currency": "USD",
+     "retail_price_usd": 18.0,
+     "country_of_origin": "India",
+     "care": "machine wash cold"
+    },
+    "confidence": {
+     "title": 90,
+     "path": 90,
+     "color_family": 85,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-M11-BON",
+     "description": "pocket tee",
+     "department": "MEN",
+     "color": "bone",
+     "sizes": "S,M,L,XL,XXL",
+     "fibers": "100 cotton",
+     "wholesale_price": "7.00",
+     "country_of_origin": "India",
+     "care": "machine wash cold",
+     "unclear": "",
+     "section": ""
+    },
+    "data": {
+     "supplier_id": "S10",
+     "supplier_sku": "JB-M11-BON",
+     "title": "Pocket T-Shirt",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "T-Shirts",
+     "supplier_color": "bone",
+     "color_name": "Bone",
+     "color_family": "Ivory",
+     "size_system": "letter",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 7.0,
+     "currency": "USD",
+     "retail_price_usd": 18.0,
+     "country_of_origin": "India",
+     "care": "machine wash cold"
+    },
+    "confidence": {
+     "title": 90,
+     "path": 90,
+     "color_family": 65,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-M12-MAR",
+     "description": "henley, long sleeve",
+     "department": "MEN",
+     "color": "maroon",
+     "sizes": "S,M,L,XL",
+     "fibers": "60 cotton 40 polyester",
+     "wholesale_price": "10.50",
+     "country_of_origin": "India",
+     "care": "machine wash cold",
+     "unclear": "",
+     "section": ""
+    },
+    "data": {
+     "supplier_id": "S10",
+     "supplier_sku": "JB-M12-MAR",
+     "title": "Long Sleeve Henley Top",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "T-Shirts",
+     "supplier_color": "maroon",
+     "color_name": "Maroon",
+     "color_family": "Red",
+     "size_system": "letter",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 60.0
+      },
+      {
+       "fiber": "polyester",
+       "percent": 40.0
+      }
+     ],
+     "wholesale_price": 10.5,
+     "currency": "USD",
+     "retail_price_usd": 28.0,
+     "country_of_origin": "India",
+     "care": "machine wash cold"
+    },
+    "confidence": {
+     "title": 85,
+     "path": 55,
+     "color_family": 85,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-M12-CHA",
+     "description": "henley, long sleeve",
+     "department": "MEN",
+     "color": "charcoal",
+     "sizes": "S,M,L,XL",
+     "fibers": "60 cotton 40 polyester",
+     "wholesale_price": "10.50",
+     "country_of_origin": "India",
+     "care": "machine wash cold",
+     "unclear": "",
+     "section": ""
+    },
+    "data": {
+     "supplier_id": "S10",
+     "supplier_sku": "JB-M12-CHA",
+     "title": "Long Sleeve Henley Top",
+     "department": "men",
+     "category": "Tops",
+     "subcategory": "T-Shirts",
+     "supplier_color": "charcoal",
+     "color_name": "Charcoal",
+     "color_family": "Grey",
+     "size_system": "letter",
+     "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 60.0
+      },
+      {
+       "fiber": "polyester",
+       "percent": 40.0
+      }
+     ],
+     "wholesale_price": 10.5,
+     "currency": "USD",
+     "retail_price_usd": 28.0,
+     "country_of_origin": "India",
+     "care": "machine wash cold"
+    },
+    "confidence": {
+     "title": 85,
+     "path": 55,
+     "color_family": 85,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-W10-BLA",
+     "description": "ribbed tank",
+     "department": "WOMEN",
+     "color": "black",
+     "sizes": "XS,S,M,L",
+     "fibers": "95 cotton 5 spandex",
+     "wholesale_price": "6.00",
+     "country_of_origin": "India",
+     "care": "machine wash cold",
+     "unclear": "",
+     "section": ""
+    },
+    "data": {
+     "supplier_id": "S10",
+     "supplier_sku": "JB-W10-BLA",
+     "title": "Ribbed Tank Top",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "supplier_color": "black",
+     "color_name": "Black",
+     "color_family": "Black",
+     "size_system": "letter",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 95.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 5.0
+      }
+     ],
+     "wholesale_price": 6.0,
+     "currency": "USD",
+     "retail_price_usd": 18.0,
+     "country_of_origin": "India",
+     "care": "machine wash cold"
+    },
+    "confidence": {
+     "title": 90,
+     "path": 75,
+     "color_family": 98,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-W10-COR",
+     "description": "ribbed tank",
+     "department": "WOMEN",
+     "color": "coral",
+     "sizes": "XS,S,M,L",
+     "fibers": "95 cotton 5 spandex",
+     "wholesale_price": "6.00",
+     "country_of_origin": "India",
+     "care": "machine wash cold",
+     "unclear": "",
+     "section": ""
+    },
+    "data": {
+     "supplier_id": "S10",
+     "supplier_sku": "JB-W10-COR",
+     "title": "Ribbed Tank Top",
+     "department": "women",
+     "category": "Tops",
+     "subcategory": "Knitwear",
+     "supplier_color": "coral",
+     "color_name": "Coral",
+     "color_family": "Orange",
+     "size_system": "letter",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 95.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 5.0
+      }
+     ],
+     "wholesale_price": 6.0,
+     "currency": "USD",
+     "retail_price_usd": 18.0,
+     "country_of_origin": "India",
+     "care": "machine wash cold"
+    },
+    "confidence": {
+     "title": 90,
+     "path": 75,
+     "color_family": 70,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-W11-NAV",
+     "description": "tee dress, midi",
+     "department": "WOMEN",
+     "color": "navy stripe",
+     "sizes": "XS,S,M,L,XL",
+     "fibers": "100 cotton",
+     "wholesale_price": "13.00",
+     "country_of_origin": "India",
+     "care": "machine wash cold",
+     "unclear": "",
+     "section": ""
+    },
+    "data": {
+     "supplier_id": "S10",
+     "supplier_sku": "JB-W11-NAV",
+     "title": "Midi T-Shirt Dress",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Midi",
+     "supplier_color": "navy stripe",
+     "color_name": "Navy Stripe",
+     "color_family": "Multi",
+     "size_system": "letter",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 13.0,
+     "currency": "USD",
+     "retail_price_usd": 28.0,
+     "country_of_origin": "India",
+     "care": "machine wash cold"
+    },
+    "confidence": {
+     "title": 90,
+     "path": 90,
+     "color_family": 95,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-W11-BLA",
+     "description": "tee dress, midi",
+     "department": "WOMEN",
+     "color": "black",
+     "sizes": "XS,S,M,L,XL",
+     "fibers": "100 cotton",
+     "wholesale_price": "13.00",
+     "country_of_origin": "India",
+     "care": "machine wash cold",
+     "unclear": "",
+     "section": ""
+    },
+    "data": {
+     "supplier_id": "S10",
+     "supplier_sku": "JB-W11-BLA",
+     "title": "Midi T-Shirt Dress",
+     "department": "women",
+     "category": "Dresses",
+     "subcategory": "Midi",
+     "supplier_color": "black",
+     "color_name": "Black",
+     "color_family": "Black",
+     "size_system": "letter",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 100.0
+      }
+     ],
+     "wholesale_price": 13.0,
+     "currency": "USD",
+     "retail_price_usd": 28.0,
+     "country_of_origin": "India",
+     "care": "machine wash cold"
+    },
+    "confidence": {
+     "title": 90,
+     "path": 90,
+     "color_family": 98,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-W12-BLA",
+     "description": "legging, full length",
+     "department": "WOMEN",
+     "color": "black",
+     "sizes": "XS,S,M,L",
+     "fibers": "90 cotton 10 spandex",
+     "wholesale_price": "8.50",
+     "country_of_origin": "India",
+     "care": "machine wash cold",
+     "unclear": "",
+     "section": ""
+    },
+    "data": {
+     "supplier_id": "S10",
+     "supplier_sku": "JB-W12-BLA",
+     "title": "Full Length Leggings",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Trousers",
+     "supplier_color": "black",
+     "color_name": "Black",
+     "color_family": "Black",
+     "size_system": "letter",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 90.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 10.0
+      }
+     ],
+     "wholesale_price": 8.5,
+     "currency": "USD",
+     "retail_price_usd": 18.0,
+     "country_of_origin": "India",
+     "care": "machine wash cold"
+    },
+    "confidence": {
+     "title": 85,
+     "path": 80,
+     "color_family": 98,
+     "fibers": 95
+    },
+    "problems": []
+   },
+   {
+    "raw": {
+     "supplier_sku": "JB-W12-ESP",
+     "description": "legging, full length",
+     "department": "WOMEN",
+     "color": "espresso",
+     "sizes": "XS,S,M,L",
+     "fibers": "90 cotton 10 spandex",
+     "wholesale_price": "8.50",
+     "country_of_origin": "India",
+     "care": "machine wash cold",
+     "unclear": "",
+     "section": ""
+    },
+    "data": {
+     "supplier_id": "S10",
+     "supplier_sku": "JB-W12-ESP",
+     "title": "Full Length Leggings",
+     "department": "women",
+     "category": "Bottoms",
+     "subcategory": "Trousers",
+     "supplier_color": "espresso",
+     "color_name": "Espresso",
+     "color_family": "Brown",
+     "size_system": "letter",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "us_sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "fibers": [
+      {
+       "fiber": "cotton",
+       "percent": 90.0
+      },
+      {
+       "fiber": "elastane",
+       "percent": 10.0
+      }
+     ],
+     "wholesale_price": 8.5,
+     "currency": "USD",
+     "retail_price_usd": 18.0,
+     "country_of_origin": "India",
+     "care": "machine wash cold"
+    },
+    "confidence": {
+     "title": 85,
+     "path": 80,
+     "color_family": 85,
+     "fibers": 95
+    },
+    "problems": []
+   }
+  ]
+ }
+}

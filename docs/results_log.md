@@ -148,3 +148,15 @@ Approving sets a product to Active in Shopify but adds it to no sales channel (S
 - **Skipped products.** In emails, codes that appear in the text but not in the output now go to a person. A color listed without its own code can still be dropped unnoticed.
 - **36 new products** in `data/new_products/`, written after the style guide was frozen and committed with their key before any run. The author had already seen the earlier misses, so they are new to the system but not chosen by an outsider.
 - **Scoring is redone from saved output.** Corrections to the answer key apply to every saved run without calling the model again.
+
+## Final runs
+
+**Dec 23.** Haiku 5.5, same prompts and style guide for both, 3 runs each, $0.28 in total. The new products and their key were committed before the first run (81a22e0). The answer keys had not been checked by a person yet. Tables are in the README.
+
+- **200 products:** fully right without a person, hybrid 162 (160 to 165), model for everything 153 (150 to 155). Passed with something wrong, 12.7 against 13.3, which is a tie.
+- **36 new products:** hybrid 34.3 (34 to 35), model 28 (25 to 31).
+- **The model invented a size again.** XXL on all three colors of FJ-02 in 2 of 3 runs, the same mistake as in the earlier style guide run. The hybrid passed no wrong price, size or fiber in any run.
+- **Most hybrid mistakes repeat.** 9 products were wrong in all 3 runs: the four ribbed vests, and five near colors such as Tan as Beige and Terracotta as Brown.
+- **The same rule failed on new products.** The ribbed tank was filed as Knitwear in 2 of 3 hybrid runs and all 3 model runs. "Ribbed knit tops are Knitwear" is too broad, because ribbed jersey is not knitwear. Left unfixed, because changing the guide now would use up the new products as a fair test.
+- **Reviews by the model alone** were mostly questions about things the file does not say, such as woven or jersey. Some are fair questions, so counting them all as false alarms is a little harsh.
+- **Confidence is useful for ranking.** 0 of 111 products at 90 or above were wrong, and 24 of 103 under 70. Sending everything under 75 to a person would add 51 reviews per run and catch 9.7 of 12.7 mistakes.
