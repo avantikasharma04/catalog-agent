@@ -160,3 +160,7 @@ Approving sets a product to Active in Shopify but adds it to no sales channel (S
 - **The same rule failed on new products.** The ribbed tank was filed as Knitwear in 2 of 3 hybrid runs and all 3 model runs. "Ribbed knit tops are Knitwear" is too broad, because ribbed jersey is not knitwear. Left unfixed, because changing the guide now would use up the new products as a fair test.
 - **Reviews by the model alone** were mostly questions about things the file does not say, such as woven or jersey. Some are fair questions, so counting them all as false alarms is a little harsh.
 - **Confidence is useful for ranking.** 0 of 111 products at 90 or above were wrong, and 24 of 103 under 70. Sending everything under 75 to a person would add 51 reviews per run and catch 9.7 of 12.7 mistakes.
+
+## Answer key review
+
+**Dec 23, after the final runs.** Avantika reviewed the category and color answers for all 90 styles (72 in the main set, 18 new) without being shown which ones the system disagreed with. She changed none, so no score changed. Sizes, prices and fibers follow fixed rules and were not part of this review.

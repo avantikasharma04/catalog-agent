@@ -126,7 +126,7 @@ A full run costs about $0.04 in model calls for 200 products, or roughly $0.0002
 
 ## Limits
 
-- **All supplier files are synthetic.** They were generated with an AI assistant, which also wrote the first version of the answer key. Real files will be messier in ways I have not planned for.
+- **All supplier files are synthetic.** They were generated with an AI assistant, which also wrote the first version of the answer key. I then reviewed the category and color answers for all 90 styles and found nothing to change. Real files will be messier in ways I have not planned for.
 - The planted problems and the checks for them came from the same place, so catching them shows the checks work, not that they would catch everything. The blind tests are the fairer signal.
 - If an email lists colors without codes and the model drops one color, nothing notices.
 - One answer from a supplier fills every color of a style. That is wrong if one color is made elsewhere.
