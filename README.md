@@ -100,7 +100,7 @@ Sending low-confidence products to a person, average per run:
 
 <!-- results end -->
 
-**How I read this.** On category and color, the hybrid and the model on its own make about the same number of mistakes. The difference is elsewhere. In two of its three runs the model gave a men's polo an XXL that the supplier does not make, in all three colors, and passed it. The hybrid reads sizes with code, so it passed no wrong size, price or fiber. It also sent far fewer good products to a person, cost about 28% less and finished about 36% sooner.
+**How I read this.** On category and color, the hybrid and the model on its own make about the same number of mistakes. The difference is elsewhere. In two of its three runs the model gave a men's polo an XXL that the supplier does not make, in all three colors, and passed it. The hybrid reads sizes with code, so it passed no wrong size, price or fiber. It also sent far fewer good products to a person, cost about 27% less and finished about 36% sooner.
 
 Not every extra review from the model was silly. It asked whether a balloon-sleeve top is jersey or woven, which the file never says and which decides the category.
 
